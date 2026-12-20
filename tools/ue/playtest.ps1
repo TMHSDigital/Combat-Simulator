@@ -181,7 +181,7 @@ else {
         Start-Sleep -Milliseconds 500
         if ($game.HasExited) { throw "The game exited (code $($game.ExitCode)) before showing a window." }
         $window = Get-Process -ErrorAction SilentlyContinue |
-            Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -like "$ProjectName*" -and ($_.Id -eq $game.Id -or $_.ProcessName -like "$ProjectName*") } |
+            Where-Object { $_.MainWindowHandle -ne 0 -and ($_.MainWindowTitle -like "$ProjectName*" -or $_.MainWindowTitle -like "Combat Simulator*") -and ($_.Id -eq $game.Id -or $_.ProcessName -like "$ProjectName*") } |
             Select-Object -First 1
     }
     if (-not $window) { throw 'The game window did not appear in 300 s.' }
