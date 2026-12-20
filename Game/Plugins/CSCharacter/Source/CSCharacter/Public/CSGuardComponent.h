@@ -145,7 +145,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "CS|Guard")
 	FName HeadBone = TEXT("head");
 
-	/** Hits at or above this bone are high, below it body (decision 0026): about the upper chest. */
+	/** Hits at or above this bone are high, below it body (decision 0026). spine_05 is at the shoulder line where the neck starts (about 145 cm on the base character, Art/Characters/Base/NOTES.md). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "CS|Guard")
 	FName GuardSplitBone = TEXT("spine_05");
 

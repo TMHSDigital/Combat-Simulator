@@ -1,6 +1,7 @@
 using UnrealBuildTool;
 
-// Runtime module of the CSCharacter plugin: ACSCharacter, UCSMovementTuning, UCSDevTools, UCSCameraRig and UCSPhysicsBodyComponent.
+// Runtime module of the CSCharacter plugin: the character and its movement tuning, camera rig, physics body, strikes,
+// guard and dodge, stamina, bruising damage, weapons and dev tools (see the plugin README).
 // Self-contained: no game module, content path or project setting is assumed.
 public class CSCharacter : ModuleRules
 {

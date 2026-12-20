@@ -170,7 +170,7 @@ public:
 
 	/**
 	 * Every contact hit on any character, in any world, right after it was applied (never for a
-	 * contact that was not a hit: Result is Ignored, Stagger or Ragdoll). For whatever counts hits
+	 * contact that was not a hit: Result is Blocked, Stagger or Ragdoll). For whatever counts hits
 	 * without the character knowing about it; listeners check the victim's world.
 	 */
 	static FCSCharacterContact OnAnyContact;
