@@ -89,13 +89,15 @@ public:
 	/** Every change of what a fighter carries, in any world. */
 	static FCSWeaponChanged OnWeaponChanged;
 
+	/** Not mid-strike, not ragdolled, not getting up: whether what this fighter carries may change
+	 * now. Every way to change it asks, the weapon menu included (issue #190). */
+	bool CanChange() const;
+
 protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
 	ACSCharacter* GetCharacter() const;
-	/** Not mid-strike, not ragdolled, not getting up. */
-	bool CanChange() const;
 	FVector HandVelocity() const;
 	void Changed();
 

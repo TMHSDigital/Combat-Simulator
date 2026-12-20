@@ -52,8 +52,10 @@ bool FCSWeaponMenuModel::Apply(const FCSWeaponMenuRow& Row, ACSCharacter* Player
 	const bool bOpponent = Row.Target == ECSWeaponMenuTarget::Opponent;
 	ACSCharacter* Target = bOpponent ? Opponent : Player;
 	UCSWeaponComponent* Weapons = Target ? Target->GetWeapons() : nullptr;
-	if (!Weapons)
+	if (!Weapons || !Weapons->CanChange())
 	{
+		// Mid-strike, down or getting up: no weapon appears in, or leaves, a hand in the middle
+		// of a swing or a fall (issue #190). The menu shows its "Not now" line.
 		return false;
 	}
 	if (Row.Action == ECSWeaponMenuAction::Remove)

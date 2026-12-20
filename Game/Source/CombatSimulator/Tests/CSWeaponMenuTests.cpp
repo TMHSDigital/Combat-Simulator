@@ -234,6 +234,11 @@ bool FCSWeaponMenuPicksTest::RunTest(const FString& Parameters)
 			TestNull(TEXT("The opponent carries nothing"), Opponent->GetWeapons()->GetWeapon());
 			TestEqual(TEXT("Taken away is gone"), CountWeapons(World), InWorld);
 			TestFalse(TEXT("An opponent row with no opponent does nothing"), FCSWeaponMenuModel::Apply(Rows[Bat], Player, nullptr));
+			// Down, a fighter's hands cannot be given a weapon or have one taken (issue #190).
+			Opponent->SetRagdolled(true);
+			TestFalse(TEXT("A ragdolled opponent cannot be given a weapon"), FCSWeaponMenuModel::Apply(Rows[Bat], Player, Opponent));
+			TestNull(TEXT("and holds nothing"), Opponent->GetWeapons()->GetWeapon());
+			Opponent->SetRagdolled(false);
 			S->Next();
 			return false;
 		}
