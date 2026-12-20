@@ -17,20 +17,15 @@ $DefaultUeRoot     = 'E:\UE_5.8'
 $DefaultPackageDir = 'E:\CombatSimulatorBuilds\Windows'
 
 $RepoRoot    = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+. (Join-Path $PSScriptRoot 'dotenv.ps1')
 
 # A machine setting by name: the environment variable if set, else that key's line in a .env file
 # (default: the repo's), else nothing. Only the named key is read and nothing is printed.
 function Get-LocalSetting([string]$Name, [string]$EnvFile = (Join-Path $RepoRoot '.env')) {
     $value = [Environment]::GetEnvironmentVariable($Name)
     if ($value) { return $value }
-    if (Test-Path -LiteralPath $EnvFile) {
-        foreach ($line in Get-Content -LiteralPath $EnvFile) {
-            if ($line -match "^\s*$([regex]::Escape($Name))\s*=\s*(.*?)\s*$") {
-                $value = $Matches[1].Trim('"', "'")
-                if ($value) { return $value }
-            }
-        }
-    }
+    $values = Read-DotEnv $EnvFile
+    if ($values.Contains($Name) -and $values[$Name]) { return $values[$Name] }
     $null
 }
 

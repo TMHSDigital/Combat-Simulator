@@ -75,11 +75,12 @@ $script:ExitCode = 1
 # A non-empty .env value wins over an inherited environment variable: a user-level STEAM_APPID left
 # over from another project must never redirect this game's upload. When they differ, a warning
 # names the variable (never either value).
+. (Join-Path $PSScriptRoot '..\ue\dotenv.ps1')
 function Import-SteamEnv([string]$EnvFile) {
-    if (-not (Test-Path -LiteralPath $EnvFile)) { return }
-    foreach ($line in Get-Content -LiteralPath $EnvFile) {
-        if ($line -match '^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$' -and $Matches[1] -in $SteamEnvKeys) {
-            $key = $Matches[1]; $value = $Matches[2].Trim('"', "'")
+    $values = Read-DotEnv $EnvFile
+    foreach ($key in @($values.Keys)) {
+        if ($key -in $SteamEnvKeys) {
+            $value = $values[$key]
             if (-not $value) { continue }
             $inherited = [Environment]::GetEnvironmentVariable($key)
             if ($inherited -and $inherited -ne $value) {

@@ -236,6 +236,23 @@ try {
     Check 'env.ps1 reads a key from a .env file when the variable is not set' ("$fromFile" -eq 'D:\Engines\UE_5.8') "$fromFile"
     Check 'env.ps1: an empty .env value counts as not set' (-not "$emptyKey") "$emptyKey"
     Check 'env.ps1: the environment variable wins over .env' ("$fromEnv" -eq (Join-Path $tmp 'FromEnvironment')) "$fromEnv"
+    # One .env grammar for every script, the same as og's parse_env (issue 165): export, quotes,
+    # trailing comments. Import-SteamEnv must read an `export` line, so an inherited value cannot win.
+    $parsed = ConvertFrom-DotEnv @('# c', 'export STEAM_APPID=1234560', "STEAM_DEPOT_WIN='1234561' # depot", 'STEAM_BUILD_ACCOUNT=builder  # who', 'X="a # b"', 'bad line')  # og-secrets: allow (fake test IDs)
+    Check 'dotenv: export prefix dropped' ($parsed['STEAM_APPID'] -eq '1234560') "$($parsed['STEAM_APPID'])"
+    Check 'dotenv: quoted value keeps its content, comment after it dropped' ($parsed['STEAM_DEPOT_WIN'] -eq '1234561') "$($parsed['STEAM_DEPOT_WIN'])"
+    Check 'dotenv: unquoted trailing comment dropped' ($parsed['STEAM_BUILD_ACCOUNT'] -eq 'builder') "$($parsed['STEAM_BUILD_ACCOUNT'])"
+    Check 'dotenv: a # inside quotes is kept' ($parsed['X'] -eq 'a # b') "$($parsed['X'])"
+    Check 'dotenv: a line without = is skipped' ($parsed.Count -eq 4) "$($parsed.Count)"
+    $exportEnv = Join-Path $tmp 'export.env'
+    Set-Content -LiteralPath $exportEnv -Value @('export STEAM_APPID=1234560 # this game')  # og-secrets: allow (fake test ID)
+    $savedApp = $env:STEAM_APPID
+    try {
+        $env:STEAM_APPID = '7654320'  # og-secrets: allow (fake: another project's inherited value)
+        Import-SteamEnv $exportEnv 3>$null
+        Check 'Import-SteamEnv: an export line in .env wins over an inherited value' ($env:STEAM_APPID -eq '1234560') "$env:STEAM_APPID"  # og-secrets: allow (fake test ID)
+    }
+    finally { $env:STEAM_APPID = $savedApp }
     # An editor counts as having this project open only for this checkout's .uproject (issue 137).
     $matcher = & pwsh -NoProfile -Command @"
 . '$envScript'
@@ -715,7 +732,7 @@ try {
     New-RecordedFixture
     New-Item -ItemType Directory -Force -Path (Join-Path $fx.Repo 'tools\steam'), (Join-Path $fx.Repo 'tools\ue') | Out-Null
     Copy-Item -LiteralPath $release, $fakeSteamcmd -Destination (Join-Path $fx.Repo 'tools\steam')
-    Copy-Item -LiteralPath (Join-Path $realRoot 'tools\ue\env.ps1') -Destination (Join-Path $fx.Repo 'tools\ue')
+    Copy-Item -LiteralPath (Join-Path $realRoot 'tools\ue\env.ps1'), (Join-Path $realRoot 'tools\ue\dotenv.ps1') -Destination (Join-Path $fx.Repo 'tools\ue')
     Invoke-Git $fx.Repo add -A | Out-Null
     Invoke-Git $fx.Repo commit -q -m 'chore: tools' | Out-Null
     Invoke-Git $fx.Repo push -q origin HEAD:main | Out-Null
