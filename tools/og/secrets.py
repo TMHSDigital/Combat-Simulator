@@ -41,6 +41,8 @@ ALLOWED_EMAILS = (
     re.compile(r"@users\.noreply\.github\.com$", re.I),
     re.compile(r"^noreply@anthropic\.com$", re.I),
     re.compile(r"^noreply@github\.com$", re.I),  # the committer of merges made on github.com
+    # GitHub's public support address: Dependabot signs every commit with it (issue #170).
+    re.compile(r"^support@github\.com$", re.I),
     re.compile(r"@example\.(com|org|net)$", re.I),
 )
 

@@ -74,6 +74,13 @@ def test_flags_private_email_but_not_noreply():
     assert "private-email" not in rules("1+name@users.noreply.github.com")
 
 
+def test_dependabot_signoff_is_not_private():
+    # Every Dependabot commit ends with this trailer; flagging it failed every Dependabot PR (#170).
+    assert "private-email" not in rules("Signed-off-by: dependabot[bot] <support@github.com>")
+    lookalike = "support" + "@" + "github.company.com"
+    assert "private-email" in rules(f"Signed-off-by: someone <{lookalike}>")
+
+
 def test_scan_image_reads_exif(tmp_path):
     from PIL import Image
     img = tmp_path / "a.jpg"
