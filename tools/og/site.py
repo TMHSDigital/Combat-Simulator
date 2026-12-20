@@ -389,10 +389,11 @@ class _Site:
 
         if opens:
             rows = "".join(
-                f'<tr><td class="id">{_esc(o.id)}</td><td>{_esc(o.question)}</td><td>{_esc(o.why)}</td>'
-                f"<td>{_esc(o.blocks)}</td><td>{issue(o.issue)}</td>"
+                f'<tr><td class="id">{_esc(o.id)}</td><td data-label="Question">{_esc(o.question)}</td>'
+                f'<td data-label="Why it matters">{_esc(o.why)}</td>'
+                f'<td data-label="Blocks">{_esc(o.blocks)}</td><td data-label="Issue">{issue(o.issue)}</td>'
                 f"</tr>\n" for o in opens)
-            open_html = ("<table>\n<tr><th>ID</th><th>Question</th><th>Why it matters</th>"
+            open_html = ("<table class='open-q'>\n<tr><th>ID</th><th>Question</th><th>Why it matters</th>"
                          f"<th>Blocks</th><th>Issue</th></tr>\n{rows}</table>")
         else:
             open_html = '<p class="empty">No open decisions.</p>'

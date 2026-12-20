@@ -19,6 +19,7 @@
 }
 
 * { box-sizing: border-box; }
+html { overflow-x: hidden; }
 body { margin: 0; overflow-x: clip; font: 17px/1.6 var(--sans); color: var(--ink); background: var(--paper); }
 a { color: var(--sky); text-underline-offset: 2px; }
 a:hover { color: var(--dummy); }
