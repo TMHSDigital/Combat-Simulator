@@ -51,7 +51,7 @@ namespace
 		return Row;
 	}
 
-	FCSSettingRow ChoiceRow(FName Key, const TCHAR* Label, TArray<FString> Choices, int32 Default, const TCHAR* Group)
+	FCSSettingRow SettingChoiceRow(FName Key, const TCHAR* Label, TArray<FString> Choices, int32 Default, const TCHAR* Group)
 	{
 		FCSSettingRow Row = NumberRow(Key, Label, 0.f, float(FMath::Max(Choices.Num() - 1, 0)), 1.f, float(Default), Group);
 		Row.Choices = MoveTemp(Choices);
@@ -108,10 +108,10 @@ const TArray<FCSSettingRow>& UCSGameSettings::Rows()
 		NumberRow(CameraShakeKey, TEXT("Camera shake"), 0.f, 1.f, 0.05f, 1.f, TEXT("Display")),
 		NumberRow(HitPauseKey, TEXT("Hit pause"), 0.f, 1.f, 0.05f, 1.f, TEXT("Display")),
 		SwitchRow(ShowBruisesKey, TEXT("Show bruises"), true, TEXT("Display")),
-		ChoiceRow(GraphicsQualityKey, TEXT("Quality"), {TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Epic")}, 3, TEXT("Graphics")),
-		ChoiceRow(WindowModeKey, TEXT("Window"), {TEXT("Fullscreen"), TEXT("Borderless"), TEXT("Windowed")}, 1, TEXT("Graphics")),
+		SettingChoiceRow(GraphicsQualityKey, TEXT("Quality"), {TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Epic")}, 3, TEXT("Graphics")),
+		SettingChoiceRow(WindowModeKey, TEXT("Window"), {TEXT("Fullscreen"), TEXT("Borderless"), TEXT("Windowed")}, 1, TEXT("Graphics")),
 		SwitchRow(VSyncKey, TEXT("Vertical sync"), false, TEXT("Graphics")),
-		ChoiceRow(FrameRateCapKey, TEXT("Frame rate limit"), {TEXT("Unlimited"), TEXT("30"), TEXT("60"), TEXT("120"), TEXT("144"), TEXT("240")}, 0, TEXT("Graphics")),
+		SettingChoiceRow(FrameRateCapKey, TEXT("Frame rate limit"), {TEXT("Unlimited"), TEXT("30"), TEXT("60"), TEXT("120"), TEXT("144"), TEXT("240")}, 0, TEXT("Graphics")),
 		NumberRow(MasterVolumeKey, TEXT("Master volume"), 0.f, 1.f, 0.05f, 1.f, TEXT("Audio")),
 		SwitchRow(ToggleBlockKey, TEXT("Toggle block"), false, TEXT("Controls")),
 		SwitchRow(ToggleSprintKey, TEXT("Toggle sprint"), false, TEXT("Controls")),
