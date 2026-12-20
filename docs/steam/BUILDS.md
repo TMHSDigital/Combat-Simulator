@@ -32,7 +32,7 @@ Do not edit rows by hand unless Steam and the ledger disagree and you are fixing
 | 0.1.20 | 26995880 | 828fb7cfb5bcff14f9c8f67892c7d03561b8e7a1 | 2026-11-28T15:21:29Z | 2026-11-28T15:21:29Z | 2026-11-28T18:58:41Z | 2026-11-28T15:30:48Z | 2026-11-29T03:36:14Z |  |
 | 0.1.21 | 26998765 | fce1b19d96a49da65dade952e132bdd19731b47f | 2026-11-28T18:58:41Z | 2026-11-28T18:58:41Z | 2026-11-28T20:10:12Z |  |  | Two guards (high and body, decision 0026), Escape in a number box cancels the edit, point-blank ball hits |
 | 0.1.22 | 26999733 | e4c997763f546841ba78bd10f7aeba4fca5a57dd | 2026-11-28T20:10:12Z | 2026-11-28T20:10:12Z | 2026-11-28T22:38:35Z |  |  | The opponent kicks a crouched player and finds crouched targets; lighter staggers and ragdolls |
-| 0.1.23 | 27001600 | 4401201f6407cc9298b3254bb8ec6c898b15eff3 | 2026-11-28T22:38:35Z | 2026-11-28T22:38:35Z | 2026-11-29T15:57:12Z | 2026-11-29T03:36:14Z |  | Bruising: body parts darken toward red, then purple, as hits land (decision 0027); Show bruises setting |
+| 0.1.23 | 27001600 | 4401201f6407cc9298b3254bb8ec6c898b15eff3 | 2026-11-28T22:38:35Z | 2026-11-28T22:38:35Z | 2026-11-29T15:57:12Z | 2026-11-29T03:36:14Z | 2026-12-20T23:18:14Z | Bruising: body parts darken toward red, then purple, as hits land (decision 0027); Show bruises setting |
 | 0.1.24 | 27012573 | 875b5d912dd5b604a62a8c6fd2ccc542e70812a2 | 2026-11-29T15:57:12Z | 2026-11-29T15:57:12Z | 2026-11-29T22:00:54Z |  |  | Hit sounds are now in the Steam build, so hits are heard (#96) |
 | 0.1.25 | 27017565 | d5369256cb3099abe5232a0648a1b87765d1ec02 | 2026-11-29T22:00:54Z | 2026-11-29T22:00:54Z | 2026-12-03T03:57:51Z |  |  | Strike pressed during a strike is kept for the next (#91); hold or toggle for block and sprint (#92); hit pause setting (#95); run history keeps unread lines (#93) |
 | 0.1.26 | 27106067 | 09df228b33de093426edd84a9f74dcfdda92bf95 | 2026-12-03T03:57:51Z | 2026-12-03T03:57:51Z | 2026-12-05T18:15:06Z |  |  |  |
@@ -45,4 +45,4 @@ Do not edit rows by hand unless Steam and the ledger disagree and you are fixing
 | 0.1.33 | 27188558 | 12222eb07edce2655c9b5c2575aa11cc13ec8b70 | 2026-12-06T19:54:28Z | 2026-12-06T19:54:28Z | 2026-12-07T02:11:55Z |  |  | Play-tests record themselves off screen |
 | 0.1.34 | 27193517 | d3edddbfd06d5e1ff5b1eef67b0383855a705f37 | 2026-12-07T02:11:55Z | 2026-12-07T02:11:55Z | 2026-12-08T02:26:04Z |  |  |  |
 | 0.1.35 | 27220408 | c3799e98cd9b45008647bba488fdfa7150af7104 | 2026-12-08T02:26:04Z | 2026-12-08T02:26:04Z | 2026-12-08T23:49:03Z |  |  |  |
-| 0.1.36 | 27245198 | 53ac72f733e843e3ad05588967938bf207e19250 | 2026-12-08T23:49:03Z | 2026-12-08T23:49:03Z |  |  |  |  |
+| 0.1.36 | 27245198 | 53ac72f733e843e3ad05588967938bf207e19250 | 2026-12-08T23:49:03Z | 2026-12-08T23:49:03Z |  | 2026-12-20T23:18:14Z |  |  |
