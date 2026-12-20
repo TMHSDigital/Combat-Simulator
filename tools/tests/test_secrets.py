@@ -690,8 +690,28 @@ def test_compressed_binary_asset_keeps_its_rules(tmp_path):
     assert [f.rule for f in found] == ["github-token"]
 
 
-def test_zstd_compressed_binary_asset_is_not_an_archive_finding():
-    assert og_secrets._scan_blob("Art/x.blend", b"\x28\xb5\x2f\xfd" + b"\0" * 64) == []
+def test_zstd_compressed_binary_asset_is_read_decompressed():
+    # Blender saves compressed .blend files as one zstd stream; their content must be scanned,
+    # not their compressed bytes (issue #166). The email rule stays off, as for any .blend.
+    zstd = pytest.importorskip("compression.zstd")
+    blend = zstd.compress(b"BLENDER\n" + MAIL.encode() + b"\n" + GHP.encode())
+    found = og_secrets._scan_blob("Art/x.blend", blend)
+    assert [f.rule for f in found] == ["github-token"]
+
+
+def test_corrupt_or_oversized_zstd_asset_fails_closed():
+    zstd = pytest.importorskip("compression.zstd")
+    bad = og_secrets._scan_blob("Art/x.blend", b"\x28\xb5\x2f\xfd" + b"\0" * 64)
+    assert [f.rule for f in bad] == ["unscannable-archive"]
+    big = zstd.compress(b"\0" * 5000)
+    over = og_secrets._scan_blob("Art/x.blend", big, _budget=[1000])
+    assert [f.rule for f in over] == ["unscannable-archive"]
+
+
+def test_zstd_asset_without_a_decoder_fails_closed(monkeypatch):
+    monkeypatch.setattr(og_secrets, "_zstd_decompress", lambda data, budget: None)
+    found = og_secrets._scan_blob("Art/x.blend", b"\x28\xb5\x2f\xfd" + b"\0" * 64)
+    assert [f.rule for f in found] == ["unscannable-archive"]
 
 
 # --- issue 112: the pragma and relative paths -------------------------------------------------

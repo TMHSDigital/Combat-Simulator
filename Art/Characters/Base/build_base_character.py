@@ -1290,7 +1290,15 @@ def save_and_export(out_dir):
     blend, fbx = out_dir / f"{NAME}.blend", out_dir / f"{NAME}.fbx"
     tmp_blend, tmp_fbx = out_dir / f"_tmp_{NAME}.blend", out_dir / f"_tmp_{NAME}.fbx"
     try:
-        bpy.ops.wm.save_as_mainfile(filepath=str(tmp_blend), compress=True, copy=True)
+        # Data blocks only, no screens or window manager: Blender's UI state holds the user's home
+        # folder (the file browser's default directory), which a public .blend must not carry
+        # (issue #166 found it once the compressed file was scanned).
+        ids = set()
+        for coll in (bpy.data.scenes, bpy.data.objects, bpy.data.collections, bpy.data.meshes,
+                     bpy.data.armatures, bpy.data.materials, bpy.data.actions, bpy.data.images,
+                     bpy.data.node_groups, bpy.data.textures):
+            ids.update(coll)
+        bpy.data.libraries.write(str(tmp_blend), ids, compress=True)
         export_fbx(tmp_blend, tmp_fbx)
         os.replace(tmp_blend, blend)
         os.replace(tmp_fbx, fbx)

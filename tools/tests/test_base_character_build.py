@@ -8,6 +8,7 @@ Skips when Blender or pwsh is not available (for example CI on Linux).
 """
 
 import json
+import shutil
 import subprocess
 
 import pytest
@@ -19,8 +20,12 @@ pytestmark = pytest.mark.slow
 
 
 @pytest.fixture(scope="module")
-def build(tmp_path_factory):
-    out = tmp_path_factory.mktemp("base_character")
+def build():
+    # Built inside the repo (its gitignored _scratch), as a real build is: the .blend records the
+    # folder it was saved to, and the system temp folder is under the user's home.
+    out = ROOT / "_scratch" / "test-base-character"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
     r = subprocess.run([PWSH, "-NoProfile", "-File", str(RUN_PS1), "-Script", str(SCRIPT),
                         "--", "--out-dir", str(out)],
                        capture_output=True, text=True, timeout=900)
@@ -51,6 +56,15 @@ def test_build_writes_outputs(build):
     for name in ("SK_BaseCharacter.blend", "SK_BaseCharacter.fbx",
                  "turn_front.png", "turn_side.png", "turn_back.png"):
         assert (out / name).exists(), name
+
+
+@needs_blender
+def test_built_blend_passes_the_secrets_scan(build):
+    # The .blend is published: it must not carry the user's home folder from Blender's UI state
+    # (issue #166). The scan reads the compressed file's content.
+    from og.secrets import scan_paths
+    out, _ = build
+    assert scan_paths([out / "SK_BaseCharacter.blend"]) == []
 
 
 @needs_blender

@@ -387,6 +387,39 @@ def _bounded_read(stream, budget: list[int]) -> bytes:
     return data
 
 
+def _zstd_decompress(data: bytes, budget: list[int]) -> bytes | None:
+    """The content of a zstd stream within the archive byte budget, or None when this Python has
+    no zstd decoder (the standard library has one from 3.14). Over the budget raises like any
+    other archive member."""
+    try:
+        from compression import zstd  # Python 3.14+
+    except ImportError:
+        return None
+    out = bytearray()
+    try:
+        # Blender writes many frames (and a skippable seek table frame at the end): read each.
+        dec = zstd.ZstdDecompressor()
+        pending = data
+        while True:
+            chunk = dec.decompress(pending, max_length=budget[0] + 1 - len(out))
+            out += chunk
+            if len(out) > budget[0]:
+                raise _ArchiveError(f"more than {ARCHIVE_MAX_BYTES // (1024 * 1024)} MiB decompressed")
+            if dec.eof:
+                pending = dec.unused_data
+                if not pending:
+                    break
+                dec = zstd.ZstdDecompressor()
+                continue
+            if not chunk and dec.needs_input:
+                raise _ArchiveError("zstd stream is truncated")
+            pending = b""
+    except zstd.ZstdError as exc:
+        raise _ArchiveError(f"cannot read zstd stream: {exc}") from exc
+    budget[0] -= len(out)
+    return bytes(out)
+
+
 def _inner_name(path: str) -> str:
     """The name a compressed stream's content goes by: x.png.gz holds x.png, x.tgz a tar."""
     p = Path(path)
@@ -414,6 +447,16 @@ def _archive_findings(path: str, data: bytes, depth: int, budget: list[int]) -> 
     binary_asset = Path(path).suffix.lower() in BINARY_ASSET_SUFFIXES
     for magic, kind in _OPAQUE_MAGIC.items():
         if head.startswith(magic):
+            if binary_asset and kind == "zstd":
+                # A .blend saved with compression is one zstd stream: read what it holds, or
+                # fail closed. Passing its compressed bytes as text read nothing (issue #166).
+                try:
+                    raw = _zstd_decompress(data, budget)
+                except _ArchiveError as exc:
+                    return unscannable(str(exc))
+                if raw is None:
+                    return unscannable("zstd-compressed asset: this Python has no zstd decoder")
+                return scan_text(_decode(raw), path, emails=False)
             return None if binary_asset else unscannable(f"{kind} archive cannot be opened")
     is_tar = data[257:262] == b"ustar"
     stream = ((lambda b: gzip.GzipFile(fileobj=b)) if head.startswith(b"\x1f\x8b") else
