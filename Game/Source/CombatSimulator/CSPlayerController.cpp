@@ -218,7 +218,7 @@ void ACSPlayerController::SetPauseScreenOpen(bool bOpen)
 	}
 	if (!SetPause(bOpen) && bOpen)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("The pause screen did not open: the game refused to pause."));
+		UE_LOG(LogCombatSimulator, Warning, TEXT("The pause screen did not open: the game refused to pause."));
 		return;
 	}
 	bPauseScreenOpen = bOpen;
