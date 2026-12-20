@@ -1,28 +1,43 @@
 <section class="hero">
 <img class="hero-img" src="static/img/fight-kick-wide.webp" width="1280" height="540" alt="A pale fighter's front kick lands on the orange opponent's midsection; the opponent flashes red and a yellow mark reads 339 stagger.">
 <div class="hero-text">
+<p class="kicker">Early prototype, built in public</p>
 <h1>Combat Simulator</h1>
-<p class="lede">A combat sandbox in Unreal Engine 5.8 where the fight is physics. A strike is an authored jab, cross, hook or kick; the body it lands on reacts through the physics engine, and the hit staggers it or knocks it down by the same rules as a thrown ball.</p>
-<p class="lede-2">One developer, building it in public. It is an early prototype on a grey grid plane: the fighters are realistic bodies with no skin or hair yet; the jab, the cross, the rear hook, the kick, the weapon swings, walking, jogging and running are motion-captured, and standing idle and crouching still use stand-in clips.</p>
-<p class="actions"><a class="button" href="devlog.html">Read the devlog</a></p>
+<p class="lede">A fighting game where every hit is physics. Strikes are authored, motion-captured moves; the body they land on reacts through the physics engine, so a hit staggers or knocks it down by the same rules as a thrown ball.</p>
+<p class="actions"><a class="button" href="devlog.html">Read the devlog</a><a class="button quiet" href="gallery.html">See it take shape</a></p>
 </div>
 <p class="hero-cap">A front kick in build 0.1.36, from a recorded play-test: the captured kick lands 339 cm/s into the opponent's midsection, a stagger.</p>
+</section>
+
+<section class="features" aria-labelledby="features-h">
+<h2 id="features-h">What you can do in the build</h2>
+<div class="feature-grid">
+<article><h3>Strike</h3><p>A jab, a cross, two hooks and a front kick. Combinations flow: a strike pressed early is kept and thrown as soon as it can be.</p></article>
+<article><h3>Hit with weight</h3><p>Every hit carries the momentum of the strike. It snaps a head back, staggers a body or knocks it down, and the body gets back up on its own.</p></article>
+<article><h3>Defend</h3><p>A high guard standing, a body guard crouched, and a dodge step. Strikes, dodges and blocked hits cost stamina, and an empty bar drops the guard.</p></article>
+<article><h3>Pick up a weapon</h3><p>Six blunt one-handed weapons, swung forehand and backhand. Draw, put away, drop or pick one up off the floor, or spawn one from the weapon menu.</p></article>
+<article><h3>Face an opponent</h3><p>A dummy that stands still, or one that fights back: it closes in, winds up, throws combinations, kicks a crouched target and waits while you are down.</p></article>
+<article><h3>Set up a run</h3><p>Pick the map, the dummies, launchers, a time limit and a knockdown goal. A run ends with its results, and the best and latest runs are kept.</p></article>
+</div>
+</section>
+
+<section class="moves" aria-label="Three more stills from the play-tests">
+<figure><img src="static/img/fight-weapon.webp" width="960" height="540" loading="lazy" decoding="async" alt="Seen from behind, the pale fighter swings a rusty pipe into the orange opponent, which flashes red; its shoulder is bruised purple and an orange mark reads 534 knockdown."><figcaption>A forehand with the rusty pipe: a knockdown, and the shoulder it struck is bruised.</figcaption></figure>
+<figure><img src="static/img/fight-straight.webp" width="960" height="540" loading="lazy" decoding="async" alt="The pale fighter's motion-captured cross lands on the orange opponent's face; a yellow mark reads 171 stagger."><figcaption>The motion-captured cross to the head. The mark gives the size of the hit.</figcaption></figure>
+<figure><img src="static/img/fight-taken.webp" width="960" height="540" loading="lazy" decoding="async" alt="The orange opponent's punch lands on the fighter, who flashes red; a red mark reads 80 stagger, and a stamina bar sits over the opponent's head."><figcaption>The opponent fights back: its punch lands, the struck body flashes, and its stamina bar is over its head.</figcaption></figure>
 </section>
 
 <section class="status" aria-labelledby="status-h">
 <h2 id="status-h">Now</h2>
 <dl>{{status}}</dl>
-</section>
-
-<section class="moves" aria-label="Three more stills from the play-tests">
-<figure><img src="static/img/fight-weapon.webp" width="960" height="540" loading="lazy" alt="Seen from behind, the pale fighter swings a rusty pipe into the orange opponent, which flashes red; its shoulder is bruised purple and an orange mark reads 534 knockdown."><figcaption>A forehand with the rusty pipe: a knockdown, and the shoulder it struck is bruised.</figcaption></figure>
-<figure><img src="static/img/fight-straight.webp" width="960" height="540" loading="lazy" alt="The pale fighter's motion-captured cross lands on the orange opponent's face; a yellow mark reads 171 stagger."><figcaption>The motion-captured cross to the head. The mark gives the size of the hit.</figcaption></figure>
-<figure><img src="static/img/fight-taken.webp" width="960" height="540" loading="lazy" alt="The orange opponent's punch lands on the fighter, who flashes red; a red mark reads 80 stagger, and a stamina bar sits over the opponent's head."><figcaption>The opponent fights back: its punch lands, the struck body flashes, and its stamina bar is over its head.</figcaption></figure>
+<p class="about">One developer, building it in public. The fighters are realistic bodies with no skin or hair yet, on a grey grid plane; most moves and the walk, jog and run are motion-captured, while standing idle and crouching still use stand-in clips.</p>
 </section>
 
 <section class="in-build" aria-labelledby="build-h">
-<h2 id="build-h">In the build</h2>
+<details>
+<summary><h2 id="build-h">Everything in the build, and the controls</h2></summary>
 {{in_build}}
+</details>
 </section>
 
 <section class="two">
