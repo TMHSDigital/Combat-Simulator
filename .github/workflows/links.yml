@@ -52,8 +52,22 @@ jobs:
             --exclude '^https://github\.com/TMHSDigital/Combat-Simulator/(edit|new)/'
             --exclude-path '_site/404.html'
             README.md CREDITS.md 'docs/**/*.md' '_site/**/*.html'
-          fail: true
-          jobSummary: true
-          format: markdown
+          # A timeout is a slow host, not a broken link (issue #206): lychee counts both as failures,
+          # so it writes JSON and the next step fails on errors only and lists timeouts as warnings.
+          fail: false
+          format: json
+          output: lychee.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fail on broken links (timeouts only warn)
+        run: |
+          errors=$(jq '.errors // 0' lychee.json)
+          timeouts=$(jq '.timeouts // 0' lychee.json)
+          jq -r '.fail_map // {} | to_entries[] | .key as $f | .value[] | "\($f)\t\(.url)\t\(.status.text // .status)"' lychee.json > failed.tsv || true
+          {
+            echo "## External links"
+            echo "Checked $(jq '.total // 0' lychee.json), errors ${errors}, timeouts ${timeouts}."
+            if [ -s failed.tsv ]; then echo; echo '| file | link | status |'; echo '|---|---|---|'; sed 's/\t/ | /g; s/^/| /; s/$/ |/' failed.tsv; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -i 'timeout' failed.tsv | while IFS=$'\t' read -r f u st; do echo "::warning file=$f::Timed out (not counted as broken): $u"; done || true
+          if [ "$errors" -gt 0 ]; then echo "::error::$errors broken external link(s); see the summary."; exit 1; fi
