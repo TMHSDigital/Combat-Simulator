@@ -565,7 +565,7 @@ def build(repo: Path, out: Path, site_dir: Path | None = None) -> list[str]:
 def broken_links(out: Path, root_path: str = "") -> list[tuple[str, str]]:
     """(page, link) for every relative href or src in the built site whose target is missing.
 
-    root_path is the site's path on its host ("/Open-Game-1/"): a link that starts with it (the
+    root_path is the site's path on its host ("/Combat-Simulator/"): a link that starts with it (the
     not-found page's) is resolved from the site's root."""
     bad = []
     for page in sorted(out.rglob("*.html")):

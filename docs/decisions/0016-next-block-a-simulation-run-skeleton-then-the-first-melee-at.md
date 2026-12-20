@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date: 2026-11-24
-Issue: [#62](https://github.com/TMHSDigital/Open-Game-1/issues/62)
+Issue: [#62](https://github.com/TMHSDigital/Combat-Simulator/issues/62)
 Supersedes: none
 
 Note: the physics-steered punch this decision introduced is superseded by decision 0025 (strikes are authored motion); the run skeleton still holds.

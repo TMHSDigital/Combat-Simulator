@@ -48,8 +48,8 @@ jobs:
             --scheme https --scheme http
             --max-retries 4 --retry-wait-time 5 --timeout 30
             --accept 200..=299,403,429
-            --exclude '^https://tmhsdigital\.github\.io/Open-Game-1/'
-            --exclude '^https://github\.com/TMHSDigital/Open-Game-1/(edit|new)/'
+            --exclude '^https://tmhsdigital\.github\.io/Combat-Simulator/'
+            --exclude '^https://github\.com/TMHSDigital/Combat-Simulator/(edit|new)/'
             --exclude-path '_site/404.html'
             README.md CREDITS.md 'docs/**/*.md' '_site/**/*.html'
           fail: true
