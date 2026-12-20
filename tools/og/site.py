@@ -315,10 +315,16 @@ class _Site:
             return '<p class="empty">No milestones yet.</p>'
         items = []
         for p in pages:
-            body = self.fix_links(_render_md(p.read_text("utf-8")), "docs/milestones").replace(
-                'src="../../docs/devlog/media/', 'src="../media/')
-            self.page(f"milestones/{p.stem}.html", p.stem, "entry", {"meta": "", "body": body}, nav="devlog")
-            items.append(f'<li><a href="milestones/{_esc(p.stem)}.html">{_esc(p.stem)}</a></li>')
+            text = p.read_text("utf-8")
+            body = lazy_images(self.fix_links(_render_md(text), "docs/milestones").replace(
+                'src="../../docs/devlog/media/', 'src="../media/'))
+            # The page is titled by its heading ("Milestone 1: first-steam-build"), not its file name.
+            head = re.search(r"^#\s+(.+?)\s*$", text, re.M)
+            title = head.group(1) if head else p.stem
+            self.page(f"milestones/{p.stem}.html", title, "entry", {"meta": "", "body": body},
+                      f"{title}: what the Combat Simulator build could do at this milestone, and how it was checked.",
+                      nav="devlog")
+            items.append(f'<li><a href="milestones/{_esc(p.stem)}.html">{_esc(title)}</a></li>')
         return '<ul class="timeline">\n' + "\n".join(items) + "\n</ul>"
 
     # ---- gallery ----
