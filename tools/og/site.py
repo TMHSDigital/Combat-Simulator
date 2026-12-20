@@ -50,6 +50,38 @@ SOCIAL_ALT = ("A pale fighter lands a front kick on an orange opponent in Combat
               "on a grey grid plane.")
 
 
+# Readable names for the fixed cameras (docs/captures/cameras.json), for captions and alt text.
+CAMERA_LABELS = {
+    "plane-overview": "The start plane",
+    "tp-owner-shoulder": "Over the fighter's shoulder",
+    "gym-overview": "The movement gym",
+    "char-front": "The fighter, from the front",
+    "stage-overview": "The capture stage",
+    "stage-closeup": "The capture stage, close up",
+}
+THUMB_WIDTH = 640
+
+
+def camera_label(slug: str) -> str:
+    """A fixed camera's name as people read it: the known label, else its slug in words."""
+    return CAMERA_LABELS.get(slug) or slug.replace("-", " ").capitalize()
+
+
+def image_size(path: Path) -> tuple[int, int] | None:
+    """(width, height) of an image file, or None when it cannot be read."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return im.size
+    except (OSError, ValueError):
+        return None
+
+
+def lazy_images(body: str) -> str:
+    """Rendered markdown with every image loaded lazily, so a long entry loads its first screen first."""
+    return re.sub(r"<img (?![^>]*\bloading=)", '<img loading="lazy" decoding="async" ', body)
+
+
 def steam_status(ledger: str) -> str:
     """The build live on each Steam branch, from the ledger (docs/steam/BUILDS.md), as HTML."""
     header, live = None, {}
@@ -240,8 +272,8 @@ class _Site:
                     meta.append(f"{k.split('_')[0]}: {_esc(str(e[k])[:7])}")
             if e.get("clip"):
                 meta.append(f'<a href="{_esc(e["clip"])}">clip</a>')
-            body = self.fix_links(_render_md(e["body"]), "docs/devlog").replace(
-                'src="media/', 'src="../media/')
+            body = lazy_images(self.fix_links(_render_md(e["body"]), "docs/devlog").replace(
+                'src="media/', 'src="../media/'))
             self.page(f"devlog/{e['id']}.html", str(e.get("goal") or e["id"]), "entry",
                       {"meta": " | ".join(meta), "body": body},
                       f"Combat Simulator devlog, session {e['id']}: {e.get('goal') or ''}", nav="devlog")
@@ -321,10 +353,13 @@ class _Site:
                     by = retired[cam].get("replacedBy")
                     note = (f'<p class="retired">Retired {_esc(retired[cam]["retired"])}'
                             + (f'; see {_esc(by)}' if by else "") + '.</p>\n')
+                size = image_size(self.docs / "devlog" / last["src"])
+                dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+                lazy = ' loading="lazy" decoding="async"' if rows else ""
                 rows.append(
                     f'<section class="cam" data-camera="{_esc(cam)}" data-shots=\'{data}\'>\n'
-                    f'<h2>{_esc(cam)}</h2>\n'
-                    f'<img src="{_esc(last["src"])}" alt="{_esc(cam)} on {_esc(last["date"])}">\n'
+                    f'<h2>{_esc(camera_label(cam))} <span class="meta">{_esc(cam)}</span></h2>\n'
+                    f'<img src="{_esc(last["src"])}"{dims}{lazy} alt="{_esc(camera_label(cam))} on {_esc(last["date"])}">\n'
                     f'<input type="range" min="0" max="{len(lst) - 1}" value="{len(lst) - 1}"'
                     f' aria-label="Shot date for {_esc(cam)}">\n'
                     f'<p class="when">{_esc(last["date"])}</p>\n{note}</section>')
@@ -458,6 +493,28 @@ class _Site:
                 latest[row.camera] = {"date": row.date, "src": src}
         return latest
 
+    def thumb_figure(self, cam: str, shot: dict) -> str:
+        """A camera's newest still as a small, sized thumbnail that links to the full image.
+        The full stills are 1920 wide; the home page shows four at a quarter of the width."""
+        src = self.docs / "devlog" / shot["src"]
+        thumb_rel = f"media/thumbs/{cam}.webp"
+        img, size = shot["src"], image_size(src)
+        try:
+            from PIL import Image
+            with Image.open(src) as im:
+                h = round(im.height * THUMB_WIDTH / im.width)
+                dest = self.out / thumb_rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                im.convert("RGB").resize((THUMB_WIDTH, h), Image.LANCZOS).save(dest, "WEBP", quality=82)
+            img, size = thumb_rel, (THUMB_WIDTH, h)
+        except (OSError, ValueError):
+            pass  # no thumbnail: the full still, sized when it can be read
+        dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        label = camera_label(cam)
+        return (f'<figure><a href="{_esc(shot["src"])}"><img src="{_esc(img)}"{dims} loading="lazy" '
+                f'decoding="async" alt="{_esc(label)}, the newest capture, {_esc(shot["date"])}"></a>'
+                f'<figcaption>{_esc(label)} <span class="meta">{_esc(shot["date"])}</span></figcaption></figure>')
+
     def home(self, entries: list[dict]) -> None:
         """index.html: what the game is and what is in it now, from the README and docs/, so the
         page says nothing the repository does not."""
@@ -489,10 +546,7 @@ class _Site:
         # The newest captures of a few fixed cameras: the game as it is today.
         shots = self.latest_shots()
         picks = [c for c in ("plane-overview", "tp-owner-shoulder", "gym-overview", "char-front") if c in shots]
-        captures = "".join(
-            f'<figure><img src="{_esc(shots[c]["src"])}" alt="{_esc(c)}, {_esc(shots[c]["date"])}" '
-            f'loading="lazy"><figcaption>{_esc(c)} <span class="meta">{_esc(shots[c]["date"])}</span>'
-            f"</figcaption></figure>" for c in picks)
+        captures = "".join(self.thumb_figure(c, shots[c]) for c in picks)
         captures_html = (f'<div class="shots">{captures}</div>' if captures
                          else '<p class="empty">No captures yet.</p>')
 

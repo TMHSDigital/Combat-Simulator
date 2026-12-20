@@ -86,6 +86,9 @@ figcaption { font-size: .86rem; color: var(--muted); margin-top: .45rem; }
 .in-build li { margin: .45rem 0; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.shots a { display: block; }
+.shots a:hover img { border-color: var(--dummy); }
+.cam h2 .meta { font-weight: 400; margin-left: .4rem; }
 
 /* Tables (the controls, decisions, builds) */
 table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; font-size: .93rem; }
