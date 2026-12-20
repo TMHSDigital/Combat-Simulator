@@ -29,10 +29,24 @@ def newest_decision(repo: Path) -> str | None:
 
 
 def newest_build(repo: Path) -> str | None:
+    """The newest build set live on the development branch. An `upload-only` row (its
+    development_live_utc empty) is not live, so the README must not call it live (issue #168).
+    A ledger without that column counts every row."""
     ledger = repo / "docs" / "steam" / "BUILDS.md"
     if not ledger.is_file():
         return None
-    rows = [m.group(1) for line in ledger.read_text("utf-8").splitlines() if (m := _BUILD_ROW.match(line))]
+    live_col = None
+    rows = []
+    for line in ledger.read_text("utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if live_col is None and "development_live_utc" in cells:
+            live_col = cells.index("development_live_utc")
+        m = _BUILD_ROW.match(line)
+        if not m:
+            continue
+        if live_col is not None and (live_col >= len(cells) or not cells[live_col]):
+            continue
+        rows.append(m.group(1))
     return rows[-1] if rows else None
 
 

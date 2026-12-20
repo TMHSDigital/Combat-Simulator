@@ -73,3 +73,17 @@ def test_a_readme_worded_so_the_release_cannot_update_it_fails(tmp_path):
         "development branch.\n[log](docs/devlog/2026-11-20-01-a.md)\n", "utf-8")
     problems = docs.check(r)
     assert any("Build 0.1.2 is live on the private development branch" in p for p in problems)
+
+
+def test_an_upload_only_build_is_not_asked_for_as_live(tmp_path):
+    # Issue #168: an upload-only row (development_live_utc empty) is not live on development, so
+    # the README keeps naming the last build that was; asking otherwise forced a false sentence.
+    r = make_repo(tmp_path)
+    (r / "docs" / "steam" / "BUILDS.md").write_text(
+        "| version | build_id | development_live_utc |\n|---|---|---|\n"
+        "| 0.1.2 | 2 | 2026-11-20T10:00Z |\n| 0.1.3 | 3 |  |\n", "utf-8")
+    assert docs.newest_build(r) == "0.1.2"
+    assert docs.check(r) == []
+    with (r / "docs" / "steam" / "BUILDS.md").open("a", encoding="utf-8") as f:
+        f.write("| 0.1.4 | 4 | 2026-11-21T10:00Z |\n")
+    assert any("0.1.4" in p for p in docs.check(r))
