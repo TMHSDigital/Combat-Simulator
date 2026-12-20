@@ -1254,10 +1254,14 @@ ECSContactResult UCSPhysicsBodyComponent::ReceiveContact(AActor* OtherActor, FNa
 	{
 		ApplyImpulseAtBone(BodyBone, Change * GetBodyMass());
 		Result = bRagdolls ? ECSContactResult::Ragdoll : ECSContactResult::Stagger;
-		// A guard at the other height took some of it: that costs stamina too.
+		// A guard took some of it: that costs stamina too. Only a guard at the other height counts
+		// as a hit under the guard; one at the right height broken by a big hit does not (issue #192).
 		if (Absorbed > 0.f && Guard)
 		{
-			Guard->NoteUnderGuard();
+			if (!bBlocked)
+			{
+				Guard->NoteUnderGuard();
+			}
 			// The state before the hit: the impulse above may already have knocked it down (#133).
 			if (UCSStaminaComponent* Stamina = !bWasRecovering ? Character->GetStamina() : nullptr)
 			{

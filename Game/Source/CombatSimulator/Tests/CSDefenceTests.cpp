@@ -207,6 +207,7 @@ bool FCSDefenceBlockAndDodgeTest::RunTest(const FString& Parameters)
 			const ECSContactResult Body1 = Hit(Chest + Ahead * 40.f, nullptr);
 			TestEqual(TEXT("A body hit from in front lands through the high guard (decision 0026)"), Body1, ECSContactResult::Stagger);
 			TestEqual(TEXT("And is not counted as blocked"), Guard->GetBlockedCount(), 1);
+			TestEqual(TEXT("It counts as a hit under the guard"), Guard->GetUnderGuardCount(), 1);
 			Run->Start.Y = Body->GetLastContact().VelocityChange;
 			Player->SetGait(ECSGait::Crouch);
 			Run->Next();
@@ -279,6 +280,15 @@ bool FCSDefenceBlockAndDodgeTest::RunTest(const FString& Parameters)
 			TestTrue(TEXT("Standing still, a dodge steps straight back, most of DodgeSpeed * DodgeSeconds"), Back >= 0.7f * T.DodgeSpeed * T.DodgeSeconds);
 			TestFalse(TEXT("It is over"), Guard->IsDodging());
 			TestEqual(TEXT("And counted once"), Guard->GetDodgeCount(), 1);
+			// A hit at the guard's own height too big to hold off breaks the guard: it knocks the
+			// body down, but it did not go under the guard (issue #192).
+			Guard->SetBlockHeld(true);
+			const int32 Under = Guard->GetUnderGuardCount();
+			const FVector From = Head + Ahead * 40.f;
+			const ECSContactResult Heavy = Body->ReceiveContact(nullptr, TEXT("head"), (Head - From).GetSafeNormal() * 600.f, 400.f, From, Head, 1.f, true);
+			TestEqual(TEXT("A huge hit to the high guard knocks the body down"), Heavy, ECSContactResult::Ragdoll);
+			TestEqual(TEXT("And is not counted as under the guard"), Guard->GetUnderGuardCount(), Under);
+			Guard->SetBlockHeld(false);
 			return true;
 		}
 		}
