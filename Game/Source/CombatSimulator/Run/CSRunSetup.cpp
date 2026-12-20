@@ -188,6 +188,12 @@ FString FCSRunSetup::Describe() const
 	{
 		Parts.Add(FString::Printf(TEXT("%d %s %s at %d cm"), Dummies, Dummies == 1 ? TEXT("dummy") : TEXT("dummies"),
 			Formation == ECSRunFormation::Ring ? TEXT("in a ring") : TEXT("in a line"), FMath::RoundToInt(Distance)));
+		// The history ranks runs by this text, so a line's spacing must be in it: 100 cm and 600 cm
+		// apart are different runs (issue #162). Left out at its default, so older records still match.
+		if (Formation == ECSRunFormation::Line && Dummies > 1 && !FMath::IsNearlyEqual(Spacing, FCSRunSetup().Spacing))
+		{
+			Parts.Last() += FString::Printf(TEXT(", %d cm apart"), FMath::RoundToInt(Spacing));
+		}
 		if (Opponents == ECSRunOpponents::FightBack)
 		{
 			Parts.Add(TEXT("fighting back (wind-up ") + DescribeValue(OpponentWindupKey) + TEXT(")"));

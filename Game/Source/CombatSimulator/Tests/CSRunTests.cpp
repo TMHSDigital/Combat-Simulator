@@ -172,6 +172,14 @@ bool FCSRunSetupRowsTest::RunTest(const FString& Parameters)
 	Setup.SetValue(KnockdownGoal, 2.f);
 	Setup.SetValue(Launchers, 1.f);
 	TestEqual(TEXT("A setup reads as one line"), Setup.Describe(), FString(TEXT("L_Plane, 3 dummies in a line at 500 cm, 1 launcher, 60 s, ends at 2 knockdowns")));
+	{
+		// A line's spacing is part of the setup the history ranks by (issue #162).
+		FCSRunSetup Wide = Setup;
+		Wide.Spacing = 600.f;
+		TestEqual(TEXT("A line with other spacing reads differently"), Wide.Describe(), FString(TEXT("L_Plane, 3 dummies in a line at 500 cm, 600 cm apart, 1 launcher, 60 s, ends at 2 knockdowns")));
+		Wide.Formation = ECSRunFormation::Ring;
+		TestFalse(TEXT("A ring has no spacing to name"), Wide.Describe().Contains(TEXT("apart")));
+	}
 	Setup.SetValue(TimeLimit, 0.f);
 	Setup.SetValue(Dummies, 0.f);
 	Setup.SetValue(KnockdownGoal, 0.f);
