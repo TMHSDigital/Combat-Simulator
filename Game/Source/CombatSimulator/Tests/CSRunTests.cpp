@@ -527,6 +527,15 @@ bool FCSRunPlayTest::RunTest(const FString& Parameters)
 			TestTrue(TEXT("The results are on their way then too"), Director->AreResultsPending());
 			TestFalse(TEXT("But not open yet: the player may still be clicking"), PC->IsPauseScreenOpen());
 
+			// Ended with the End run button, on the open pause screen: the results are already on
+			// it, so nothing may reopen the screen after Resume (issue #159).
+			TestTrue(TEXT("The run can be run again"), Director->Rerun());
+			PC->SetPauseScreenOpen(true);
+			Director->EndRun(ECSRunEnd::Manual);
+			TestTrue(TEXT("Ended from the pause screen"), Director->GetState() == ECSRunState::Ended);
+			TestFalse(TEXT("No results are on their way to reopen the screen after Resume"), Director->AreResultsPending());
+			PC->SetPauseScreenOpen(false);
+
 			Run->OldPawn = Player;
 			Director->LeaveRun();
 			TestTrue(TEXT("Leaving goes back to no run"), Director->GetState() == ECSRunState::Idle);

@@ -183,6 +183,15 @@ void UCSRunDirector::EndRun(ECSRunEnd Reason)
 		Store->RecordRun(FCSRunRecord::Make(Recorded, Stats, Reason, FDateTime::Now()));
 	}
 	SetState(ECSRunState::Ended);
+	// Ended from the open pause screen (its End run button): the results are already on it. Arming
+	// the delay here reopened the screen on the first frame after Resume (issue #159).
+	const UWorld* World = GetWorld();
+	const ACSPlayerController* PC = World ? Cast<ACSPlayerController>(World->GetFirstPlayerController()) : nullptr;
+	if (PC && PC->IsPauseScreenOpen())
+	{
+		ResultsAt = 0.0;
+		return;
+	}
 	if (ResultsDelaySeconds <= 0.f)
 	{
 		OpenResults();
