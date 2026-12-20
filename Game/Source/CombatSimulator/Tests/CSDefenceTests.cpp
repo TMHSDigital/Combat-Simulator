@@ -282,13 +282,19 @@ bool FCSDefenceBlockAndDodgeTest::RunTest(const FString& Parameters)
 			TestEqual(TEXT("And counted once"), Guard->GetDodgeCount(), 1);
 			// A hit at the guard's own height too big to hold off breaks the guard: it knocks the
 			// body down, but it did not go under the guard (issue #192).
+			// With the default tuning a guarded hit is held below the knockdown threshold (the
+			// contact ceiling times what BlockAbsorb leaves); a weaker guard lets one through.
+			UCSMovementTuning* Weak = DuplicateObject<UCSMovementTuning>(&Player->GetActiveTuning(), GetTransientPackage());
+			Weak->BlockAbsorb = 0.5f;
+			Player->ApplyTuningFrom(Weak);
 			Guard->SetBlockHeld(true);
 			const int32 Under = Guard->GetUnderGuardCount();
 			const FVector From = Head + Ahead * 40.f;
 			const ECSContactResult Heavy = Body->ReceiveContact(nullptr, TEXT("head"), (Head - From).GetSafeNormal() * 600.f, 400.f, From, Head, 1.f, true);
-			TestEqual(TEXT("A huge hit to the high guard knocks the body down"), Heavy, ECSContactResult::Ragdoll);
+			TestEqual(TEXT("A huge hit to a weak high guard knocks the body down"), Heavy, ECSContactResult::Ragdoll);
 			TestEqual(TEXT("And is not counted as under the guard"), Guard->GetUnderGuardCount(), Under);
 			Guard->SetBlockHeld(false);
+			Player->ApplyTuning();
 			return true;
 		}
 		}
