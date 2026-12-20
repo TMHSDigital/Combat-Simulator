@@ -342,7 +342,16 @@ void UCSGameSettings::Sanitize()
 			SetField(Row.Key, Cleaned);
 		}
 	}
-	SettingsVersion = 1;
+	if (SettingsVersion > CurrentSettingsVersion)
+	{
+		// Written by a newer build (another Steam branch): its fields may mean something else, and
+		// stamping our version over it would make that build migrate twice. Use it, never save it.
+		UE_LOG(LogCombatSimulator, Warning, TEXT("Settings: the file is version %d, newer than this build's %d; changes are not saved."), SettingsVersion, CurrentSettingsVersion);
+		bPersist = false;
+		return;
+	}
+	// Older versions would be migrated here, one step at a time, before the stamp.
+	SettingsVersion = CurrentSettingsVersion;
 }
 
 void UCSGameSettings::ApplyGraphics() const

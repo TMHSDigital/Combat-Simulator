@@ -86,6 +86,24 @@ bool FCSSettingsDefaultsTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCSSettingsNewerVersionTest, "CombatSimulator.CS.Settings.NewerFileIsNotWrittenOver", CSSettingsTests::TestFlags)
+bool FCSSettingsNewerVersionTest::RunTest(const FString& Parameters)
+{
+	// Issue #199: a settings file from a newer build is used but never saved over.
+	UCSGameSettings* Newer = NewObject<UCSGameSettings>();
+	Newer->SettingsVersion = UCSGameSettings::CurrentSettingsVersion + 1;
+	AddExpectedError(TEXT("newer than this build"), EAutomationExpectedErrorFlags::Contains, 1);
+	Newer->Sanitize();
+	TestEqual(TEXT("The newer version is kept"), Newer->SettingsVersion, UCSGameSettings::CurrentSettingsVersion + 1);
+	TestFalse(TEXT("And the file is not written"), Newer->bPersist);
+	UCSGameSettings* Older = NewObject<UCSGameSettings>();
+	Older->bPersist = false;
+	Older->SettingsVersion = 0;
+	Older->Sanitize();
+	TestEqual(TEXT("An older file is stamped with this build's version"), Older->SettingsVersion, UCSGameSettings::CurrentSettingsVersion);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCSSettingsUpdateClampsTest, "CombatSimulator.CS.Settings.UpdateClamps", CSSettingsTests::TestFlags)
 bool FCSSettingsUpdateClampsTest::RunTest(const FString& Parameters)
 {

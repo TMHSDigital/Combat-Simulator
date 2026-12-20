@@ -89,6 +89,9 @@ public:
 	UPROPERTY(Config)
 	int32 SettingsVersion = 1;
 
+	/** The version this build writes. A file from a newer build is read but never written over (issue #199). */
+	static constexpr int32 CurrentSettingsVersion = 1;
+
 	/** Multiplies mouse look. 1 is the tested base speed (create_input_assets.py MOUSE_DEG_PER_COUNT). */
 	UPROPERTY(Config)
 	float MouseSensitivity = 1.f;
