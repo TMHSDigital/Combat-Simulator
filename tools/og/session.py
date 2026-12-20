@@ -313,6 +313,33 @@ def game_changes(repo: Path, state: dict) -> list[str]:
             if p.startswith(GAME_PATHS) and not p.endswith(".md")]
 
 
+def capture_dir_problem(repo: Path, cdir: Path) -> str | None:
+    """Why stills in a --capture-dir cannot stand for the current build, or None (issue #167).
+
+    The directory must hold PNGs and the capture.json that tools/ue/capture.ps1 writes once every
+    camera succeeded, naming the commit it rendered; nothing the cameras show (GAME_PATHS) may
+    have changed between that commit and the working tree since."""
+    if not cdir.is_dir():
+        return "the directory does not exist"
+    if not any(cdir.glob("*.png")):
+        return "the directory holds no .png stills"
+    meta = cdir / "capture.json"
+    try:
+        commit = json.loads(meta.read_text("utf-8-sig")).get("commit") if meta.is_file() else None
+    except (ValueError, AttributeError):
+        commit = None
+    if not (isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit)):
+        return "no capture.json with the commit it was rendered from (an incomplete capture run?)"
+    if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{commit}^{{commit}}"],
+                      capture_output=True).returncode != 0:
+        return f"capture.json names commit {commit[:7]}, which this repository does not have"
+    later = [p for p in _changed_paths(repo, commit) if p.startswith(GAME_PATHS) and not p.endswith(".md")]
+    if later:
+        return (f"{len(later)} game file(s) changed since the captured commit {commit[:7]} "
+                f"(for example {later[0]}): the stills show an older build")
+    return None
+
+
 # What only a look at the running game can check (issue #147): a session that changed any of it
 # ends with a play-test or captures made after the last such change. Config is left out for the
 # same reason as above.
@@ -447,6 +474,13 @@ def end(repo: Path, capture: bool = False, clip: Path | None = None,
             return 1
         print(f"NOTE: --captures-ok: ending without captures although {len(game)} game file(s) "
               "changed.", file=sys.stderr)
+    if capture_dir and not capture:
+        problem = capture_dir_problem(repo, Path(capture_dir))
+        if problem:
+            print(f"og session: --capture-dir {capture_dir}: {problem}", file=sys.stderr)
+            print("Refusing to end the session with those captures; nothing written. Capture "
+                  "again (--capture, or pwsh tools/ue/capture.ps1 -OutDir <dir>).", file=sys.stderr)
+            return 1
     changed, checked = ingame_check(repo, state, capture, capture_dir)
     if checked is None:
         if not unchecked_ok:

@@ -180,6 +180,7 @@ def test_end_blocks_on_secret_in_image(repo):
     (caps / "stage-overview.ocr.txt").write_text("Steamworks  Valve Confidential\n", "utf-8")  # og-secrets: allow
     png(caps / "stage-closeup.png", (200, 10, 10))
     before = git(repo, "rev-parse", "HEAD")
+    capture_meta(repo, caps)
     assert session.end(repo, capture_dir=caps, today=DAY) != 0
     assert git(repo, "rev-parse", "HEAD") == before
     assert not (repo / "docs/devlog/media").exists()
@@ -187,10 +188,19 @@ def test_end_blocks_on_secret_in_image(repo):
     assert (repo / "_scratch/session.json").exists()  # session stays open for a retry
 
 
+def capture_meta(repo, caps, sha=None):
+    """The capture.json tools/ue/capture.ps1 writes after a full run, for HEAD unless given."""
+    caps.mkdir(parents=True, exist_ok=True)
+    sha = sha or git(repo, "rev-parse", "HEAD")
+    (caps / "capture.json").write_text(json.dumps({"commit": sha, "cameras": []}), "utf-8")
+    return sha
+
+
 def test_end_converts_captures_and_updates_index(repo):
     session.start(repo, "Shots", today=DAY)
     caps = repo / "_scratch/capture"
     png(caps / "stage-overview.png")
+    capture_meta(repo, caps)
     assert session.end(repo, capture_dir=caps, today=DAY) == 0
     assert (repo / "docs/devlog/media/2026-11-22-01/stage-overview.webp").is_file()
     row = [l for l in (repo / "docs/captures/INDEX.md").read_text("utf-8").splitlines()
@@ -286,6 +296,7 @@ def test_end_second_scan_block_leaves_no_side_effects(repo, monkeypatch):
     ocr(clip)
     index_before = (repo / "docs/captures/INDEX.md").read_text("utf-8")
     head = git(repo, "rev-parse", "HEAD")
+    capture_meta(repo, caps)
     assert session.end(repo, capture_dir=caps, clip=clip, today=DAY) != 0
     assert git(repo, "rev-parse", "HEAD") == head
     assert not (repo / "docs/devlog/media").exists()
@@ -298,6 +309,7 @@ def test_end_rerun_does_not_duplicate_index_rows(repo):
     caps = repo / "_scratch/capture"
     png(caps / "stage-overview.png")
     session.start(repo, "Twice", today=DAY)
+    capture_meta(repo, caps)
     assert session.end(repo, capture_dir=caps, commit=False, today=DAY) == 0
     assert session.end(repo, capture_dir=caps, commit=False, today=DAY) == 0
     text = (repo / "docs/captures/INDEX.md").read_text("utf-8")
@@ -343,6 +355,7 @@ def test_end_bad_clip_path_fails_before_any_write(repo, monkeypatch):
     caps = repo / "_scratch/capture"
     png(caps / "stage-overview.png")
     head = git(repo, "rev-parse", "HEAD")
+    capture_meta(repo, caps)
     assert session.end(repo, capture_dir=caps, clip=repo / "missing.mp4", today=DAY) != 0
     assert not (repo / "docs/devlog/media").exists()
     assert git(repo, "rev-parse", "HEAD") == head
@@ -450,8 +463,10 @@ def test_end_reads_commit_from_capture_json(repo, monkeypatch, with_capture_flag
     session.start(repo, "Capture sha", today=DAY)
     caps = repo / "_scratch/capture"
     png(caps / "stage-overview.png")
-    sha = "c" * 40
-    (caps / "capture.json").write_text(json.dumps({"commit": sha, "cameras": []}), "utf-8")
+    sha = capture_meta(repo, caps)
+    (repo / "notes.md").write_text("later\n", "utf-8")  # HEAD moves on; the row keeps the captured commit
+    git(repo, "add", "notes.md")
+    git(repo, "commit", "-q", "-m", "docs: later")
     monkeypatch.setattr(session, "_run_capture", lambda r, d: None)
     assert session.end(repo, capture=with_capture_flag, capture_dir=caps, today=DAY) == 0
     row = [l for l in (repo / "docs/captures/INDEX.md").read_text("utf-8").splitlines()
@@ -459,16 +474,37 @@ def test_end_reads_commit_from_capture_json(repo, monkeypatch, with_capture_flag
     assert row.rstrip().endswith(f"| {sha} |")
 
 
-def test_end_ignores_malformed_capture_json_commit(repo):
+@pytest.mark.parametrize("meta", [None, {"commit": "not-a-sha"}, {"commit": "c" * 40}])
+def test_end_refuses_a_capture_dir_without_a_known_commit(repo, capsys, meta):
+    # Issue #167: stills from an unfinished or foreign capture run were published against HEAD.
     session.start(repo, "Bad capture sha", today=DAY)
     caps = repo / "_scratch/capture"
     png(caps / "stage-overview.png")
-    (caps / "capture.json").write_text(json.dumps({"commit": "not-a-sha"}), "utf-8")
-    head = git(repo, "rev-parse", "HEAD")
-    assert session.end(repo, capture_dir=caps, today=DAY) == 0
-    row = [l for l in (repo / "docs/captures/INDEX.md").read_text("utf-8").splitlines()
-           if "stage-overview" in l][0]
-    assert row.rstrip().endswith(f"| {head} |")
+    if meta is not None:
+        (caps / "capture.json").write_text(json.dumps(meta), "utf-8")
+    assert session.end(repo, capture_dir=caps, today=DAY) == 1
+    assert "--capture-dir" in capsys.readouterr().err
+    assert not list((repo / "docs").glob("devlog/*.md"))
+
+
+def test_end_refuses_an_empty_or_missing_capture_dir(repo, capsys):
+    session.start(repo, "No shots", today=DAY)
+    assert session.end(repo, capture_dir=repo / "_scratch/none", today=DAY) == 1
+    empty = repo / "_scratch/empty"
+    capture_meta(repo, empty)
+    assert session.end(repo, capture_dir=empty, today=DAY) == 1
+    err = capsys.readouterr().err
+    assert "does not exist" in err and "no .png" in err
+
+
+def test_end_refuses_captures_older_than_a_game_change(repo, capsys):
+    session.start(repo, "Stale shots", today=DAY)
+    caps = repo / "_scratch/capture"
+    png(caps / "plane-overview.png")
+    capture_meta(repo, caps)
+    game_commit(repo, "Game/Source/CombatSimulator/Thing.cpp", "feat: a thing")
+    assert session.end(repo, capture_dir=caps, today=DAY) == 1
+    assert "Thing.cpp" in capsys.readouterr().err
 
 
 def test_end_commits_only_session_outputs(repo):
@@ -638,6 +674,7 @@ def test_end_refuses_a_game_change_without_captures(repo, capsys):
     assert not list((repo / "docs").glob("devlog/*.md"))  # nothing written
     caps = repo / "_scratch/capture"
     png(caps / "plane-overview.png")
+    capture_meta(repo, caps)
     assert session.end(repo, capture_dir=caps, today=DAY) == 0
 
 
