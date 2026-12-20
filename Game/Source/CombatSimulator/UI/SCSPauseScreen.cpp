@@ -288,7 +288,7 @@ TSharedRef<SWidget> SCSPauseScreen::BuildSettingsTab()
 	{
 		if (Row.Group != Group)
 		{
-			// A heading where the group changes: Look, Display, Audio, Game.
+			// A heading where the group changes: Look, Display, Graphics, Audio, Controls, Game.
 			Group = Row.Group;
 			List->AddSlot().Padding(0.f, Group == UCSGameSettings::Rows()[0].Group ? 0.f : 14.f, 0.f, 4.f)
 			[
@@ -300,6 +300,19 @@ TSharedRef<SWidget> SCSPauseScreen::BuildSettingsTab()
 		}
 		const FName Key = Row.Key;
 		const float Default = Row.Default;
+		if (Row.Choices.Num() > 0)
+		{
+			// Named options (graphics quality, window mode, frame rate limit): the value is the index.
+			List->AddSlot().Padding(0.f, 3.f)
+			[
+				SNew(SCSChoiceRow)
+				.Label(Row.Label)
+				.Choices(Row.Choices)
+				.Index_Lambda([Key] { return FMath::RoundToInt(UCSGameSettings::Get()->GetValue(Key)); })
+				.OnChosen_Lambda([Key](int32 Index) { UCSGameSettings::Get()->Update(Key, float(Index)); })
+			];
+			continue;
+		}
 		List->AddSlot().Padding(0.f, 3.f)
 		[
 			SNew(SCSValueRow)

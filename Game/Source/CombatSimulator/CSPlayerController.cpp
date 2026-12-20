@@ -79,6 +79,9 @@ void ACSPlayerController::ApplySettings()
 		{
 			Audio->SetTransientPrimaryVolume(Settings->MasterVolume);
 		}
+		// Quality, window mode, vsync and frame rate limit (issue #163); does nothing in the editor
+		// and when none of them changed since the last call.
+		Settings->ApplyGraphics();
 	}
 	UCSDamageComponent::SetBruisesShown(Settings->bShowBruises);
 	ACSCharacter* Possessed = Cast<ACSCharacter>(GetPawn());

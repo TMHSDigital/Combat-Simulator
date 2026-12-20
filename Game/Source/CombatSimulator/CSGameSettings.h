@@ -16,6 +16,8 @@ struct FCSSettingRow
 	float Max = 1.f;
 	float Step = 0.1f;
 	float Default = 0.f;
+	/** Named options (a choice row): the value is the index, Min 0, Max the last index, Step 1. */
+	TArray<FString> Choices;
 };
 
 /**
@@ -134,6 +136,33 @@ public:
 	/** The sprint key starts and stops the sprint with each press instead of while held (Issue #92). */
 	UPROPERTY(Config)
 	bool bToggleSprint = false;
+
+	/** Overall graphics quality: 0 Low, 1 Medium, 2 High, 3 Epic (the engine's scalability levels). */
+	UPROPERTY(Config)
+	int32 GraphicsQuality = 3;
+
+	/** 0 fullscreen, 1 borderless window, 2 window (EWindowMode order). A -windowed, -fullscreen or -ResX switch wins. */
+	UPROPERTY(Config)
+	int32 WindowMode = 1;
+
+	/** Waits for the display's refresh before showing a frame. */
+	UPROPERTY(Config)
+	bool bVSync = false;
+
+	/** Index into FrameRateCaps: 0 unlimited. */
+	UPROPERTY(Config)
+	int32 FrameRateCap = 0;
+
+	/** Frames per second for each FrameRateCap choice; 0 is no limit. */
+	static constexpr float FrameRateCaps[] = {0.f, 30.f, 60.f, 120.f, 144.f, 240.f};
+
+	/**
+	 * Pushes the graphics settings (quality, window mode, vsync, frame rate limit) to the engine's
+	 * UGameUserSettings, which keeps them for the next start too. Only in the game, never in the
+	 * editor (it would change the editor's own viewport), and only when one of them changed since the
+	 * last call, so a mouse-sensitivity drag does not reapply the window. Issue #163.
+	 */
+	void ApplyGraphics() const;
 
 	/** The field of view the tuning's ThirdPersonFOV is measured from: FieldOfView minus this is added to the camera. */
 	static constexpr float BaseFieldOfView = 75.f;

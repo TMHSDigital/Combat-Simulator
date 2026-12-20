@@ -1,6 +1,9 @@
 #include "CSGameSettings.h"
 
 #include "CombatSimulator.h"
+#include "Engine/Engine.h"
+#include "GameFramework/GameUserSettings.h"
+#include "Misc/CommandLine.h"
 
 namespace
 {
@@ -16,6 +19,10 @@ namespace
 	const FName PauseOnFocusLossKey(TEXT("PauseOnFocusLoss"));
 	const FName ToggleBlockKey(TEXT("ToggleBlock"));
 	const FName ToggleSprintKey(TEXT("ToggleSprint"));
+	const FName GraphicsQualityKey(TEXT("GraphicsQuality"));
+	const FName WindowModeKey(TEXT("WindowMode"));
+	const FName VSyncKey(TEXT("VSync"));
+	const FName FrameRateCapKey(TEXT("FrameRateCap"));
 
 	FCSSettingRow NumberRow(FName Key, const TCHAR* Label, float Min, float Max, float Step, float Default, const TCHAR* Group = TEXT("Look"))
 	{
@@ -41,6 +48,13 @@ namespace
 		Row.Max = 1.f;
 		Row.Step = 1.f;
 		Row.Default = bDefault ? 1.f : 0.f;
+		return Row;
+	}
+
+	FCSSettingRow ChoiceRow(FName Key, const TCHAR* Label, TArray<FString> Choices, int32 Default, const TCHAR* Group)
+	{
+		FCSSettingRow Row = NumberRow(Key, Label, 0.f, float(FMath::Max(Choices.Num() - 1, 0)), 1.f, float(Default), Group);
+		Row.Choices = MoveTemp(Choices);
 		return Row;
 	}
 
@@ -94,6 +108,10 @@ const TArray<FCSSettingRow>& UCSGameSettings::Rows()
 		NumberRow(CameraShakeKey, TEXT("Camera shake"), 0.f, 1.f, 0.05f, 1.f, TEXT("Display")),
 		NumberRow(HitPauseKey, TEXT("Hit pause"), 0.f, 1.f, 0.05f, 1.f, TEXT("Display")),
 		SwitchRow(ShowBruisesKey, TEXT("Show bruises"), true, TEXT("Display")),
+		ChoiceRow(GraphicsQualityKey, TEXT("Quality"), {TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Epic")}, 3, TEXT("Graphics")),
+		ChoiceRow(WindowModeKey, TEXT("Window"), {TEXT("Fullscreen"), TEXT("Borderless"), TEXT("Windowed")}, 1, TEXT("Graphics")),
+		SwitchRow(VSyncKey, TEXT("Vertical sync"), false, TEXT("Graphics")),
+		ChoiceRow(FrameRateCapKey, TEXT("Frame rate limit"), {TEXT("Unlimited"), TEXT("30"), TEXT("60"), TEXT("120"), TEXT("144"), TEXT("240")}, 0, TEXT("Graphics")),
 		NumberRow(MasterVolumeKey, TEXT("Master volume"), 0.f, 1.f, 0.05f, 1.f, TEXT("Audio")),
 		SwitchRow(ToggleBlockKey, TEXT("Toggle block"), false, TEXT("Controls")),
 		SwitchRow(ToggleSprintKey, TEXT("Toggle sprint"), false, TEXT("Controls")),
@@ -157,6 +175,22 @@ float UCSGameSettings::GetValue(FName Key) const
 	{
 		return bToggleSprint ? 1.f : 0.f;
 	}
+	if (Key == GraphicsQualityKey)
+	{
+		return float(GraphicsQuality);
+	}
+	if (Key == WindowModeKey)
+	{
+		return float(WindowMode);
+	}
+	if (Key == VSyncKey)
+	{
+		return bVSync ? 1.f : 0.f;
+	}
+	if (Key == FrameRateCapKey)
+	{
+		return float(FrameRateCap);
+	}
 	return 0.f;
 }
 
@@ -209,6 +243,22 @@ bool UCSGameSettings::SetField(FName Key, float Value)
 	else if (Key == ToggleSprintKey)
 	{
 		bToggleSprint = Value >= 0.5f;
+	}
+	else if (Key == GraphicsQualityKey)
+	{
+		GraphicsQuality = FMath::RoundToInt(Value);
+	}
+	else if (Key == WindowModeKey)
+	{
+		WindowMode = FMath::RoundToInt(Value);
+	}
+	else if (Key == VSyncKey)
+	{
+		bVSync = Value >= 0.5f;
+	}
+	else if (Key == FrameRateCapKey)
+	{
+		FrameRateCap = FMath::RoundToInt(Value);
 	}
 	else
 	{
@@ -293,4 +343,33 @@ void UCSGameSettings::Sanitize()
 		}
 	}
 	SettingsVersion = 1;
+}
+
+void UCSGameSettings::ApplyGraphics() const
+{
+	UGameUserSettings* User = GEngine ? GEngine->GetGameUserSettings() : nullptr;
+	if (GIsEditor || !User)
+	{
+		return;
+	}
+	static int32 Applied[4] = {INDEX_NONE, INDEX_NONE, INDEX_NONE, INDEX_NONE};
+	const int32 Now[4] = {GraphicsQuality, WindowMode, bVSync ? 1 : 0, FrameRateCap};
+	if (FMemory::Memcmp(Applied, Now, sizeof(Now)) == 0)
+	{
+		return;
+	}
+	FMemory::Memcpy(Applied, Now, sizeof(Now));
+	User->SetOverallScalabilityLevel(FMath::Clamp(GraphicsQuality, 0, 3));
+	User->SetVSyncEnabled(bVSync);
+	User->SetFrameRateLimit(FrameRateCaps[FMath::Clamp(FrameRateCap, 0, int32(UE_ARRAY_COUNT(FrameRateCaps)) - 1)]);
+	const EWindowMode::Type Mode = EWindowMode::ConvertIntToWindowMode(FMath::Clamp(WindowMode, 0, 2));
+	User->SetFullscreenMode(Mode);
+	if (Mode != EWindowMode::Windowed)
+	{
+		User->SetScreenResolution(User->GetDesktopResolution());
+	}
+	// Command-line overrides win: a play-test, capture or start check passes -windowed and -ResX.
+	User->ApplySettings(/*bCheckForCommandLineOverrides*/ true);
+	UE_LOG(LogCombatSimulator, Log, TEXT("Settings: graphics quality %d, window mode %d, vsync %d, frame rate limit %g"),
+		GraphicsQuality, WindowMode, bVSync ? 1 : 0, FrameRateCaps[FMath::Clamp(FrameRateCap, 0, int32(UE_ARRAY_COUNT(FrameRateCaps)) - 1)]);
 }

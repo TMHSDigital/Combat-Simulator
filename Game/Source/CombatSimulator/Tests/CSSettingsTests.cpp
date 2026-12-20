@@ -76,7 +76,7 @@ bool FCSSettingsDefaultsTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Bruises show"), Settings->bShowBruises);
 	TestFalse(TEXT("Block is held, not toggled"), Settings->bToggleBlock);
 	TestFalse(TEXT("Sprint is held, not toggled"), Settings->bToggleSprint);
-	TestEqual(TEXT("Twelve rows"), UCSGameSettings::Rows().Num(), 12);
+	TestEqual(TEXT("Sixteen rows"), UCSGameSettings::Rows().Num(), 16);
 	for (const FCSSettingRow& Row : UCSGameSettings::Rows())
 	{
 		TestEqual(FString::Printf(TEXT("%s reads its default"), *Row.Key.ToString()), Settings->GetValue(Row.Key), Row.Default);
@@ -158,7 +158,24 @@ bool FCSSettingsDisplayRowsTest::RunTest(const FString& Parameters)
 	{
 		Groups.AddUnique(Row.Group.ToString());
 	}
-	TestEqual(TEXT("Grouped Look, Display, Audio, Controls, Game, in that order"), FString::Join(Groups, TEXT(",")), FString(TEXT("Look,Display,Audio,Controls,Game")));
+	TestEqual(TEXT("Grouped Look, Display, Graphics, Audio, Controls, Game, in that order"), FString::Join(Groups, TEXT(",")), FString(TEXT("Look,Display,Graphics,Audio,Controls,Game")));
+	// Graphics (issue #163): named choices whose value is the index.
+	const FCSSettingRow* Quality = UCSGameSettings::FindRow(TEXT("GraphicsQuality"));
+	if (TestNotNull(TEXT("A quality row"), Quality))
+	{
+		TestEqual(TEXT("Four quality levels"), Quality->Choices.Num(), 4);
+		TestEqual(TEXT("Its range is the choices"), Quality->Max, 3.f);
+	}
+	TestTrue(TEXT("Quality set"), Settings->Update(TEXT("GraphicsQuality"), 9.f));
+	TestEqual(TEXT("Quality is clamped to the last level"), Settings->GraphicsQuality, 3);
+	TestTrue(TEXT("Quality lowered"), Settings->Update(TEXT("GraphicsQuality"), 1.f));
+	TestEqual(TEXT("Medium"), Settings->GraphicsQuality, 1);
+	TestTrue(TEXT("Windowed"), Settings->Update(TEXT("WindowMode"), 2.f));
+	TestEqual(TEXT("Window mode 2"), Settings->WindowMode, 2);
+	TestTrue(TEXT("Vsync on"), Settings->Update(TEXT("VSync"), 1.f));
+	TestTrue(TEXT("Vsync is a switch"), Settings->bVSync);
+	TestTrue(TEXT("Frame rate limit 60"), Settings->Update(TEXT("FrameRateCap"), 2.f));
+	TestEqual(TEXT("60 frames"), UCSGameSettings::FrameRateCaps[Settings->FrameRateCap], 60.f);
 	TestTrue(TEXT("Toggle block on"), Settings->Update(TEXT("ToggleBlock"), 1.f));
 	TestTrue(TEXT("Toggle block is on"), Settings->bToggleBlock);
 	TestTrue(TEXT("Toggle sprint on"), Settings->Update(TEXT("ToggleSprint"), 1.f));
