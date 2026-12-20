@@ -328,9 +328,12 @@ void ACSPlayerController::DrawReticle(AHUD* HUD, UCanvas* Canvas)
 void ACSPlayerController::HandleActivationChanged(const bool bActive)
 {
 	// Never in the editor (it would pause play whenever another panel takes focus) or in a scripted
-	// run (a play-test or the release start check runs unattended).
-	const bool bScripted = GIsEditor || FParse::Param(FCommandLine::Get(), TEXT("CSNoFocusPause"))
-		|| FCString::Strifind(FCommandLine::Get(), TEXT("CSPlaytest=")) || FCString::Strifind(FCommandLine::Get(), TEXT("CSSmokeTest="));
+	// run: a play-test, the release start check and a capture job run unattended, and a paused
+	// capture would publish stills with the pause screen over them (issue #160).
+	const TCHAR* Cmd = FCommandLine::Get();
+	const bool bScripted = GIsEditor || FParse::Param(Cmd, TEXT("CSNoFocusPause"))
+		|| FCString::Strifind(Cmd, TEXT("CSPlaytest=")) || FCString::Strifind(Cmd, TEXT("CSSmokeTest="))
+		|| FCString::Strifind(Cmd, TEXT("CSCapture="));
 	if (ShouldPauseOnFocusLoss(UCSGameSettings::Get()->bPauseOnFocusLoss, bActive, bPauseScreenOpen, bScripted))
 	{
 		SetPauseScreenOpen(true);
