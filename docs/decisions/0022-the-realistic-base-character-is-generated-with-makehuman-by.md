@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date: 2026-11-27
-Issue: [#72](https://github.com/TMHSDigital/Open-Game-1/issues/72)
+Issue: [#72](https://github.com/TMHSDigital/Combat-Simulator/issues/72)
 Supersedes: none
 
 ## Context

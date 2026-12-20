@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date: 2026-11-27
-Issue: [#77](https://github.com/TMHSDigital/Open-Game-1/issues/77)
+Issue: [#77](https://github.com/TMHSDigital/Combat-Simulator/issues/77)
 Supersedes: 0016 in part (the punch steered through the physics body)
 
 ## Context

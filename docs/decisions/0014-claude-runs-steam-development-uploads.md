@@ -2,7 +2,7 @@
 
 Status: Superseded by 0024
 Date: 2026-11-23
-Issue: [#15](https://github.com/TMHSDigital/Open-Game-1/issues/15)
+Issue: [#15](https://github.com/TMHSDigital/Combat-Simulator/issues/15)
 Supersedes: none (amends who runs uploads in 0007 and 0010)
 
 ## Context
@@ -30,6 +30,6 @@ The `default` branch does not change hands. No script sets `default` live; the o
 
 ## Links
 
-- Open decision: OD-014 ([#15](https://github.com/TMHSDigital/Open-Game-1/issues/15))
+- Open decision: OD-014 ([#15](https://github.com/TMHSDigital/Combat-Simulator/issues/15))
 - [0007: Single git branch and Steam release flow](0007-single-git-branch-and-steam-release-flow.md)
 - [0010: Steam uploads use the owner's account](0010-steam-uploads-use-owner-account.md)

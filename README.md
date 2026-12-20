@@ -10,11 +10,11 @@
 
 <br /><br />
 
-[![Website](https://img.shields.io/badge/Website-tmhsdigital.github.io%2FOpen--Game--1-c26a2a?style=for-the-badge)](https://tmhsdigital.github.io/Open-Game-1/)
-[![Open decisions](https://img.shields.io/badge/Open_decisions-weigh_in-4f7fae?style=for-the-badge)](https://github.com/TMHSDigital/Open-Game-1/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)
+[![Website](https://img.shields.io/badge/Website-tmhsdigital.github.io%2FCombat--Simulator-c26a2a?style=for-the-badge)](https://tmhsdigital.github.io/Combat-Simulator/)
+[![Open decisions](https://img.shields.io/badge/Open_decisions-weigh_in-4f7fae?style=for-the-badge)](https://github.com/TMHSDigital/Combat-Simulator/issues?q=is%3Aissue+is%3Aopen+label%3Adecision)
 
-[![checks](https://github.com/TMHSDigital/Open-Game-1/actions/workflows/checks.yml/badge.svg)](https://github.com/TMHSDigital/Open-Game-1/actions/workflows/checks.yml)
-[![pages](https://github.com/TMHSDigital/Open-Game-1/actions/workflows/pages.yml/badge.svg)](https://github.com/TMHSDigital/Open-Game-1/actions/workflows/pages.yml)
+[![checks](https://github.com/TMHSDigital/Combat-Simulator/actions/workflows/checks.yml/badge.svg)](https://github.com/TMHSDigital/Combat-Simulator/actions/workflows/checks.yml)
+[![pages](https://github.com/TMHSDigital/Combat-Simulator/actions/workflows/pages.yml/badge.svg)](https://github.com/TMHSDigital/Combat-Simulator/actions/workflows/pages.yml)
 [![Unreal Engine 5.8](https://img.shields.io/badge/Unreal_Engine-5.8-313131?logo=unrealengine&logoColor=white)](Game/)
 [![License: source-available](https://img.shields.io/badge/license-source--available-lightgrey)](#license)
 
@@ -46,7 +46,7 @@ It is an early prototype, made by one developer, and every design decision, work
 | **Phase** | Early prototype. Movement, a physics body that staggers and falls, simulation runs, five strikes (jab, straight, two hooks, a kick), a block and a dodge, stamina, an opponent that fights back, and six blunt weapons to swing. Realistic bodies (decision 0021), full-body motion-captured jab, cross, rear hook, walk, jog and run (decision 0031), motion-captured weapon swings, a weapon spawn menu. |
 | **Engine** | Unreal Engine 5.8, C++ project in [`Game/`](Game/): a start plane, a movement gym and a capture stage |
 | **Latest block** | [Decision 0031](docs/decisions/0031-strikes-and-locomotion-are-full-body-cmu-retargets.md): strikes and locomotion become full-body CMU retargets; [0030](docs/decisions/0030-a-weapon-spawn-menu-puts-any-weapon-in-the-player-s-hand.md): a weapon spawn menu |
-| **Steam** | Build 0.1.36 is live on the private development branch; build 0.1.23 is live on the default branch (promoted 2026-11-29 UTC); the game is not publicly available yet ([setup checklist](docs/steam/SETUP-CHECKLIST.md), [build history](https://tmhsdigital.github.io/Open-Game-1/builds.html)) |
+| **Steam** | Build 0.1.36 is live on the private development branch; build 0.1.23 is live on the default branch (promoted 2026-11-29 UTC); the game is not publicly available yet ([setup checklist](docs/steam/SETUP-CHECKLIST.md), [build history](https://tmhsdigital.github.io/Combat-Simulator/builds.html)) |
 | **Latest devlog** | [Polish the README and Pages site, and add hosted CI](docs/devlog/2026-12-09-01-polish-the-readme-and-pages-site-and-add.md) |
 
 ## In the build
@@ -88,12 +88,12 @@ These are the default keys. The pause screen's Keys tab changes them, for the ke
 
 | Where | What you get |
 |---|---|
-| [Devlog site](https://tmhsdigital.github.io/Open-Game-1/) | One entry per work session: the goal, what changed, the decisions it touched, and screenshots |
-| [Feed](https://tmhsdigital.github.io/Open-Game-1/feed.xml) | An Atom feed of the devlog entries, for any feed reader |
-| [Gallery](https://tmhsdigital.github.io/Open-Game-1/gallery.html) | Each fixed camera with a slider to scrub through its shots over time |
-| [Decisions](https://tmhsdigital.github.io/Open-Game-1/decisions.html) | What is settled, why, and what was rejected |
-| [Open questions](https://github.com/TMHSDigital/Open-Game-1/issues?q=is%3Aissue+is%3Aopen+label%3Adecision) | GitHub Issues where anyone can comment before a decision is made |
-| [Steam builds](https://tmhsdigital.github.io/Open-Game-1/builds.html) | Every upload, and when it went live on each Steam branch |
+| [Devlog site](https://tmhsdigital.github.io/Combat-Simulator/) | One entry per work session: the goal, what changed, the decisions it touched, and screenshots |
+| [Feed](https://tmhsdigital.github.io/Combat-Simulator/feed.xml) | An Atom feed of the devlog entries, for any feed reader |
+| [Gallery](https://tmhsdigital.github.io/Combat-Simulator/gallery.html) | Each fixed camera with a slider to scrub through its shots over time |
+| [Decisions](https://tmhsdigital.github.io/Combat-Simulator/decisions.html) | What is settled, why, and what was rejected |
+| [Open questions](https://github.com/TMHSDigital/Combat-Simulator/issues?q=is%3Aissue+is%3Aopen+label%3Adecision) | GitHub Issues where anyone can comment before a decision is made |
+| [Steam builds](https://tmhsdigital.github.io/Combat-Simulator/builds.html) | Every upload, and when it went live on each Steam branch |
 
 Watch the repository (Watch, Custom, Releases and Issues) to get notified when builds ship and new questions open.
 
@@ -142,9 +142,9 @@ The game's design is being worked out in the open. A few of the open questions, 
 
 | | Question |
 |---|---|
-| [OD-003](https://github.com/TMHSDigital/Open-Game-1/issues/3) | Modding technology: content plugins, a scripting layer, or both |
-| [OD-005](https://github.com/TMHSDigital/Open-Game-1/issues/5) | Multiplayer: none, local or online |
-| [OD-007](https://github.com/TMHSDigital/Open-Game-1/issues/7) | Monetization and price |
+| [OD-003](https://github.com/TMHSDigital/Combat-Simulator/issues/3) | Modding technology: content plugins, a scripting layer, or both |
+| [OD-005](https://github.com/TMHSDigital/Combat-Simulator/issues/5) | Multiplayer: none, local or online |
+| [OD-007](https://github.com/TMHSDigital/Combat-Simulator/issues/7) | Monetization and price |
 
 [All open questions](docs/OPEN-DECISIONS.md)
 
@@ -185,8 +185,8 @@ The project is developed on Windows. A fresh clone needs these steps once; the s
 
 ## Contributing
 
-This is a solo project built in public. Pull requests are not accepted for now ([OD-011](https://github.com/TMHSDigital/Open-Game-1/issues/11)), but comments on the open-question Issues are welcome and read.
+This is a solo project built in public. Pull requests are not accepted for now ([OD-011](https://github.com/TMHSDigital/Combat-Simulator/issues/11)), but comments on the open-question Issues are welcome and read.
 
 ## License
 
-Source-available, all rights reserved. The source is public for viewing and learning only: viewing or forking it grants no license to use, copy, modify or distribute it. Third-party assets keep their own licenses (see [`CREDITS.md`](CREDITS.md)). Mod terms will be published separately ([OD-002](https://github.com/TMHSDigital/Open-Game-1/issues/2)). Full text in [LICENSE](LICENSE).
+Source-available, all rights reserved. The source is public for viewing and learning only: viewing or forking it grants no license to use, copy, modify or distribute it. Third-party assets keep their own licenses (see [`CREDITS.md`](CREDITS.md)). Mod terms will be published separately ([OD-002](https://github.com/TMHSDigital/Combat-Simulator/issues/2)). Full text in [LICENSE](LICENSE).

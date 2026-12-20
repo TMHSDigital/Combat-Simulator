@@ -2,7 +2,7 @@
 
 Status: Accepted
 Date: 2026-11-22
-Issue: [#1](https://github.com/TMHSDigital/Open-Game-1/issues/1)
+Issue: [#1](https://github.com/TMHSDigital/Combat-Simulator/issues/1)
 Supersedes: none
 
 ## Context
@@ -40,6 +40,6 @@ The owner chose none of these as the starting point and set a narrower first goa
 
 ## Links
 
-- Open decision: OD-001 ([#1](https://github.com/TMHSDigital/Open-Game-1/issues/1))
+- Open decision: OD-001 ([#1](https://github.com/TMHSDigital/Combat-Simulator/issues/1))
 - [0003: Engine: Unreal Engine 5.8, DCC: Blender](0003-engine-unreal-5-8-dcc-blender.md)
 - [0004: Third-party asset license policy](0004-third-party-asset-license-policy.md)

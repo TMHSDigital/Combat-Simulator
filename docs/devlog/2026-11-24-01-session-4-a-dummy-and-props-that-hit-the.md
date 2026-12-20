@@ -6,7 +6,7 @@ start_sha: 077601df948445f6628856feeb0685f78b72cc38
 end_sha: e673219eb73d5272ddb5ea91c1c05cf5542c8728
 decisions: [ADR-0015, OD-015]
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
-clip: https://github.com/TMHSDigital/Open-Game-1/releases/download/media-2026-11/2026-11-24-01.mp4
+clip: https://github.com/TMHSDigital/Combat-Simulator/releases/download/media-2026-11/2026-11-24-01.mp4
 ---
 
 # 2026-11-24-01: Session 4: a dummy and props that hit the character, pause and settings, tuning sliders in the Steam build (#16, #17, #18)
@@ -68,4 +68,4 @@ Next: upload this as build 0.1.4 to the development branch, then plan the dummy,
 
 ## Clip
 
-[Session clip](https://github.com/TMHSDigital/Open-Game-1/releases/download/media-2026-11/2026-11-24-01.mp4)
+[Session clip](https://github.com/TMHSDigital/Combat-Simulator/releases/download/media-2026-11/2026-11-24-01.mp4)
