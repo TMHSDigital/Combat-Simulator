@@ -8,6 +8,7 @@
 #include "Misc/AutomationTest.h"
 #include "CSLandingProbe.h"
 #include "CSCharacter.h"
+#include "CSGuardComponent.h"
 
 void UCSLandingProbe::Listen(ACSCharacter* InCharacter)
 {
@@ -176,6 +177,21 @@ bool FCSMovementTuningAppliedTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Crouch gait crouches the character"), Sim.Character->bIsCrouched);
 	Sim.Run(FVector::ForwardVector, 2.f);
 	TestNearlyEqual(TEXT("Crouched top speed"), Sim.Speed2D(), 120.f, 1.f);
+	// Crouched, the block raises the body guard, and its speed cap must hold there as standing
+	// (issue #161): the crouched speed came from CrouchSpeed alone before.
+	if (UCSGuardComponent* Guard = Sim.Character->GetGuard())
+	{
+		Guard->SetBlockHeld(true);
+		Sim.Run(FVector::ForwardVector, 1.f);
+		if (TestTrue(TEXT("Crouched, holding block raises the guard"), Guard->IsGuardUp()))
+		{
+			TestEqual(TEXT("It is the body guard"), Guard->GetGuardHeight(), ECSGuardHeight::Body);
+			TestTrue(TEXT("The guard slows the crouched walk"), Sim.Speed2D() < 120.f * 0.75f);
+		}
+		Guard->SetBlockHeld(false);
+		Sim.Run(FVector::ForwardVector, 1.f);
+		TestNearlyEqual(TEXT("Guard down, the crouched top speed is back"), Sim.Speed2D(), 120.f, 1.f);
+	}
 
 	// Sprint ramps up to its speed rather than snapping, so hold it long enough to arrive.
 	Sim.Character->SetGait(ECSGait::Sprint);

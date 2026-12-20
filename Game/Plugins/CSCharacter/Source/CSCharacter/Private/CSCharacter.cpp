@@ -954,7 +954,12 @@ void ACSCharacter::Tick(float DeltaSeconds)
 		? FMath::Clamp((Cap - T.JogSpeed) / (T.SprintSpeed - T.JogSpeed), 0.f, 1.f)
 		: 0.f;
 	Move->GroundFriction = T.GroundFriction * FMath::Lerp(1.f, T.SprintGripScale, SprintShare);
-	Move->MaxWalkSpeedCrouched = T.CrouchSpeed * SlopeSpeedFactor;
+	// Crouched, the movement component reads MaxWalkSpeedCrouched, not MaxWalkSpeed: give it the
+	// same cap, so the stance, the body guard (only held crouched) and the dodge apply there too
+	// (issue #161). The crouch gait's cap starts from CrouchSpeed; still crouched under another
+	// gait (standing up is blocked), it stays at most CrouchSpeed.
+	const float CrouchedCap = Gait == ECSGait::Crouch ? Cap : FMath::Min(Cap, T.CrouchSpeed);
+	Move->MaxWalkSpeedCrouched = CrouchedCap * SlopeSpeedFactor;
 }
 
 void ACSCharacter::Landed(const FHitResult& Hit)
