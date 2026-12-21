@@ -41,12 +41,32 @@ namespace CSAttacksTests
 		TArray<float> Sizes;
 		float Value = 0.f;
 
+		double GameStart = -1.0;
+
 		void Next()
 		{
 			++Stage;
 			StageStart = FPlatformTime::Seconds();
+			const UWorld* World = CSPlayRig::PlayWorld();
+			GameStart = World ? World->GetTimeSeconds() : -1.0;
 		}
-		double Waited() const { return FPlatformTime::Seconds() - StageStart; }
+		/** Game seconds since the stage began: settle and duration waits run on game time, so a slow
+		 * machine gets as many frames as a fast one (issue #174). */
+		double Waited()
+		{
+			const UWorld* World = CSPlayRig::PlayWorld();
+			if (!World)
+			{
+				return 0.0;
+			}
+			if (GameStart < 0.0)
+			{
+				GameStart = World->GetTimeSeconds();
+			}
+			return World->GetTimeSeconds() - GameStart;
+		}
+		/** Wall-clock seconds since the stage began: for time-outs only. */
+		double WallWaited() const { return FPlatformTime::Seconds() - StageStart; }
 	};
 
 	void RestoreStoreFile()
@@ -191,7 +211,7 @@ bool FCSAttacksEveryMoveLandsTest::RunTest(const FString& Parameters)
 		UWorld* World = PlayWorld();
 		ACSGameMode* Mode = World ? Cast<ACSGameMode>(World->GetAuthGameMode()) : nullptr;
 		UCSRunDirector* Director = Mode ? Mode->GetRunDirector() : nullptr;
-		if (!Director || Run->Waited() > 30.0)
+		if (!Director || Run->WallWaited() > 30.0)
 		{
 			AddError(FString::Printf(TEXT("Stage %d case %d did not finish"), Run->Stage, Run->Case));
 			return true;
@@ -303,7 +323,7 @@ bool FCSAttacksBufferedPressTest::RunTest(const FString& Parameters)
 		UWorld* World = PlayWorld();
 		ACSCharacter* Player = PlayerCharacter(World);
 		UCSStrikeComponent* Strike = Player ? Player->GetStrike() : nullptr;
-		if (!Strike || Run->Waited() > 10.0)
+		if (!Strike || Run->WallWaited() > 10.0)
 		{
 			AddError(FString::Printf(TEXT("Stage %d did not finish"), Run->Stage));
 			UCSStrikeComponent::OnStrikeStarted.Remove(Run->Handle);
@@ -401,7 +421,7 @@ bool FCSAttacksToggleInputsTest::RunTest(const FString& Parameters)
 		ACSCharacter* Player = PlayerCharacter(World);
 		UCSGuardComponent* Guard = Player ? Player->GetGuard() : nullptr;
 		UCSStaminaComponent* Stamina = Player ? Player->GetStamina() : nullptr;
-		if (!Guard || !Stamina || Run->Waited() > 10.0)
+		if (!Guard || !Stamina || Run->WallWaited() > 10.0)
 		{
 			AddError(FString::Printf(TEXT("Stage %d did not finish"), Run->Stage));
 			return true;
@@ -519,7 +539,7 @@ bool FCSAttacksStaminaTest::RunTest(const FString& Parameters)
 		UCSStaminaComponent* Stamina = Player ? Player->GetStamina() : nullptr;
 		UCSStrikeComponent* Strike = Player ? Player->GetStrike() : nullptr;
 		UCSGuardComponent* Guard = Player ? Player->GetGuard() : nullptr;
-		if (!Stamina || !Strike || !Guard || Run->Waited() > 20.0)
+		if (!Stamina || !Strike || !Guard || Run->WallWaited() > 20.0)
 		{
 			AddError(FString::Printf(TEXT("Stage %d did not finish"), Run->Stage));
 			return true;
@@ -619,7 +639,7 @@ bool FCSAttacksPlaytestTest::RunTest(const FString& Parameters)
 		}
 		if (Runner->IsRunning())
 		{
-			if (Run->Waited() > 90.0)
+			if (Run->WallWaited() > 90.0)
 			{
 				AddError(TEXT("The scenarios did not finish in 90 s"));
 				return true;
