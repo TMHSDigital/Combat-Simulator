@@ -112,7 +112,32 @@ def write_arenas():
         unreal.log(f"create_content_assets: {asset}")
 
 
+CHALLENGE_DIR = "/Game/Data/Challenges"
+# The first challenge of the ladder, the format sample (decision 0032): one standing dummy on the
+# training plane, three knockdowns, no time limit; silver under 60 s, gold under 30 s; unlocks nothing.
+FIRST_STEPS_SETUP = (
+    '{"version":3,"map":"L_Plane","opponentStyle":"standard","weapons":{"player":"","opponent":""},'
+    '"values":{"Dummies":1,"Opponents":0,"TimeLimit":0,"KnockdownGoal":3}}'
+)
+
+
+def write_challenges():
+    da = load_or_create(CHALLENGE_DIR, "DA_Challenge_FirstSteps", unreal.CSChallengeDefinition)
+    da.set_editor_property("id", "first_steps")
+    da.set_editor_property("title", "First steps")
+    da.set_editor_property("briefing", "A dummy that stands still. Knock it down three times.")
+    da.set_editor_property("setup_json", FIRST_STEPS_SETUP)
+    da.set_editor_property("goal", unreal.CSChallengeGoal.KNOCKDOWNS)
+    da.set_editor_property("goal_count", 3)
+    da.set_editor_property("silver_seconds", 60.0)
+    da.set_editor_property("gold_seconds", 30.0)
+    da.set_editor_property("ladder_index", 0)
+    unreal.EditorAssetLibrary.save_loaded_asset(da)
+    unreal.log("create_content_assets: DA_Challenge_FirstSteps")
+
+
 write_weapons()
 write_moves()
 write_styles()
 write_arenas()
+write_challenges()

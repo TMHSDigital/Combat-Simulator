@@ -10,6 +10,7 @@ class UCSWeaponDefinition;
 class UCSStrikeMoveDefinition;
 class UCSOpponentStyle;
 class UCSArenaDefinition;
+class UCSChallengeDefinition;
 
 /**
  * Turns definition assets into the rows the game reads, and says what is wrong with them
@@ -50,6 +51,12 @@ public:
 	/** Loads, validates and registers every definition again. */
 	void Reload();
 
+	/** The challenges in ladder order. */
+	const TArray<TObjectPtr<UCSChallengeDefinition>>& GetChallenges() const { return Challenges; }
+
+	/** Every content id some challenge unlocks: everything else is free (decision 0032). */
+	TSet<FPrimaryAssetId> GetLockable() const;
+
 	/** The arenas' maps as long package names ("/Game/Maps/L_Plane"), in arena order. */
 	TArray<FString> GetArenaMapPackages() const;
 
@@ -61,6 +68,10 @@ public:
 
 private:
 	TArray<FString> Problems;
+
+	/** The challenges in ladder order, kept loaded. */
+	UPROPERTY()
+	TArray<TObjectPtr<UCSChallengeDefinition>> Challenges;
 
 	/** The arenas in their order, kept loaded. */
 	UPROPERTY()

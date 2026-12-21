@@ -4,6 +4,8 @@
 #include "CSStrikeMoveDefinition.h"
 #include "../Opponent/CSOpponentStyle.h"
 #include "CSArenaDefinition.h"
+#include "CSChallengeDefinition.h"
+#include "../Run/CSRunSetup.h"
 #include "CSWeaponDefinition.h"
 #include "Engine/AssetManager.h"
 #include "Engine/GameInstance.h"
@@ -242,6 +244,36 @@ void UCSContentSubsystem::Reload()
 		UE_LOG(LogCombatSimulator, Error, TEXT("Content: %s"), *Problem);
 	}
 	Problems.Append(ArenaProblems);
+
+	Challenges.Reset();
+	TArray<FString> ChallengeProblems;
+	for (const UCSChallengeDefinition* Challenge : CSContentLoadAll<UCSChallengeDefinition>(Manager, UCSChallengeDefinition::AssetType, ChallengeProblems))
+	{
+		FCSRunSetup Setup;
+		TArray<FString> Notes;
+		if (Challenge->Id.IsNone() || !Challenge->ReadSetup(Setup, Notes))
+		{
+			ChallengeProblems.Add(FString::Printf(TEXT("Challenge %s has no id or a setup that does not read (%s)."), *Challenge->GetPathName(), *FString::Join(Notes, TEXT("; "))));
+			continue;
+		}
+		Challenges.Add(const_cast<UCSChallengeDefinition*>(Challenge));
+	}
+	Challenges.StableSort([](const UCSChallengeDefinition& A, const UCSChallengeDefinition& B) { return A.LadderIndex < B.LadderIndex; });
+	for (const FString& Problem : ChallengeProblems)
+	{
+		UE_LOG(LogCombatSimulator, Error, TEXT("Content: %s"), *Problem);
+	}
+	Problems.Append(ChallengeProblems);
+}
+
+TSet<FPrimaryAssetId> UCSContentSubsystem::GetLockable() const
+{
+	TSet<FPrimaryAssetId> Out;
+	for (const UCSChallengeDefinition* Challenge : Challenges)
+	{
+		Out.Append(Challenge->Unlocks);
+	}
+	return Out;
 }
 
 TArray<FString> UCSContentSubsystem::GetArenaMapPackages() const
