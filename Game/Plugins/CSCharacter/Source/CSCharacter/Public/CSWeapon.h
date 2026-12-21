@@ -52,8 +52,23 @@ struct CSCHARACTER_API FCSWeaponData
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "CS|Weapon")
 	float StaminaScale = 1.f;
 
-	/** Every weapon, the pipe first; the run setup's weapon choices are 1 + an index into it. */
+	/**
+	 * Every weapon: the rows registered from the game's weapon definition assets (decision 0032), or
+	 * the built-in table when none are registered (the editor outside play, tests, a game with no
+	 * assets). The run setup's weapon choices are 1 + an index into it.
+	 */
 	static const TArray<FCSWeaponData>& All();
+
+	/** The six weapons as they were before they became data, the pipe first: the fallback, and the
+	 * values the weapon definition assets were made from (a test compares them). */
+	static const TArray<FCSWeaponData>& BuiltIn();
+
+	/** Replaces the registered rows (empty: All() falls back to BuiltIn()). Called by the game's
+	 * content registry when it starts; rows are not validated here. */
+	static void SetRegistered(TArray<FCSWeaponData> Rows);
+
+	/** Whether rows from definition assets are registered. */
+	static bool HasRegistered();
 
 	/** The row with Id, or null. */
 	static const FCSWeaponData* Find(FName Id);

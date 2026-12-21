@@ -1,0 +1,47 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "CSWeapon.h"
+#include "Subsystems/GameInstanceSubsystem.h"
+#include "CSContentSubsystem.generated.h"
+
+class UCSWeaponDefinition;
+
+/**
+ * Turns definition assets into the rows the game reads, and says what is wrong with them
+ * (decision 0032). Pure: no logging, no registration, so tests can feed it any definitions.
+ */
+struct COMBATSIMULATOR_API FCSContentRegistry
+{
+	/**
+	 * The valid weapons, ordered by SortOrder (ties keep their order). A definition is left out, with
+	 * one line in OutProblems, when it is null, has no id, repeats an earlier id, names no mesh, or its
+	 * striking part is not 0 < StrikeStart < StrikeEnd.
+	 */
+	static TArray<FCSWeaponData> BuildWeapons(const TArray<const UCSWeaponDefinition*>& Definitions, TArray<FString>& OutProblems);
+};
+
+/**
+ * Loads every content definition through the Asset Manager when the game starts, logs what is
+ * wrong with them as errors (which fail a play-test), and registers the valid rows with the
+ * plugin's tables. With no valid definitions the built-in tables stay in use.
+ */
+UCLASS()
+class COMBATSIMULATOR_API UCSContentSubsystem : public UGameInstanceSubsystem
+{
+	GENERATED_BODY()
+
+public:
+	static UCSContentSubsystem* Get(const UObject* WorldContext);
+
+	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+
+	/** Loads, validates and registers every definition again. */
+	void Reload();
+
+	/** What was wrong with the definitions at the last load, one line each. */
+	const TArray<FString>& GetProblems() const { return Problems; }
+
+private:
+	TArray<FString> Problems;
+};

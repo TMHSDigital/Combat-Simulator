@@ -30,7 +30,31 @@ namespace
 	}
 }
 
+namespace
+{
+	TArray<FCSWeaponData>& RegisteredWeapons()
+	{
+		static TArray<FCSWeaponData> Rows;
+		return Rows;
+	}
+}
+
 const TArray<FCSWeaponData>& FCSWeaponData::All()
+{
+	return RegisteredWeapons().Num() > 0 ? RegisteredWeapons() : BuiltIn();
+}
+
+void FCSWeaponData::SetRegistered(TArray<FCSWeaponData> Rows)
+{
+	RegisteredWeapons() = MoveTemp(Rows);
+}
+
+bool FCSWeaponData::HasRegistered()
+{
+	return RegisteredWeapons().Num() > 0;
+}
+
+const TArray<FCSWeaponData>& FCSWeaponData::BuiltIn()
 {
 	// Lengths from weapons.json. The nail bat's and the baton's measured radius takes in the nails and
 	// the side handle; the part that hits is the barrel, so it is set by hand. Starting scales, tuned

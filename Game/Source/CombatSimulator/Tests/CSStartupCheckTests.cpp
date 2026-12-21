@@ -7,6 +7,7 @@
 
 #include "../CSGameMode.h"
 #include "../CSStartupCheck.h"
+#include "CSWeapon.h"
 #include "CSPlayTestRig.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -33,6 +34,14 @@ bool FCSStartupCheckPassesInPlayTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("Without -CSSmokeTest the check is idle"), Mode->GetStartupCheck()->IsComponentTickEnabled());
 		const TArray<FString> Found = UCSStartupCheck::Problems(PC);
 		TestEqual(FString::Printf(TEXT("The played game passes the check (%s)"), *FString::Join(Found, TEXT("; "))), Found.Num(), 0);
+		// A packaged game whose weapon definitions were not cooked would silently fall back to the
+		// built-in table: the start check must catch it (decision 0032).
+		TestTrue(TEXT("The game registered its weapon definitions"), FCSWeaponData::HasRegistered());
+		const TArray<FCSWeaponData> Registered = FCSWeaponData::All();
+		FCSWeaponData::SetRegistered({});
+		const TArray<FString> NoWeapons = UCSStartupCheck::Problems(PC);
+		FCSWeaponData::SetRegistered(Registered);
+		TestTrue(TEXT("With no weapons registered the check fails"), NoWeapons.ContainsByPredicate([](const FString& P) { return P.Contains(TEXT("weapon")); }));
 		return true;
 	}));
 	EndPlay();

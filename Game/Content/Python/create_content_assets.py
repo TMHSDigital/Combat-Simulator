@@ -1,0 +1,59 @@
+"""Write the content definition assets (decision 0032) from the values the game used before they
+became data. Safe to rerun: an existing asset is updated in place.
+
+Run headless (no window, CLAUDE.md rule 10):
+    UnrealEditor-Cmd.exe Game/CombatSimulator.uproject -run=pythonscript -script=Game/Content/Python/create_content_assets.py -nullrhi -unattended -nosplash -nosound
+
+Weapons: /Game/Data/Weapons/DA_Weapon_<Id> (UCSWeaponDefinition). The values are the built-in table
+in CSWeapon.cpp (FCSWeaponData::BuiltIn); CombatSimulator.CS.Content.WeaponsMatchBuiltIn compares them.
+"""
+
+import unreal
+
+WEAPON_DIR = "/Game/Data/Weapons"
+MESH = "/Game/ThirdParty/MeleeWeaponsPack/{a}/SM_Weapon_{a}.SM_Weapon_{a}"
+
+# id, name, asset, start, end, radius, kg, speed, effective mass, stamina (CSWeapon.cpp, BuiltIn)
+WEAPONS = [
+    ("rusty_pipe", "Rusty pipe", "RustyPipe", 25.9, 47.1, 4.8, 1.5, 1.0, 1.5, 1.2),
+    ("nail_bat", "Nail bat", "NailBat", 42.8, 77.8, 6.0, 1.0, 1.05, 1.2, 1.1),
+    ("hammer", "Hammer", "Hammer", 8.5, 18.5, 4.2, 0.7, 1.1, 0.9, 1.0),
+    ("crowbar", "Crowbar", "Crowbar", 29.5, 53.7, 5.1, 1.5, 1.0, 1.5, 1.2),
+    ("tire_iron", "Tire iron", "TireIron", 20.9, 30.9, 6.2, 1.0, 1.05, 1.1, 1.0),
+    ("police_baton", "Police baton", "PoliceBaton", 28.5, 51.8, 4.0, 0.5, 1.15, 0.8, 0.9),
+]
+
+
+def load_or_create(folder, name, cls):
+    path = f"{folder}/{name}"
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        return unreal.EditorAssetLibrary.load_asset(path)
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    return tools.create_asset(name, folder, cls, unreal.DataAssetFactory())
+
+
+def asset_name(weapon_id):
+    return "DA_Weapon_" + "".join(part.capitalize() for part in weapon_id.split("_"))
+
+
+def write_weapons():
+    for order, (wid, name, asset, start, end, radius, kg, speed, mass, stamina) in enumerate(WEAPONS):
+        da = load_or_create(WEAPON_DIR, asset_name(wid), unreal.CSWeaponDefinition)
+        data = da.get_editor_property("data")
+        data.set_editor_property("id", wid)
+        data.set_editor_property("display_name", name)
+        data.set_editor_property("mesh", unreal.SoftObjectPath(MESH.format(a=asset)))
+        data.set_editor_property("strike_start", start)
+        data.set_editor_property("strike_end", end)
+        data.set_editor_property("strike_radius", radius)
+        data.set_editor_property("mass_kg", kg)
+        data.set_editor_property("speed_scale", speed)
+        data.set_editor_property("effective_mass_scale", mass)
+        data.set_editor_property("stamina_scale", stamina)
+        da.set_editor_property("data", data)
+        da.set_editor_property("sort_order", order)
+        unreal.EditorAssetLibrary.save_loaded_asset(da)
+        unreal.log(f"create_content_assets: {asset_name(wid)}")
+
+
+write_weapons()

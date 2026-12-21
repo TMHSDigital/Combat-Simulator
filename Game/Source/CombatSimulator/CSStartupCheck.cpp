@@ -4,6 +4,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "CSCharacter.h"
 #include "CSPlayerController.h"
+#include "CSWeapon.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
@@ -62,6 +63,12 @@ TArray<FString> UCSStartupCheck::Problems(const APlayerController* Controller)
 	if (!CSController || !CSController->PauseAction.Get())
 	{
 		Out.Add(TEXT("the pause action is not loaded"));
+	}
+	// The weapon definition assets must have been cooked and registered (decision 0032); without
+	// them the game would quietly fall back to its built-in table.
+	if (!FCSWeaponData::HasRegistered())
+	{
+		Out.Add(TEXT("no weapon definitions are registered"));
 	}
 	return Out;
 }
