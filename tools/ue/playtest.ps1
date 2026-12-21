@@ -62,6 +62,8 @@ param(
     [int]$Height = 720,
     [int]$Fps = 30,
     [int]$TimeoutSeconds = 1800,
+    # How long the game may take to start the play-test (a cold start compiles shaders), s (issue #152).
+    [int]$StartSeconds = 900,
     [ValidateSet('Engine', 'Screen')]
     [string]$Capture = 'Engine',
     [switch]$Visible,
@@ -162,14 +164,19 @@ if ($Engine) {
     # No window to look for: the game is found by its first event. A package's exe is a stub that
     # starts the real game and exits at once, so the process to wait for is the newest one with the
     # project's name when the launched one has gone.
-    $deadline = $launched.AddSeconds(300)
+    $deadline = $launched.AddSeconds($StartSeconds)
     while (-not (Test-Path -LiteralPath $EventsPath) -and (Get-Date) -lt $deadline) {
         Start-Sleep -Milliseconds 500
         if ($game.HasExited -and -not (Get-Process -Name "$ProjectName*" -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -ge $launched })) {
             throw "The game exited (code $($game.ExitCode)) before starting the play-test."
         }
     }
-    if (-not (Test-Path -LiteralPath $EventsPath)) { throw 'The play-test did not start in 300 s.' }
+    if (-not (Test-Path -LiteralPath $EventsPath)) {
+        # Never leave the game running behind a failed start (issue #152).
+        @($game) + @(Get-Process -Name "$ProjectName*", 'UnrealEditor*' -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -ge $launched }) |
+            Where-Object { $_ -and -not $_.HasExited } | ForEach-Object { try { $_.Kill($true) } catch { Write-Verbose "could not stop $($_.Id): $_" } }
+        throw "The play-test did not start in $StartSeconds s; the game was stopped."
+    }
     $gameProc = if (-not $game.HasExited) { $game } else {
         Get-Process -Name "$ProjectName*" -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -ge $launched } |
             Sort-Object StartTime -Descending | Select-Object -First 1
