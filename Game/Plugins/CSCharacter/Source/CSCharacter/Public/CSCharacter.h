@@ -159,6 +159,16 @@ public:
 	/** The weapon the fighter carries, if any (decision 0029). */
 	UCSWeaponComponent* GetWeapons() const { return Weapons; }
 
+	/**
+	 * Wears Look (decision 0034): one skeletal mesh component per piece, following the body through
+	 * the leader pose, with no collision and no physics, so a look never changes combat. Replaces the
+	 * look worn before; null wears none.
+	 */
+	void ApplyLook(const class UCSCosmeticSet* Look);
+
+	/** The components of the look being worn. */
+	const TArray<TObjectPtr<USkeletalMeshComponent>>& GetLookPieces() const { return LookPieces; }
+
 	/** Throws Move (UCSStrikeComponent::StartMove), as the keys do. Returns whether it started. */
 	UFUNCTION(BlueprintCallable, Category = "CS|Strike")
 	bool StrikeWith(ECSStrikeMove Move);
@@ -496,4 +506,9 @@ private:
 	ECSGait Gait = ECSGait::Jog;
 	float SlopeSpeedFactor = 1.f;
 	float LastLandingSpeed = 0.f;
+
+private:
+	/** The look's piece components (ApplyLook). */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<USkeletalMeshComponent>> LookPieces;
 };

@@ -1,4 +1,5 @@
 #include "CSCharacter.h"
+#include "CSCosmeticSet.h"
 
 #include "Animation/AnimInstance.h"
 #include "Camera/CameraComponent.h"
@@ -979,4 +980,39 @@ void ACSCharacter::Landed(const FHitResult& Hit)
 	const float Keep = FMath::Clamp(1.f - T.LandingSpeedLossPerMps * ExcessMps, 0.f, 1.f);
 	Move->Velocity.X *= Keep;
 	Move->Velocity.Y *= Keep;
+}
+
+void ACSCharacter::ApplyLook(const UCSCosmeticSet* Look)
+{
+	for (USkeletalMeshComponent* Piece : LookPieces)
+	{
+		if (Piece)
+		{
+			Piece->DestroyComponent();
+		}
+	}
+	LookPieces.Reset();
+	if (!Look || !GetMesh())
+	{
+		return;
+	}
+	for (const TSoftObjectPtr<USkeletalMesh>& Soft : Look->Pieces)
+	{
+		USkeletalMesh* PieceMesh = Soft.LoadSynchronous();
+		if (!PieceMesh)
+		{
+			continue;
+		}
+		// Worn, never struck: no collision and no physics, so the body's own physics and hit
+		// detection decide every fight (decision 0034).
+		USkeletalMeshComponent* Piece = NewObject<USkeletalMeshComponent>(this, NAME_None, RF_Transient);
+		Piece->SetSkeletalMesh(PieceMesh);
+		Piece->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Piece->SetSimulatePhysics(false);
+		Piece->SetGenerateOverlapEvents(false);
+		Piece->RegisterComponent();
+		Piece->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		Piece->SetLeaderPoseComponent(GetMesh());
+		LookPieces.Add(Piece);
+	}
 }
