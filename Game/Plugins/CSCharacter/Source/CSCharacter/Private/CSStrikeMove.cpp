@@ -35,6 +35,31 @@ namespace
 	}
 }
 
+namespace
+{
+	TArray<FCSStrikeMoveData>& RegisteredStrikeMoves()
+	{
+		static TArray<FCSStrikeMoveData> Rows;
+		return Rows;
+	}
+}
+
+const TArray<FCSStrikeMoveData>& FCSStrikeMoveData::All()
+{
+	static const TArray<FCSStrikeMoveData> Built = Defaults();
+	return RegisteredStrikeMoves().Num() > 0 ? RegisteredStrikeMoves() : Built;
+}
+
+void FCSStrikeMoveData::SetRegistered(TArray<FCSStrikeMoveData> Rows)
+{
+	RegisteredStrikeMoves() = MoveTemp(Rows);
+}
+
+bool FCSStrikeMoveData::HasRegistered()
+{
+	return RegisteredStrikeMoves().Num() > 0;
+}
+
 TArray<FCSStrikeMoveData> FCSStrikeMoveData::Defaults()
 {
 	// The straight is the punch as tuned; the others are read against it. The jab trades weight for

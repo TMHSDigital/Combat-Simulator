@@ -367,6 +367,12 @@ public:
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+protected:
+	/** Takes the registered move rows (decision 0032) when the game registered any. */
+	virtual void BeginPlay() override;
+
+public:
+
 private:
 	ACSCharacter* GetCharacter() const;
 	USkeletalMeshComponent* GetBody() const;

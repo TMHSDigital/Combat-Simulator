@@ -1,11 +1,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CSStrikeMove.h"
 #include "CSWeapon.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "CSContentSubsystem.generated.h"
 
 class UCSWeaponDefinition;
+class UCSStrikeMoveDefinition;
+class UCSOpponentStyle;
 
 /**
  * Turns definition assets into the rows the game reads, and says what is wrong with them
@@ -19,6 +22,13 @@ struct COMBATSIMULATOR_API FCSContentRegistry
 	 * striking part is not 0 < StrikeStart < StrikeEnd.
 	 */
 	static TArray<FCSWeaponData> BuildWeapons(const TArray<const UCSWeaponDefinition*>& Definitions, TArray<FString>& OutProblems);
+
+	/**
+	 * The strike moves, one per ECSStrikeMove in enum order, or nothing (the built-in rows stay in
+	 * use) when any move is missing or invalid: no id, a repeated id or move, no clip, or an active
+	 * window that is not 0 <= start < end.
+	 */
+	static TArray<FCSStrikeMoveData> BuildMoves(const TArray<const UCSStrikeMoveDefinition*>& Definitions, TArray<FString>& OutProblems);
 };
 
 /**
@@ -39,9 +49,16 @@ public:
 	/** Loads, validates and registers every definition again. */
 	void Reload();
 
+	/** The opponent style with Id, or null. */
+	UCSOpponentStyle* FindStyle(FName Id) const;
+
 	/** What was wrong with the definitions at the last load, one line each. */
 	const TArray<FString>& GetProblems() const { return Problems; }
 
 private:
 	TArray<FString> Problems;
+
+	/** The opponent styles by id, kept loaded. */
+	UPROPERTY()
+	TMap<FName, TObjectPtr<UCSOpponentStyle>> Styles;
 };

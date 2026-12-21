@@ -7,6 +7,7 @@
 
 class ACSCharacter;
 class ACSTargetDummy;
+class UCSOpponentStyle;
 
 /** One attack of an opponent's pattern: the strikes it throws in a row. */
 USTRUCT(BlueprintType)
@@ -96,6 +97,16 @@ public:
 	 * backhand; the hooks and the kick stay.
 	 */
 	static ECSStrikeMove ArmedMove(ECSStrikeMove Move, bool bArmed);
+
+	/** What every opponent throws at a crouched target: a kick. */
+	static FCSOpponentAttack DefaultLowAttack();
+
+	/** How it fights (decision 0032): copied onto the fields below when it possesses a fighter. Null keeps them as set. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "CS|Opponent")
+	TObjectPtr<UCSOpponentStyle> Style;
+
+	/** Copies Style's tuning onto this controller's fields now (null does nothing). */
+	void ApplyStyle(const UCSOpponentStyle* InStyle);
 
 	/** What it throws at a crouched target instead of the pattern: a kick. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "CS|Opponent")

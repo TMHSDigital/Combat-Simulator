@@ -1,6 +1,8 @@
 #include "CSContentSubsystem.h"
 
 #include "../CombatSimulator.h"
+#include "CSStrikeMoveDefinition.h"
+#include "../Opponent/CSOpponentStyle.h"
 #include "CSWeaponDefinition.h"
 #include "Engine/AssetManager.h"
 #include "Engine/GameInstance.h"
@@ -49,6 +51,95 @@ TArray<FCSWeaponData> FCSContentRegistry::BuildWeapons(const TArray<const UCSWea
 		}
 	}
 	return Rows;
+}
+
+TArray<FCSStrikeMoveData> FCSContentRegistry::BuildMoves(const TArray<const UCSStrikeMoveDefinition*>& Definitions, TArray<FString>& OutProblems)
+{
+	TMap<ECSStrikeMove, FCSStrikeMoveData> ByMove;
+	TSet<FName> Ids;
+	bool bValid = true;
+	for (const UCSStrikeMoveDefinition* Def : Definitions)
+	{
+		if (!Def)
+		{
+			OutProblems.Add(TEXT("Move definition: a null entry."));
+			bValid = false;
+			continue;
+		}
+		const FCSStrikeMoveData& M = Def->Data;
+		const FString Name = FCSStrikeMoveData::Describe(M.Move);
+		FString Problem;
+		if (Def->Id.IsNone())
+		{
+			Problem = FString::Printf(TEXT("Move definition %s has no id."), *Def->GetPathName());
+		}
+		else if (Ids.Contains(Def->Id))
+		{
+			Problem = FString::Printf(TEXT("Move definition %s repeats the id %s."), *Def->GetPathName(), *Def->Id.ToString());
+		}
+		else if (ByMove.Contains(M.Move))
+		{
+			Problem = FString::Printf(TEXT("Two move definitions are the %s."), *Name);
+		}
+		else if (M.Clip.IsNull())
+		{
+			Problem = FString::Printf(TEXT("The %s has no clip."), *Name);
+		}
+		else if (!(M.ActiveStart >= 0.f && M.ActiveEnd > M.ActiveStart))
+		{
+			Problem = FString::Printf(TEXT("The %s: its active window (%g to %g s) is not 0 <= start < end."), *Name, M.ActiveStart, M.ActiveEnd);
+		}
+		if (!Problem.IsEmpty())
+		{
+			OutProblems.Add(Problem);
+			bValid = false;
+			continue;
+		}
+		Ids.Add(Def->Id);
+		ByMove.Add(M.Move, M);
+	}
+	TArray<FCSStrikeMoveData> Rows;
+	const UEnum* Enum = StaticEnum<ECSStrikeMove>();
+	const int32 Count = Enum->NumEnums() - 1;  // the generated _MAX entry
+	for (int32 i = 0; i < Count; ++i)
+	{
+		const ECSStrikeMove Move = ECSStrikeMove(Enum->GetValueByIndex(i));
+		if (const FCSStrikeMoveData* Found = ByMove.Find(Move))
+		{
+			Rows.Add(*Found);
+		}
+		else
+		{
+			OutProblems.Add(FString::Printf(TEXT("No move definition for the %s."), *FCSStrikeMoveData::Describe(Move)));
+			bValid = false;
+		}
+	}
+	// A partial set would leave a move without a row: the built-in rows stay in use instead.
+	return bValid ? Rows : TArray<FCSStrikeMoveData>();
+}
+
+namespace
+{
+	/** Every primary asset of Type, loaded; one problem line per asset that would not load. */
+	template <typename T>
+	TArray<const T*> CSContentLoadAll(UAssetManager& Manager, const FPrimaryAssetType& Type, TArray<FString>& OutProblems)
+	{
+		TArray<const T*> Out;
+		TArray<FPrimaryAssetId> Ids;
+		Manager.GetPrimaryAssetIdList(Type, Ids);
+		for (const FPrimaryAssetId& Id : Ids)
+		{
+			if (const T* Def = Cast<T>(Manager.GetPrimaryAssetPath(Id).TryLoad()))
+			{
+				Out.Add(Def);
+			}
+			else
+			{
+				OutProblems.Add(FString::Printf(TEXT("Definition %s could not be loaded."), *Id.ToString()));
+			}
+		}
+		return Out;
+	}
 }
 
 UCSContentSubsystem* UCSContentSubsystem::Get(const UObject* WorldContext)
@@ -100,4 +191,42 @@ void UCSContentSubsystem::Reload()
 	}
 	UE_LOG(LogCombatSimulator, Log, TEXT("Content: %d weapon(s) registered from definition assets."), Rows.Num());
 	FCSWeaponData::SetRegistered(MoveTemp(Rows));
+
+	TArray<FString> MoveProblems;
+	TArray<const UCSStrikeMoveDefinition*> Moves = CSContentLoadAll<UCSStrikeMoveDefinition>(Manager, UCSStrikeMoveDefinition::AssetType, MoveProblems);
+	TArray<FCSStrikeMoveData> MoveRows = FCSContentRegistry::BuildMoves(Moves, MoveProblems);
+	for (const FString& Problem : MoveProblems)
+	{
+		UE_LOG(LogCombatSimulator, Error, TEXT("Content: %s"), *Problem);
+	}
+	UE_LOG(LogCombatSimulator, Log, TEXT("Content: %d strike move(s) registered from definition assets."), MoveRows.Num());
+	FCSStrikeMoveData::SetRegistered(MoveTemp(MoveRows));
+	Problems.Append(MoveProblems);
+
+	Styles.Reset();
+	TArray<FString> StyleProblems;
+	for (const UCSOpponentStyle* Style : CSContentLoadAll<UCSOpponentStyle>(Manager, UCSOpponentStyle::AssetType, StyleProblems))
+	{
+		if (Style->Id.IsNone() || Styles.Contains(Style->Id))
+		{
+			StyleProblems.Add(FString::Printf(TEXT("Opponent style %s has no id or repeats one."), *Style->GetPathName()));
+			continue;
+		}
+		Styles.Add(Style->Id, const_cast<UCSOpponentStyle*>(Style));
+	}
+	if (!Styles.Contains(TEXT("standard")))
+	{
+		StyleProblems.Add(TEXT("No opponent style with the id standard."));
+	}
+	for (const FString& Problem : StyleProblems)
+	{
+		UE_LOG(LogCombatSimulator, Error, TEXT("Content: %s"), *Problem);
+	}
+	Problems.Append(StyleProblems);
+}
+
+UCSOpponentStyle* UCSContentSubsystem::FindStyle(FName Id) const
+{
+	const TObjectPtr<UCSOpponentStyle>* Found = Styles.Find(Id);
+	return Found ? Found->Get() : nullptr;
 }

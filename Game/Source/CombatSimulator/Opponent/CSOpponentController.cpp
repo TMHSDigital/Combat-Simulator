@@ -2,6 +2,8 @@
 #include "CSWeaponComponent.h"
 
 #include "../CSTargetDummy.h"
+#include "../Content/CSContentSubsystem.h"
+#include "CSOpponentStyle.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "CSCharacter.h"
 #include "CSPhysicsBodyComponent.h"
@@ -16,7 +18,35 @@ ACSOpponentController::ACSOpponentController()
 	// The control rotation turns toward the focal point; the body follows it through the combat stance.
 	bSetControlRotationFromPawnOrientation = false;
 	Pattern = DefaultPattern();
-	LowAttack.Moves = {ECSStrikeMove::Kick};
+	LowAttack = DefaultLowAttack();
+}
+
+FCSOpponentAttack ACSOpponentController::DefaultLowAttack()
+{
+	FCSOpponentAttack Kick;
+	Kick.Moves = {ECSStrikeMove::Kick};
+	return Kick;
+}
+
+void ACSOpponentController::ApplyStyle(const UCSOpponentStyle* InStyle)
+{
+	if (!InStyle)
+	{
+		return;
+	}
+	const FCSOpponentTuning& T = InStyle->Tuning;
+	Pattern = T.Pattern;
+	LowAttack = T.LowAttack;
+	AttackDistance = T.AttackDistance;
+	KickExtraDistance = T.KickExtraDistance;
+	FightRange = T.FightRange;
+	JogDistance = T.JogDistance;
+	RecoverSeconds = T.RecoverSeconds;
+	BackOffSeconds = T.BackOffSeconds;
+	CircleSecondsMin = T.CircleSecondsMin;
+	CircleSecondsMax = T.CircleSecondsMax;
+	CircleDistance = T.CircleDistance;
+	WaitDistance = T.WaitDistance;
 }
 
 TArray<FCSOpponentAttack> ACSOpponentController::DefaultPattern()
@@ -53,6 +83,15 @@ const FCSOpponentAttack& ACSOpponentController::NextAttack(const ACSCharacter* T
 void ACSOpponentController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
+	// The style set for it, or the standard style from the content registry (decision 0032).
+	if (!Style)
+	{
+		if (const UCSContentSubsystem* Content = UCSContentSubsystem::Get(this))
+		{
+			Style = Content->FindStyle(TEXT("standard"));
+		}
+	}
+	ApplyStyle(Style);
 	Random.Initialize(InPawn ? int32(GetTypeHash(InPawn->GetName())) : 0);
 	PatternIndex = 0;
 	Enter(ECSOpponentState::Idle);
@@ -159,7 +198,8 @@ void ACSOpponentController::Tick(float DeltaSeconds)
 		Strike->WindupSecondsOverride = Dummy->GetOpponentWindupSeconds();
 	}
 
-	ACSCharacter* Target = Dummy && Dummy->WantsToFight() ? FindOpponentTarget() : nullptr;
+	// A dummy fights while it wants to; any other fighter it controls fights (issue #176).
+	ACSCharacter* Target = (!Dummy || Dummy->WantsToFight()) ? FindOpponentTarget() : nullptr;
 	const float Distance = Target ? float(FVector::Dist2D(Target->GetActorLocation(), Self->GetActorLocation())) : 0.f;
 	if (!Target || Distance > FightRange)
 	{

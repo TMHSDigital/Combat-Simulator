@@ -31,6 +31,16 @@ UCSStrikeComponent::UCSStrikeComponent()
 	MoveRow = Moves[int32(ECSStrikeMove::Straight)];
 }
 
+void UCSStrikeComponent::BeginPlay()
+{
+	Super::BeginPlay();
+	if (FCSStrikeMoveData::HasRegistered())
+	{
+		Moves = FCSStrikeMoveData::All();
+		MoveRow = Moves[int32(ECSStrikeMove::Straight)];
+	}
+}
+
 const FCSStrikeMoveData& UCSStrikeComponent::GetMoveData(ECSStrikeMove Move) const
 {
 	const int32 Index = int32(Move);

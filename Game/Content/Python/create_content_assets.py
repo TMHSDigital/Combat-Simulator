@@ -6,6 +6,10 @@ Run headless (no window, CLAUDE.md rule 10):
 
 Weapons: /Game/Data/Weapons/DA_Weapon_<Id> (UCSWeaponDefinition). The values are the built-in table
 in CSWeapon.cpp (FCSWeaponData::BuiltIn); CombatSimulator.CS.Content.WeaponsMatchBuiltIn compares them.
+Strike moves: /Game/Data/Moves/DA_Move_<Id> (UCSStrikeMoveDefinition), copied row for row from the
+strike component's defaults (FCSStrikeMoveData::Defaults); MovesMatchDefaults compares them.
+Opponent styles: /Game/Data/OpponentStyles/DA_OpponentStyle_Standard (UCSOpponentStyle) with the
+default tuning (the opponent as it fought before styles); StandardStyleMatchesDefaults compares it.
 """
 
 import unreal
@@ -56,4 +60,33 @@ def write_weapons():
         unreal.log(f"create_content_assets: {asset_name(wid)}")
 
 
+MOVE_DIR = "/Game/Data/Moves"
+STYLE_DIR = "/Game/Data/OpponentStyles"
+# ECSStrikeMove order, as the strike component's default Moves are.
+MOVE_IDS = ["jab", "straight", "hook_lead", "hook_rear", "kick", "weapon_forehand", "weapon_backhand"]
+
+
+def write_moves():
+    rows = unreal.get_default_object(unreal.CSStrikeComponent).get_editor_property("moves")
+    if len(rows) != len(MOVE_IDS):
+        raise RuntimeError(f"expected {len(MOVE_IDS)} default moves, found {len(rows)}")
+    for move_id, row in zip(MOVE_IDS, rows):
+        name = "DA_Move_" + "".join(p.capitalize() for p in move_id.split("_"))
+        da = load_or_create(MOVE_DIR, name, unreal.CSStrikeMoveDefinition)
+        da.set_editor_property("id", move_id)
+        da.set_editor_property("data", row)
+        unreal.EditorAssetLibrary.save_loaded_asset(da)
+        unreal.log(f"create_content_assets: {name}")
+
+
+def write_styles():
+    da = load_or_create(STYLE_DIR, "DA_OpponentStyle_Standard", unreal.CSOpponentStyle)
+    da.set_editor_property("id", "standard")
+    da.set_editor_property("display_name", "Standard")
+    unreal.EditorAssetLibrary.save_loaded_asset(da)
+    unreal.log("create_content_assets: DA_OpponentStyle_Standard")
+
+
 write_weapons()
+write_moves()
+write_styles()

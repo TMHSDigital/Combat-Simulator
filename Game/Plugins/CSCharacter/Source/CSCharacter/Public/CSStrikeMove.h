@@ -89,8 +89,19 @@ struct CSCHARACTER_API FCSStrikeMoveData
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "CS|Strike", meta = (ClampMin = "0", Units = "s"))
 	float ActiveEnd = 0.f;
 
-	/** The rows every character starts with, one per move, in ECSStrikeMove order. */
+	/** The built-in rows, one per move, in ECSStrikeMove order: the fallback, and the values the move
+	 * definition assets were made from (a test compares them). */
 	static TArray<FCSStrikeMoveData> Defaults();
+
+	/** The rows every character starts with: the registered rows from the game's move definition assets
+	 * (decision 0032), or Defaults() when none are registered. One per move, in ECSStrikeMove order. */
+	static const TArray<FCSStrikeMoveData>& All();
+
+	/** Replaces the registered rows; the content registry passes a complete set or none. */
+	static void SetRegistered(TArray<FCSStrikeMoveData> Rows);
+
+	/** Whether rows from definition assets are registered. */
+	static bool HasRegistered();
 
 	/** "jab", "straight", "left hook", "right hook", "kick", "forehand swing", "backhand swing". */
 	static FString Describe(ECSStrikeMove Move);
