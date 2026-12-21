@@ -13,7 +13,9 @@ clip: null
 
 ## Narrative
 
-<!-- narrative -->
+The repository was renamed to Combat-Simulator; the site moved to tmhsdigital.github.io/Combat-Simulator (the old address does not redirect). A full audit across the C++, tools, CI, config, docs, site and the running game filed 66 issues (#157 to #222); nothing sensitive turned up. Then the fixes: the results no longer reopen after Resume, the guard, stance and dodge caps now hold while crouched, the weapon menu refuses changes mid-strike or while down, run history tells line spacings apart, Settings gained a Graphics group (quality, window mode, vertical sync, frame rate limit), and the game window has its title, icon and company. On the tooling side, Dependabot pull requests can pass the checks again, compressed .blend files are scanned (which found and removed a home folder path in the base character file), .env is read one way by every script, and the captures and docs gates refuse stale or false evidence. The site got a facelift: the home page leads with what the game is, with six feature cards, small thumbnails and a phone layout that shows the game. Build 0.1.36 was recorded live on the default branch and 0.1.37 went to development.
+
+The owner chose the full game's direction (decisions 0032 to 0034): challenges with medals that unlock a sandbox, built foundation first (content as data), then the front end and feel, arenas, opponents and the arsenal, toward an Early Access-ready slice; screens start from mockups approved in one batch, and fighters keep one body and wear period cosmetics. The design is written and waits for the owner's approval before the build plan. Late in the session, captures were moved off screen after a capture window kept taking focus; every launcher now renders off screen (CLAUDE.md rule 10).
 
 ## Changes
 
