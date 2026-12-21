@@ -1,4 +1,5 @@
 #include "CSPhysicsBodyComponent.h"
+#include "CSHitResolution.h"
 #include "CSStrikeComponent.h"
 
 #include "Components/CapsuleComponent.h"
@@ -1223,50 +1224,36 @@ ECSContactResult UCSPhysicsBodyComponent::ReceiveContact(AActor* OtherActor, FNa
 		Damage->AddHit(BodyBone, float(Change.Size()));
 	}
 
-	ECSContactResult Result = ECSContactResult::Ignored;
 	// Read before the hit: a hit that knocks the character down is still the last hit.
 	const bool bWasRagdoll = State == ECSBodyState::Ragdoll;
-	const bool bWasRecovering = State == ECSBodyState::Recovering;
-	const bool bRagdolls = Change.Size() >= T.RagdollImpulseThreshold;
-	if (State == ECSBodyState::Ragdoll)
-	{
-		// Fully simulated already: the physics engine has moved the bodies; adding the hit again would double it.
-	}
-	else if (State == ECSBodyState::Recovering && !bRagdolls)
-	{
-		// Getting up: a hit below the threshold does nothing (as in ApplyImpulseAtBone).
-	}
-	else if (bBlocked && !bRagdolls)
-	{
-		if (!Change.IsNearlyZero())
-		{
-			ApplyImpulseAtBone(BodyBone, Change * GetBodyMass());
-		}
-		Result = ECSContactResult::Blocked;
-		Guard->NoteBlocked();
-		// Holding a hit off costs stamina by how much the guard took.
-		if (UCSStaminaComponent* Stamina = Character->GetStamina())
-		{
-			Stamina->Spend(float((Full - Change).Size()) * T.BlockStaminaCost);
-		}
-	}
-	else
+	FCSHitInput In;
+	In.Full = Full;
+	In.Change = Change;
+	In.Absorbed = Absorbed;
+	In.bBlocked = bBlocked;
+	In.bHasGuard = Guard != nullptr;
+	In.State = State;
+	In.RagdollThreshold = T.RagdollImpulseThreshold;
+	In.BlockStaminaCost = T.BlockStaminaCost;
+	const FCSHitOutcome Outcome = FCSHitResolution::Resolve(In);
+	const ECSContactResult Result = Outcome.Result;
+	if (Outcome.bApplyImpulse)
 	{
 		ApplyImpulseAtBone(BodyBone, Change * GetBodyMass());
-		Result = bRagdolls ? ECSContactResult::Ragdoll : ECSContactResult::Stagger;
-		// A guard took some of it: that costs stamina too. Only a guard at the other height counts
-		// as a hit under the guard; one at the right height broken by a big hit does not (issue #192).
-		if (Absorbed > 0.f && Guard)
+	}
+	if (Guard && Outcome.bCountBlocked)
+	{
+		Guard->NoteBlocked();
+	}
+	if (Guard && Outcome.bCountUnderGuard)
+	{
+		Guard->NoteUnderGuard();
+	}
+	if (Outcome.StaminaCost > 0.f)
+	{
+		if (UCSStaminaComponent* Stamina = Character->GetStamina())
 		{
-			if (!bBlocked)
-			{
-				Guard->NoteUnderGuard();
-			}
-			// The state before the hit: the impulse above may already have knocked it down (#133).
-			if (UCSStaminaComponent* Stamina = !bWasRecovering ? Character->GetStamina() : nullptr)
-			{
-				Stamina->Spend(float((Full - Change).Size()) * T.BlockStaminaCost);
-			}
+			Stamina->Spend(Outcome.StaminaCost);
 		}
 	}
 	FCSContactRecord Contact;
