@@ -9,6 +9,10 @@
 7. Assets enter only through the `asset-import` skill.
 8. The Unreal project lives in `Game/`.
 9. No emojis, in docs, devlogs, commits or code.
+10. Never open a visible game or editor window, and never steal focus, move the mouse or send input to the desktop: the owner uses this machine while Claude works.
+    - Tests and automation run headless: `-nullrhi -unattended -nosplash -nosound` with `-log` to a file, commandlets, or automation tests with `-NullRHI`.
+    - Screenshots, captures and play-test recordings render off screen only (`-RenderOffscreen` with `-ResX`/`-ResY`), and the game writes the frames to disk itself (in-game screenshot or movie-render commands). No window, no desktop capture tools, no screencast of the screen.
+    - If something truly cannot be done off screen, stop and ask the owner first, and do not do it until they say so.
 
 Tooling: `uv run --project tools python -m og <command>`. Enable the commit hook once with `git config core.hooksPath tools/hooks`.
 
