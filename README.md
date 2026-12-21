@@ -47,7 +47,7 @@ It is an early prototype, made by one developer, and every design decision, work
 | **Engine** | Unreal Engine 5.8, C++ project in [`Game/`](Game/): a start plane, a movement gym and a capture stage |
 | **Latest block** | [Decision 0034](docs/decisions/0034-every-fighter-keeps-the-one-body-and-wears-period-cosmetic-s.md): fighters keep one body and wear period cosmetics; [0033](docs/decisions/0033-new-screens-start-from-clickable-mockups-the-owner-approves.md): screens start from approved mockups; [0032](docs/decisions/0032-the-first-build-out-challenges-that-unlock-a-sandbox-built-f.md): the first build-out, challenges that unlock a sandbox, built foundation first |
 | **Steam** | Build 0.1.37 is live on the private development branch; build 0.1.36 is live on the default branch (promoted, recorded 2026-12-20 UTC); the game is not publicly available yet ([setup checklist](docs/steam/SETUP-CHECKLIST.md), [build history](https://tmhsdigital.github.io/Combat-Simulator/builds.html)) |
-| **Latest devlog** | [Rename to Combat-Simulator, a full audit, and polish of the game, tools and site](docs/devlog/2026-12-20-01-rename-repo-to-combat-simulator-full-aud.md) |
+| **Latest devlog** | [Build-out Phase 0: content as data, a player profile and the front-end plumbing](docs/devlog/2026-12-20-02-build-out-phase-0-content-as-data-player.md) |
 
 ## In the build
 
