@@ -9,14 +9,14 @@ One command plays the game through scenarios, records it, and cuts a clip and a 
 
 ## Run
 
+Claude never shows a game window or records the screen (CLAUDE.md rule 10): the script refuses `-Visible` and `-Capture Screen` when run by Claude Code. The owner can still run them by hand.
+
 ```powershell
 pwsh tools/ue/playtest.ps1                         # every scenario, editor binaries (about 3 minutes)
 pwsh tools/ue/playtest.ps1 -Scenario punch,stance  # some
 pwsh tools/ue/playtest.ps1 -Target Packaged        # the last package from tools/ue/package.ps1
 pwsh tools/ue/playtest.ps1 -List                   # scenario names
 pwsh tools/ue/playtest.ps1 -Scenario gym           # the movement gym (its own map)
-pwsh tools/ue/playtest.ps1 -Visible                 # show the game window while it records itself
-pwsh tools/ue/playtest.ps1 -Capture Screen          # record the window from the desktop (the old way)
 ```
 
 Run it in the background; it prints the summary path at the end. Exit 1 means the game did not play to the end; exit 2 means it did, but one of the game's checks failed (printed as `CHECK FAILED` and listed in the summary), or the game logged an error, an ensure or a warning of its own that is not allowed (printed as `LOG NOT ALLOWED`, issue #145). `-Scenario logcheck` (not in `all`) plants an ensure, an error and a warning, and must exit 2.

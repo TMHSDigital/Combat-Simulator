@@ -55,7 +55,7 @@ Gates 1 to 10 run in this order on the tree as it is (before the version bump), 
 | 8 | asset ledger and decisions are consistent: `og check --only assets --only decisions` | 18 |
 | 9 | `STEAM_APPID`, `STEAM_DEPOT_WIN`, `STEAM_BUILD_ACCOUNT` are set and plausible (numeric, not 480, depot not equal to app). Only names are printed, never values | 19 |
 | 10 | the staging folder `_scratch/steam/content` was deleted and recreated empty | 20 |
-| 11 | after packaging and staging: the staged game starts. The script runs `CombatSimulator-Win64-Shipping.exe -CSSmokeTest=<file>` once in a small window. The game (`UCSStartupCheck`) waits for the player's character, checks that it has its mesh, physics asset, animation, tuning, mapping context and pause action, writes PASS or FAIL to the file and quits. A failure, a crash, a missing result or no result within 240 s stops the run before steamcmd, and the version bump is undone. Needs a desktop session | 21 |
+| 11 | after packaging and staging: the staged game starts. The script runs `CombatSimulator-Win64-Shipping.exe -CSSmokeTest=<file> -RenderOffScreen` once, off screen: no window opens and no focus is taken. The game (`UCSStartupCheck`) waits for the player's character, checks that it has its mesh, physics asset, animation, tuning, mapping context and pause action, writes PASS or FAIL to the file and quits. A failure, a crash, a missing result or no result within 240 s stops the run before steamcmd, and the version bump is undone. Needs a desktop session | 21 |
 
 Gates 6 to 8 run `uv run --locked`, as the hooks and CI do: a `tools/uv.lock` that lags `tools/pyproject.toml` stops the gate instead of being rewritten.
 

@@ -108,11 +108,12 @@ function Invoke-CaptureRun([string]$Map, [hashtable]$Job, [string]$RunDir, [stri
         $ueArgs = @(
             "`"$Proj`"", $Map, '-game', "-CSCapture=`"$jobPath`"",
             '-benchmark', "-fps=$($CaptureProfile.Fps)", '-FixedSeed',
-            '-windowed', "-ResX=$($CaptureProfile.Window[0])", "-ResY=$($CaptureProfile.Window[1])",
+            # Off screen: no window, no focus taken (CLAUDE.md rule 10); the game reads its own frames.
+            '-RenderOffScreen', '-windowed', "-ResX=$($CaptureProfile.Window[0])", "-ResY=$($CaptureProfile.Window[1])",
             '-nosound', '-unattended', '-NoSplash', '-NoLoadingScreen', '-log', "-abslog=`"$log`""
         )
         Write-Host ">> capture run '$RunName' (attempt $attempt): $Map"
-        $proc = Start-Process -FilePath $Editor -ArgumentList $ueArgs -PassThru
+        $proc = Start-Process -FilePath $Editor -ArgumentList $ueArgs -PassThru -WindowStyle Hidden
         if (-not $proc.WaitForExit($TimeoutSec * 1000)) {
             Write-Warning "Run '$RunName' timed out after $TimeoutSec s; killing it."
             $proc.Kill($true)

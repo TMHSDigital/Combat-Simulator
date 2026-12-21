@@ -236,8 +236,9 @@ function Invoke-StartCheck([string]$Content, [string]$Project, [string]$ResultFi
     New-Item -ItemType Directory -Force -Path (Split-Path $ResultFile) | Out-Null
     # The staged folder is what gets uploaded: the game must not leave anything in it.
     $filesBefore = @(Get-ChildItem -LiteralPath $Content -Recurse -File).Count
-    $gameArgs = @("-CSSmokeTest=`"$ResultFile`"", '-windowed', '-ResX=960', '-ResY=540', '-nosound', '-unattended')
-    $proc = Start-Process -FilePath $exe -ArgumentList $gameArgs -PassThru
+    # Off screen: the check opens no window and takes no focus (CLAUDE.md rule 10).
+    $gameArgs = @("-CSSmokeTest=`"$ResultFile`"", '-RenderOffScreen', '-windowed', '-ResX=960', '-ResY=540', '-nosound', '-unattended')
+    $proc = Start-Process -FilePath $exe -ArgumentList $gameArgs -PassThru -WindowStyle Hidden
     if (-not $proc.WaitForExit($TimeoutSeconds * 1000)) {
         try { $proc.Kill($true) } catch { Write-Verbose "could not stop the game: $_" }
         return "the packaged game did not finish its start check in $TimeoutSeconds s."

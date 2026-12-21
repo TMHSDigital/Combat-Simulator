@@ -127,6 +127,11 @@ $EngineDir = Join-Path $OutDir 'engine'
 $Engine = $Capture -eq 'Engine'
 
 # ---------------------------------------------------------------- launch
+# A window on the owner's desktop is the owner's call (CLAUDE.md rule 10): run by Claude Code, the
+# modes that show the game or record the screen are refused before anything starts.
+if ($env:CLAUDECODE -and ($Visible -or -not $Engine)) {
+    throw 'playtest.ps1: -Visible and -Capture Screen open a window on the desktop; Claude may not use them (CLAUDE.md rule 10). Ask the owner, who can run them by hand.'
+}
 $gameArgs = @('-windowed', "-ResX=$Width", "-ResY=$Height", "-CSPlaytest=$Scenario", "-CSPlaytestLog=`"$EventsPath`"", '-NoSplash')
 if ($Engine) {
     # A fixed time step (every frame is 1/fps of the game; -Deterministic is -UseFixedTimeStep
@@ -150,7 +155,8 @@ else {
 }
 Write-Host "Starting $Target game: scenario '$Scenario', $(if ($Engine) { "recorded by the game$(if (-not $Visible) { ' off screen' })" } else { 'recorded from the screen' }) -> $OutDir"
 $launched = Get-Date
-$game = Start-Process -FilePath $exe -ArgumentList $gameArgs -PassThru
+$style = if ($Engine -and -not $Visible) { 'Hidden' } else { 'Normal' }
+$game = Start-Process -FilePath $exe -ArgumentList $gameArgs -PassThru -WindowStyle $style
 
 if ($Engine) {
     # No window to look for: the game is found by its first event. A package's exe is a stub that
