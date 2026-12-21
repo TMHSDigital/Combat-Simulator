@@ -2,8 +2,8 @@
 id: 2026-11-25-04
 date: 2026-11-25
 goal: "An opponent that fights back: a patterned dummy attacker and a block and dodge"
-start_sha: d9ab3db3a8e6326bace568f0a965afdf0a2a5cf1
-end_sha: 39e57717c9202a70274baf223c8be60c8d9b3066
+start_sha: 28f6d181aef31145cf10130ebd510c07cb14ba9c
+end_sha: 28687dbd3a5ed5d813f25a676e47bf222a1e2c08
 decisions: [ADR-0019, OD-019]
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -23,9 +23,9 @@ Next: the opponent still throws some punches from just out of reach, which reads
 
 ## Changes
 
-- 5f6a692 docs: decision 0019, an opponent that fights back with a block and a dodge (OD-019)
-- e72576f feat: an opponent that fights back, with a block and a dodge (decision 0019)
-- 39e5771 fix: review findings on the opponent and the guard
+- f4455ba docs: decision 0019, an opponent that fights back with a block and a dodge (OD-019)
+- 991ad6e feat: an opponent that fights back, with a block and a dodge (decision 0019)
+- 28687db fix: review findings on the opponent and the guard
 
 ## Decisions touched
 

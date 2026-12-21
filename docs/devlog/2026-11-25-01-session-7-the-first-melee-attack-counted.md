@@ -2,8 +2,8 @@
 id: 2026-11-25-01
 date: 2026-11-25
 goal: "Session 7: the first melee attack, counted by runs"
-start_sha: 558dfd9cb6529abd78921aa1488cc7c953af81d7
-end_sha: 7d0f709d99690906ce76c5fa7aaec84108a9f6c0
+start_sha: 061f033ff5cd6115fea7697134f97ce9f9afb764
+end_sha: b26a773ef01d06ef132bcc1bff646534d155907b
 decisions: [ADR-0016]
 cameras: []
 clip: null
@@ -29,10 +29,10 @@ All 110 tests pass, two of them new. Uploaded as build 0.1.7 on the development 
 
 ## Changes
 
-- 7cc3c48 feat: the first melee attack, a punch steered through the physics body (decision 0016)
-- 0123510 fix: punch review points, and the strike in the systems map
-- 4f72d62 chore: release 0.1.7
-- 7d0f709 docs: record Steam build 0.1.7 (BuildID 26919197)
+- ca01099 feat: the first melee attack, a punch steered through the physics body (decision 0016)
+- 860cb7c fix: punch review points, and the strike in the systems map
+- f191694 chore: release 0.1.7
+- b26a773 docs: record Steam build 0.1.7 (BuildID 26919197)
 
 ## Decisions touched
 

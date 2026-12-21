@@ -2,8 +2,8 @@
 id: 2026-11-26-06
 date: 2026-11-26
 goal: "Fix the open audit issues, starting with #67 (saved tuning lost on a stale entry) and #69 (kicks counted as punches)"
-start_sha: 42f377f0a2a4d9c9bbac1bf1fa8d117a2250f8c2
-end_sha: d7dbb3960fc27de8ca25692c53fd338369f99f09
+start_sha: d1d5f95255cab724c72ae37b151a2c78d5016bc4
+end_sha: 0d8fef1ae0295a70be3f81f92251f588c2338814
 decisions: []
 cameras: []
 clip: null
@@ -17,24 +17,24 @@ This session worked through the open audit issues on main, one commit per issue.
 
 ## Changes
 
-- 88bfeb8 fix: release status no longer reports a false development MISMATCH (#59)
-- 3a745db fix: saved tuning changes survive a stale entry after an update (#67)
-- 3e34968 fix: run results call strikes strikes, not punches (#69)
-- 8632a9f refactor: bind character input from one table (#32)
-- bd8c79d feat: rebind keys from the pause screen's Keys tab (#68)
-- 857f4c6 feat: release starts the staged game once before upload (#39)
-- 1da5cde refactor: one writer and reader for each devlog format (#35)
-- 2af1374 refactor: physics body follows tuning changes by event (#34)
-- d34515a refactor: one test world and one input rig for every test (#33)
-- c37b02e refactor: one repo-root lookup and one template filler in og (#50)
-- 653dc9d test: cover the session and decisions CLI and their error paths (#52)
-- 79b861f ci: lint the Python with ruff and the PowerShell with PSScriptAnalyzer (#51)
-- 8e428c6 fix: settings save on release, and pause-screen edge cases (#60)
-- 1f259bc fix: reset brings back lost dummies; ragdoll contacts leave the last hit (#61)
-- 7c99300 feat: keep a history of finished runs and the best per setup (#70)
-- b2b54bc test: log why a play-test punch missed (#71)
-- b702536 build: keep editor-only content out of the Steam build (#53)
-- d7dbb39 docs: README points at session 2026-11-26-06
+- 388b1c4 fix: release status no longer reports a false development MISMATCH (#59)
+- d3e0745 fix: saved tuning changes survive a stale entry after an update (#67)
+- 5c7ec80 fix: run results call strikes strikes, not punches (#69)
+- 2f228b4 refactor: bind character input from one table (#32)
+- 25cff45 feat: rebind keys from the pause screen's Keys tab (#68)
+- 44f7a6c feat: release starts the staged game once before upload (#39)
+- a3cd561 refactor: one writer and reader for each devlog format (#35)
+- 88337c6 refactor: physics body follows tuning changes by event (#34)
+- f17d8c9 refactor: one test world and one input rig for every test (#33)
+- 66addff refactor: one repo-root lookup and one template filler in og (#50)
+- 5abdc0f test: cover the session and decisions CLI and their error paths (#52)
+- c5c3125 ci: lint the Python with ruff and the PowerShell with PSScriptAnalyzer (#51)
+- ffa35a9 fix: settings save on release, and pause-screen edge cases (#60)
+- 99906ee fix: reset brings back lost dummies; ragdoll contacts leave the last hit (#61)
+- fcd9893 feat: keep a history of finished runs and the best per setup (#70)
+- d3d969d test: log why a play-test punch missed (#71)
+- ede7672 build: keep editor-only content out of the Steam build (#53)
+- 0d8fef1 docs: README points at session 2026-11-26-06
 
 ## Decisions touched
 

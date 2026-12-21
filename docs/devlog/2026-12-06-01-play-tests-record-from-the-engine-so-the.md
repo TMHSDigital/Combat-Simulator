@@ -2,8 +2,8 @@
 id: 2026-12-06-01
 date: 2026-12-06
 goal: "Play-tests record from the engine, so the window can be covered while they run"
-start_sha: badd891eaa438437b59786d66bc10dee2fab4181
-end_sha: 16914f181dad46bfd4ae57f32ba04143149700be
+start_sha: 851381ca5ed6eae9ccc5e49ed4b4f1fa744d3c06
+end_sha: 05e2da1fe2429a73f2b3794d673c93acf637d997
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -21,10 +21,10 @@ Sound was tried and left out. With the engine's non-realtime audio renderer (`-D
 
 ## Changes
 
-- e69a911 feat: play-tests record themselves off screen
-- aa89958 fix: play-test recorder starts once the Shipping window is ready
-- 12222eb chore: release 0.1.33
-- 16914f1 docs: record Steam build 0.1.33 (BuildID 27188558)
+- 1dc0e40 feat: play-tests record themselves off screen
+- 18ebab4 fix: play-test recorder starts once the Shipping window is ready
+- 479a3dd chore: release 0.1.33
+- 05e2da1 docs: record Steam build 0.1.33 (BuildID 27188558)
 
 ## Decisions touched
 

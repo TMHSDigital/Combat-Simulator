@@ -2,8 +2,8 @@
 id: 2026-11-26-02
 date: 2026-11-26
 goal: "Make updating the docs part of every session"
-start_sha: b1ad6985357a575d4b6ba42d8acaee0eec07ef3a
-end_sha: f66cf9c3fb08c1ad4c83e2f3b3b5c655cd41e778
+start_sha: 32a11207ee286935b21b065072cf809cfd187e2a
+end_sha: 9a41d080a76050c055623648f06178d11a08f155
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,7 +19,7 @@ A release can only run with no session open, because the open session's devlog s
 
 ## Changes
 
-- f66cf9c feat: a session cannot end with the docs out of date
+- 9a41d08 feat: a session cannot end with the docs out of date
 
 ## Decisions touched
 

@@ -2,8 +2,8 @@
 id: 2026-11-29-03
 date: 2026-11-29
 goal: "Comprehensive audit of the public site and README: stale captures and content"
-start_sha: 93df605381ba63f574d4bcbe2be13b2155b826b3
-end_sha: 9771686ea61d41cae93954d9362ee8c03f1b5ef9
+start_sha: 0c867a64ec5fdfb32a57ff75980fa770b0076ead
+end_sha: 9f4cb8a8b63cc8c8291f03b9ca36aec7a4a4331a
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -17,8 +17,8 @@ The site's "latest shots" and the whole gallery still showed the white mannequin
 
 ## Changes
 
-- 3038d24 fix: session end refuses a game change without captures (#97)
-- 9771686 docs: README status for session 2026-11-29-03
+- 6ee53f4 fix: session end refuses a game change without captures (#97)
+- 9f4cb8a docs: README status for session 2026-11-29-03
 
 ## Decisions touched
 

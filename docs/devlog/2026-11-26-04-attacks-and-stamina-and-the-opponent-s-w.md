@@ -2,8 +2,8 @@
 id: 2026-11-26-04
 date: 2026-11-26
 goal: "Attacks and stamina, and the opponent's whiffs"
-start_sha: 6bd4d6ceaf489a2ab4c6e39a3f7c0bce2c8e1f07
-end_sha: 00efb4e188747f22b74c8bd722000ffd461a4b54
+start_sha: 9642d2ca1103fa06d276db3d2d91cbda86778229
+end_sha: 52da5b6b7bccd3f2d8af5ab9abae1a86b3d8c089
 decisions: [ADR-0020, OD-020]
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -21,12 +21,12 @@ Next: the guard and the kick are code poses on stand-in clips, and the opponent 
 
 ## Changes
 
-- 5764dd8 docs: decision 0020, more attacks and stamina (OD-020)
-- f7b8837 feat: more attacks and stamina (decision 0020)
-- 6142d35 fix: review findings on attacks and stamina
-- d5c3cc2 chore: release 0.1.11
-- 32ee0f4 docs: record Steam build 0.1.11 (BuildID 26954922)
-- 00efb4e docs: README names build 0.1.11
+- 7f71ea3 docs: decision 0020, more attacks and stamina (OD-020)
+- c9647e2 feat: more attacks and stamina (decision 0020)
+- 28c9184 fix: review findings on attacks and stamina
+- 9704562 chore: release 0.1.11
+- 9715a15 docs: record Steam build 0.1.11 (BuildID 26954922)
+- 52da5b6 docs: README names build 0.1.11
 
 ## Decisions touched
 

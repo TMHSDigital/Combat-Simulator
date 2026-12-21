@@ -2,8 +2,8 @@
 id: 2026-11-25-03
 date: 2026-11-25
 goal: "Play-test the build, overhaul what it found, and script the play-test"
-start_sha: 98cf89151cdc97d5d32b87c1b3a9559d85abd50c
-end_sha: 04600a712a877bba80ffa121ae4a15224bd4487c
+start_sha: f9e11639f1810f906bf74766383f733a09dc786e
+end_sha: 76ecfe00b765a532e2f2f8b73b897b04be3da7f3
 decisions: [ADR-0018, OD-018]
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -23,12 +23,12 @@ Still open: the crouch walk is very deep, which comes from the clip and needs a 
 
 ## Changes
 
-- b867a18 docs: decision 0018, overhaul of the play-test findings and a scripted play-test (OD-018)
-- e3e8865 feat: overhaul of the play-test findings, and a scripted play-test (decision 0018)
-- aa016d3 fix: review findings on the overhaul, and the play-test scenario list
-- 49aa875 chore: release 0.1.9
-- 599b651 docs: record Steam build 0.1.9 (BuildID 26928152)
-- 04600a7 fix: play-test recordings show only the game, and the dummy label is never mirrored
+- df25fbb docs: decision 0018, overhaul of the play-test findings and a scripted play-test (OD-018)
+- 122c1d3 feat: overhaul of the play-test findings, and a scripted play-test (decision 0018)
+- d5b55a3 fix: review findings on the overhaul, and the play-test scenario list
+- 767da60 chore: release 0.1.9
+- d02c7cd docs: record Steam build 0.1.9 (BuildID 26928152)
+- 76ecfe0 fix: play-test recordings show only the game, and the dummy label is never mirrored
 
 ## Decisions touched
 

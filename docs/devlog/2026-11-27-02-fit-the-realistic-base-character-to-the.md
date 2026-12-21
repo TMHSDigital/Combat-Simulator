@@ -2,8 +2,8 @@
 id: 2026-11-27-02
 date: 2026-11-27
 goal: "Fit the realistic base character to the game and switch over (#74)"
-start_sha: 33bfdc4e536a5fff0133f6fc030566799b6c40b2
-end_sha: 1f121134fac251a8c0416c7c576e5e5c0f52dc41
+start_sha: 605251f4e14fbc03bab66b39e25c7040019e7faa
+end_sha: de9d7ab7fcbf5eb2eadd44ccde931f88d0dc8b14
 decisions: [ADR-0022]
 cameras: []
 clip: null
@@ -17,11 +17,11 @@ The realistic MakeHuman body is now the game's character. The trial import had s
 
 ## Changes
 
-- 0c0d479 fix: realistic body takes the game's rest pose and frames; reimport updates the skeleton
-- 72ce89f feat: the realistic MakeHuman body is the game's character (decision 0022)
-- fda993a chore: release 0.1.13
-- 89e2578 docs: record Steam build 0.1.13 (BuildID 26982668)
-- 1f12113 docs: README points at session 2026-11-27-02
+- 0d7942e fix: realistic body takes the game's rest pose and frames; reimport updates the skeleton
+- 9a465a3 feat: the realistic MakeHuman body is the game's character (decision 0022)
+- 2db03d6 chore: release 0.1.13
+- 0eea520 docs: record Steam build 0.1.13 (BuildID 26982668)
+- de9d7ab docs: README points at session 2026-11-27-02
 
 ## Decisions touched
 

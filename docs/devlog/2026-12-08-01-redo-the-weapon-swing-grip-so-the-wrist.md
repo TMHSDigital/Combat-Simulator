@@ -2,8 +2,8 @@
 id: 2026-12-08-01
 date: 2026-12-08
 goal: "Redo the weapon swing grip so the wrist and forearm stay in range"
-start_sha: 3d9b0c613d7eec968f929394cf63d4f599a14739
-end_sha: 0ece5383baa0ef077b2ccb7f507fa1e0a595c0be
+start_sha: 9f521955b8c1413ae9084d63dba966a27261255b
+end_sha: 295cdcf945036c4181f8e0e9805f7bf47d5f7a93
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -21,9 +21,9 @@ With no clip over any check, the checks now fail the build by default; `--report
 
 ## Changes
 
-- 2fefc27 Keep the weapon grip and the kick's hip inside the ranges; checks fail the build (#143)
-- 53ac72f chore: release 0.1.36
-- 0ece538 docs: record Steam build 0.1.36 (BuildID 27245198)
+- 2d02f58 Keep the weapon grip and the kick's hip inside the ranges; checks fail the build (#143)
+- c353e65 chore: release 0.1.36
+- 295cdcf docs: record Steam build 0.1.36 (BuildID 27245198)
 
 ## Decisions touched
 

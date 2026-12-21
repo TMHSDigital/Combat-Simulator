@@ -2,8 +2,8 @@
 id: 2026-11-28-01
 date: 2026-11-28
 goal: "Fix the flaky gym box check (#78), then refine combat animations"
-start_sha: 46359f7b09d67d6db731e45f993fee2fd953e0b2
-end_sha: 5be574475e128e8013a03a0e4349000a83e9ef14
+start_sha: af96b18c7d1e4f861f924772b2f3cdad6eda0f55
+end_sha: c5359c2a788e6f17b919135e18c01f7473b56e18
 decisions: [ADR-0023]
 cameras: []
 clip: null
@@ -19,12 +19,12 @@ The jab and the cross are now motion-captured, the first clips from the CMU data
 
 ## Changes
 
-- f6854c4 fix: walking into a light prop shoves it instead of throwing it (#78)
-- 3ecb083 feat: a new strike cuts the last one's recovery short
-- 13fc459 feat: motion-captured jab and cross from CMU boxing takes (decision 0023)
-- 0c606ca chore: release 0.1.19
-- 6976f84 docs: record Steam build 0.1.19 (BuildID 26995299)
-- 5be5744 docs: README status for session 2026-11-28-01
+- f5ac264 fix: walking into a light prop shoves it instead of throwing it (#78)
+- 25c4fcd feat: a new strike cuts the last one's recovery short
+- e6a57c7 feat: motion-captured jab and cross from CMU boxing takes (decision 0023)
+- e5ebb73 chore: release 0.1.19
+- e71a101 docs: record Steam build 0.1.19 (BuildID 26995299)
+- c5359c2 docs: README status for session 2026-11-28-01
 
 ## Decisions touched
 

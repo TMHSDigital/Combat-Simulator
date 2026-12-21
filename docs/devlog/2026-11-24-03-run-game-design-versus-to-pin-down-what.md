@@ -2,8 +2,8 @@
 id: 2026-11-24-03
 date: 2026-11-24
 goal: "Run game-design-versus to pin down what kind of game Combat Simulator is"
-start_sha: 299fd9170a9ae5f59a0e9404aae29302ad6a4589
-end_sha: b8146e0a154da4f908d1368fd171882657ed41c4
+start_sha: 6954e1e50966f79edb09a51bb3da2331c47a3ef8
+end_sha: 4be35643d91babe0f9ef12ba525200756541569f
 decisions: []
 cameras: []
 clip: null
@@ -21,7 +21,7 @@ Nothing was decided formally. The points that matter will be opened and closed a
 
 ## Changes
 
-- b8146e0 chore: keep private design briefs out of the repo
+- 4be3564 chore: keep private design briefs out of the repo
 
 ## Decisions touched
 

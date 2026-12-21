@@ -2,8 +2,8 @@
 id: 2026-11-24-02
 date: 2026-11-24
 goal: "Session 5: a dummy, a thrown ball, a launcher and contact hits on the character (#16, #56)"
-start_sha: ae7228cc43e94754e94693958e5af16bd9acc3eb
-end_sha: d10b21fada3653e944a69922b07b7c2e034bee48
+start_sha: 798dc8a546dcbfafd56f63cf7a868b742c6c4c82
+end_sha: fa565eb811a9a59db83107b65f481f5ff582fa03
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -29,9 +29,9 @@ Next: upload this as build 0.1.5. After that, the animation block: the character
 
 ## Changes
 
-- 70452f2 feat: contact hits, a thrown ball, a launcher and a target dummy (#16, #56)
-- 28d2891 feat: the dummy is tinted; docs for contact hits, the ball, the launcher and reset (#16)
-- d10b21f fix: contact hits use the closing speed; character contacts are scaled; the ball's mesh is always cooked (#16)
+- 4e846a9 feat: contact hits, a thrown ball, a launcher and a target dummy (#16, #56)
+- 6daafa3 feat: the dummy is tinted; docs for contact hits, the ball, the launcher and reset (#16)
+- fa565eb fix: contact hits use the closing speed; character contacts are scaled; the ball's mesh is always cooked (#16)
 
 ## Decisions touched
 

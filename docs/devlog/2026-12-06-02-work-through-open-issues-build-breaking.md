@@ -2,8 +2,8 @@
 id: 2026-12-06-02
 date: 2026-12-06
 goal: "Work through open issues: build-breaking, play-test checks, small code bugs and debt"
-start_sha: 8828421a791b9431e42d8c97200e79c2a12da4ad
-end_sha: 5ec3bf6ce7783855232f1ebfa46167a729729348
+start_sha: f9da1b6d07c7bd77febefffe0f1180420b6ea7eb
+end_sha: c53854136b19d0fa7eec8362feddd4df85fb4538
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,15 +19,15 @@ Play-tests now check more than the game's own expectations. Each segment records
 
 ## Changes
 
-- 6496a27 fix: weapon material compiles in the Shipping cook (#151)
-- e9b83d6 test: weapon holding test waits in game time and says what it saw (#150)
-- 2bb0cf8 fix: one writer for the arm override when blocking through a strike (#136)
-- fd6d548 fix: editor builders validate before they change an asset (#135)
-- 927d18f feat: play-tests check frame time and the game's log (#144, #145)
-- 87cb350 feat: strike clip checks report stretch, joints, floor, slide, contact (#143)
-- 091d1bc feat: og session end needs a check in the game after a game change (#147)
-- d3edddb chore: release 0.1.34
-- 5ec3bf6 docs: record Steam build 0.1.34 (BuildID 27193517)
+- 49c8a71 fix: weapon material compiles in the Shipping cook (#151)
+- 4116ba1 test: weapon holding test waits in game time and says what it saw (#150)
+- 3d6c9b1 fix: one writer for the arm override when blocking through a strike (#136)
+- 349bdfc fix: editor builders validate before they change an asset (#135)
+- 8487fca feat: play-tests check frame time and the game's log (#144, #145)
+- 6459c2b feat: strike clip checks report stretch, joints, floor, slide, contact (#143)
+- 7aa054d feat: og session end needs a check in the game after a game change (#147)
+- 909853d chore: release 0.1.34
+- c538541 docs: record Steam build 0.1.34 (BuildID 27193517)
 
 ## Decisions touched
 

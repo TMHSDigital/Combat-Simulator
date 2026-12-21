@@ -2,8 +2,8 @@
 id: 2026-11-25-02
 date: 2026-11-25
 goal: "Session 8: the animation block in code: a physically driven get-up and locomotion that matches the ground"
-start_sha: 4a2448b9ac21b400015a831dcfccf2470c87dfab
-end_sha: 5b43bd578382249042ac9088cdcd1bdd1454bae9
+start_sha: cfd08f27065f5198b6c02bad3518cbbf5243e878
+end_sha: 4f75b4a83994af19a0a758392c17fa11f50c8be3
 decisions: [ADR-0017, OD-017]
 cameras: []
 clip: null
@@ -29,11 +29,11 @@ Uploaded as build 0.1.8 on the development branch. Next: the owner plays builds 
 
 ## Changes
 
-- b704d8b docs: decision 0017, the animation block is done in code (OD-017)
-- 332e6f7 feat: a physically driven get-up and a stride that matches the ground (decision 0017)
-- afa5b38 fix: stride review points, and the get-up and stride in the systems map
-- b5a1086 chore: release 0.1.8
-- 5b43bd5 docs: record Steam build 0.1.8 (BuildID 26922995)
+- 02a7224 docs: decision 0017, the animation block is done in code (OD-017)
+- 1347e1b feat: a physically driven get-up and a stride that matches the ground (decision 0017)
+- 00c379e fix: stride review points, and the get-up and stride in the systems map
+- 1412708 chore: release 0.1.8
+- 4f75b4a docs: record Steam build 0.1.8 (BuildID 26922995)
 
 ## Decisions touched
 

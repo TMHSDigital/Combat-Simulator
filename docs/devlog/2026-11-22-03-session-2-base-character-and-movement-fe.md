@@ -2,8 +2,8 @@
 id: 2026-11-22-03
 date: 2026-11-22
 goal: "Session 2: base character and movement feel (plan execution)"
-start_sha: 37c95d96b5491afc16477f7d98cf188df7506723
-end_sha: c193011213fa72bf60c1f57da069aa951911363f
+start_sha: b03ca97fac970cef29fe80e007f5ba7612a87224
+end_sha: fb1790b207a7da8f52c52c8624c0bcfffdd85a00
 decisions: [ADR-0012, OD-013]
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,36 +19,36 @@ Known in this build: the stand-in run and sprint cycles look slow and bounding, 
 
 ## Changes
 
-- c39fc5e feat: UE5 humanoid skeleton reference (names and hierarchy only) and Blender runner
-- 0b9a55f fix: pin the skeleton reference bone list and tighten its anti-Epic guards
-- 1191645 feat: faceless base character built by Blender script
-- f48b84b fix: export skeletal meshes from a centimetre scene
-- f4c529f fix: base character hands, one closed mesh, centimetre export
-- e515666 docs: ADR 0012, skeletal meshes export from a centimetre scene
-- 14d367d fix: base character thumb, fist, shoulders and pelvis; no overwrite on failure
-- 6fda7c9 fix: base character shoulder ramp, glutes, crotch and thenar
-- fdbdd94 fix: base character shoulder junction and thumb root
-- 239b670 fix: base character shoulder at true 90 degree flexion and abduction
-- af1828b fix: base character shoulder weights by surface distance, armpit hollow filled
-- b4284ab feat: CSCharacter plugin, base character import, weighty movement
-- 62a7428 fix: secrets scan skips the email rule on binary assets; no crash on cp1252 consoles
-- ef9c14f fix: tunable turn grip with a wider sprint turn; landing speed set before listeners
-- 3095556 feat: base character assets (SK_BaseCharacter, PHYS_BaseCharacter, DA_MovementTuning)
-- 84825af feat: Enhanced Input, dev tools, tuning reload and feel overlay
-- aaa38a7 fix: F5 tuning reload key with an on-screen result
-- 2ed3407 feat: stand-in CC0 locomotion retargeted to the base character
-- 3ed91f2 feat: first and third person camera rig on one key
-- aa4d9d4 fix: rename the Quaternius source IK rig to IK_UAL1_Source
-- 705f9d2 fix: camera feel values in the tuning asset; no head bob in first person
-- 973f12b feat: physics-driven body with stagger, ragdoll and recovery
-- 5ffcfe3 fix: ragdoll damping, steep-slope recovery fallback and a real input test
-- 1e97778 fix: ground-only ragdoll damping and a real no-space recovery check
-- 7641a5f feat: L_Plane start map, movement gym and character captures
-- bd5556a fix: headless own shadow in first person, no player shadow in stage captures, 44 deg ramp margin
-- 58c4797 docs: character movement workflows, tools and systems map
-- def8b77 fix: jump while crouched stands up and jumps
-- 34c27b9 feat: ship the movement gym with an F2 dev map switch, respawn after a fall
-- c193011 docs: dev keys, F2 map switch, live tuning scope and Steam status
+- 86caee7 feat: UE5 humanoid skeleton reference (names and hierarchy only) and Blender runner
+- d8b62dc fix: pin the skeleton reference bone list and tighten its anti-Epic guards
+- 21a42f5 feat: faceless base character built by Blender script
+- 834140e fix: export skeletal meshes from a centimetre scene
+- 816bf39 fix: base character hands, one closed mesh, centimetre export
+- 5cf65a4 docs: ADR 0012, skeletal meshes export from a centimetre scene
+- 343dbba fix: base character thumb, fist, shoulders and pelvis; no overwrite on failure
+- 735c20a fix: base character shoulder ramp, glutes, crotch and thenar
+- 2656961 fix: base character shoulder junction and thumb root
+- b88b302 fix: base character shoulder at true 90 degree flexion and abduction
+- 8c9075b fix: base character shoulder weights by surface distance, armpit hollow filled
+- 75b4500 feat: CSCharacter plugin, base character import, weighty movement
+- b892b14 fix: secrets scan skips the email rule on binary assets; no crash on cp1252 consoles
+- fd4eb74 fix: tunable turn grip with a wider sprint turn; landing speed set before listeners
+- 6586c77 feat: base character assets (SK_BaseCharacter, PHYS_BaseCharacter, DA_MovementTuning)
+- f654081 feat: Enhanced Input, dev tools, tuning reload and feel overlay
+- 89bd671 fix: F5 tuning reload key with an on-screen result
+- c8269fe feat: stand-in CC0 locomotion retargeted to the base character
+- 7197619 feat: first and third person camera rig on one key
+- 1ad04b8 fix: rename the Quaternius source IK rig to IK_UAL1_Source
+- 6998612 fix: camera feel values in the tuning asset; no head bob in first person
+- 7316279 feat: physics-driven body with stagger, ragdoll and recovery
+- ad8b4aa fix: ragdoll damping, steep-slope recovery fallback and a real input test
+- 83f6c6a fix: ground-only ragdoll damping and a real no-space recovery check
+- 6eb490a feat: L_Plane start map, movement gym and character captures
+- 422f562 fix: headless own shadow in first person, no player shadow in stage captures, 44 deg ramp margin
+- 0918a77 docs: character movement workflows, tools and systems map
+- 8b5a890 fix: jump while crouched stands up and jumps
+- d86bc96 feat: ship the movement gym with an F2 dev map switch, respawn after a fall
+- fb1790b docs: dev keys, F2 map switch, live tuning scope and Steam status
 
 ## Decisions touched
 

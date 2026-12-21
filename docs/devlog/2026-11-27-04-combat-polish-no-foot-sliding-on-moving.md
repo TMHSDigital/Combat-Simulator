@@ -2,8 +2,8 @@
 id: 2026-11-27-04
 date: 2026-11-27
 goal: "Combat polish: no foot sliding on moving strikes, a blocking animation, and guard footwork"
-start_sha: 7450c6c1611378ee2b8ca3f20e8b3ec5cb531e9a
-end_sha: 7b5b1da57dbd7cb06d591ed85b8036b122a50f70
+start_sha: f117dd28644e3a20f439c9a930f371fa619a79ba
+end_sha: 5349c6c72963c9140615b696475a8df06a9076eb
 decisions: []
 cameras: []
 clip: null
@@ -17,10 +17,10 @@ Three things that still made the fighting look wrong were fixed. Blocking now ra
 
 ## Changes
 
-- 13a5876 feat: a high guard to block with, stance footwork, and punches thrown walking
-- 555ce55 chore: release 0.1.16
-- 1fb85ca docs: record Steam build 0.1.16 (BuildID 26985811)
-- 7b5b1da docs: README points at session 2026-11-27-04
+- e262ee8 feat: a high guard to block with, stance footwork, and punches thrown walking
+- 9776f1b chore: release 0.1.16
+- e8352df docs: record Steam build 0.1.16 (BuildID 26985811)
+- 5349c6c docs: README points at session 2026-11-27-04
 
 ## Decisions touched
 

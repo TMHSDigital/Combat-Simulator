@@ -2,8 +2,8 @@
 id: 2026-12-20-01
 date: 2026-12-20
 goal: "Rename repo to Combat-Simulator, full audit, polish existing systems and site, then plan the full game"
-start_sha: 02f9b02ab8144aec7d3035383d00321532ef6f95
-end_sha: eeee15c9e8054c0d5b16f0f63a50abfccbfef05e
+start_sha: 7879a1f14aa2a98049c85bc5edd68f9aaa1ec369
+end_sha: febb97f9eb3b5ef901bd9d28a9be4395a1392d7d
 decisions: [ADR-0032, OD-032, OD-031, OD-033]
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,42 +19,42 @@ The owner chose the full game's direction (decisions 0032 to 0034): challenges w
 
 ## Changes
 
-- ec3524a Rename the repo to Combat-Simulator
-- e9a9b80 Allow GitHub's support address in the secrets scan so Dependabot PRs can pass
-- 535227c Scan the content of compressed .blend files, and save the base character without UI data
-- 2709907 Read .env one way everywhere, so an inherited STEAM_APPID cannot win
-- 0a25e6f Let a slow third-party host warn instead of failing the links check
-- 86d932c Refuse a --capture-dir that cannot stand for the current build
-- e782ce7 Ask the README to name the newest build live on development, not the newest upload
-- 3241ecf Do not reopen the results after Resume when a run is ended from the pause screen
-- 3ec1d60 Keep capture runs from pausing when their window loses focus
-- 2c1be73 Apply the stance, guard and dodge speed caps while crouched
-- 73d49d4 Name a line's dummy spacing in the setup the run history ranks by
-- 38056e4 Refuse weapon menu changes mid-strike, down or getting up
-- c63338f Log a refused pause under the game's own category
-- 2061a16 Give the packaged game its title, icon, company and copyright
-- 585d345 Add a Graphics group to Settings: quality, window mode, vsync, frame rate limit
-- ce849e7 Never write over a settings file from a newer build
-- 8737660 Expect the newer-settings warning as a warning in its test
-- 21eaca5 Site: small sized thumbnails, lazy images and readable camera names
-- 7ef5cda Site: title milestone pages by their heading, with a description
-- 7adcdbb Site: no sideways scrollbar from the full-bleed hero; label open-question cells
-- 1360fb6 Site facelift: lead with what the game is, stack the hero on phones
-- 93c362d TOOLS.md: list the weaponmenu and logcheck play-tests and every CMU take fetched
-- bff3e40 Docs: the Graphics settings group, and this session's devlog in the README
-- 39faf81 Fix the build: rename the settings choice-row helper
-- 8f212be Do not count a broken guard as a hit under the guard
-- dde19c5 CSCharacter plugin docs: weapons, bruising, two guards and the captured clips
-- e6c4564 Decision 0032: the first build-out is challenges that unlock a sandbox, built foundation first
-- d753dda README: decision 0032 is the latest block
-- 71be9bd Test a broken guard with a weaker guard tuning
-- ec94efe Decisions 0033 and 0034: screens from approved mockups; period cosmetics on one body
-- f917cba docs: record Steam build 0.1.36 live on default
-- 0d4143f README: build 0.1.36 is live on the default branch
-- f3abd85 chore: release 0.1.37
-- be22fa1 docs: record Steam build 0.1.37 (BuildID 27558503)
-- f7c88c8 CLAUDE.md: never open a visible window or take focus; headless and off-screen only
-- eeee15c Captures, the release start check and play-tests run off screen only
+- ffa2d8c Rename the repo to Combat-Simulator
+- a2deb09 Allow GitHub's support address in the secrets scan so Dependabot PRs can pass
+- 65c902b Scan the content of compressed .blend files, and save the base character without UI data
+- 7e71826 Read .env one way everywhere, so an inherited STEAM_APPID cannot win
+- 2977e23 Let a slow third-party host warn instead of failing the links check
+- 77af83b Refuse a --capture-dir that cannot stand for the current build
+- 3dd8212 Ask the README to name the newest build live on development, not the newest upload
+- 219b233 Do not reopen the results after Resume when a run is ended from the pause screen
+- ef8c631 Keep capture runs from pausing when their window loses focus
+- 67f548d Apply the stance, guard and dodge speed caps while crouched
+- c5619d5 Name a line's dummy spacing in the setup the run history ranks by
+- 1272920 Refuse weapon menu changes mid-strike, down or getting up
+- cafced2 Log a refused pause under the game's own category
+- 65035f0 Give the packaged game its title, icon, company and copyright
+- 5b605ec Add a Graphics group to Settings: quality, window mode, vsync, frame rate limit
+- 2ff07fd Never write over a settings file from a newer build
+- 7ed7dad Expect the newer-settings warning as a warning in its test
+- b994baf Site: small sized thumbnails, lazy images and readable camera names
+- af20a83 Site: title milestone pages by their heading, with a description
+- c2245ae Site: no sideways scrollbar from the full-bleed hero; label open-question cells
+- 43d1082 Site facelift: lead with what the game is, stack the hero on phones
+- d6f46f9 TOOLS.md: list the weaponmenu and logcheck play-tests and every CMU take fetched
+- b10483d Docs: the Graphics settings group, and this session's devlog in the README
+- 74b24f4 Fix the build: rename the settings choice-row helper
+- c6f87a9 Do not count a broken guard as a hit under the guard
+- 0e45968 CSCharacter plugin docs: weapons, bruising, two guards and the captured clips
+- d6ab254 Decision 0032: the first build-out is challenges that unlock a sandbox, built foundation first
+- a6355f2 README: decision 0032 is the latest block
+- 998d795 Test a broken guard with a weaker guard tuning
+- 5a996ba Decisions 0033 and 0034: screens from approved mockups; period cosmetics on one body
+- 1349333 docs: record Steam build 0.1.36 live on default
+- a964d37 README: build 0.1.36 is live on the default branch
+- 3548dee chore: release 0.1.37
+- 5d8260a docs: record Steam build 0.1.37 (BuildID 27558503)
+- a756135 CLAUDE.md: never open a visible window or take focus; headless and off-screen only
+- febb97f Captures, the release start check and play-tests run off screen only
 
 ## Decisions touched
 

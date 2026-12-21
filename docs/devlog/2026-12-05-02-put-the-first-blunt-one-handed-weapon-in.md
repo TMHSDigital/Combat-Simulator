@@ -2,8 +2,8 @@
 id: 2026-12-05-02
 date: 2026-12-05
 goal: "Put the first blunt one-handed weapon into the game (decision 0028)"
-start_sha: c1345e39fb25c58f9af5798a80c70eea81e13ef3
-end_sha: 85b5b85cd29b581446b6e1ef74ec38c95a3346fc
+start_sha: bfc971bdcd0a5b79032dca4333a196a3c20ba708
+end_sha: 4edd563d635f347671405bafaea146d86c7afc6c
 decisions: [ADR-0029, OD-028, ADR-0028]
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -17,21 +17,21 @@ Weapons are in the game. Decision 0029 settles how a fighter gets one: the Run t
 
 ## Changes
 
-- 3cd6f53 docs: decision 0029, how weapons are held, gained and swung (OD-028)
-- 559cd13 assets: export and import the six blunt weapons (decision 0028)
-- 109d8e3 art: build weapon swings from CMU swordplay (decision 0029)
-- 553ee3d art: weapon forehand and backhand swings from CMU swordplay (decision 0029)
-- f64289a feat: weapon data, weapon actor and holding a weapon (decision 0029)
-- 8e7f604 feat: weapon swings and weapon hits (decision 0029)
-- 70a18c9 feat: weapon and drop keys (decision 0029)
-- e110d53 feat: weapons in the run setup (decision 0029)
-- 56c01a3 feat: an armed opponent swings its weapon (decision 0029)
-- a502283 feat: weapon rack in the gym and a weapon play-test scenario (decision 0029)
-- fa28d5c docs: weapons in the README, systems map, workflows and tools; always cook the weapons
-- 11ef3db fix: keep account names out of exported assets
-- 5bcde06 docs: the home-path secrets rule in TOOLS; tidy a test import
-- cdcb9ce chore: release 0.1.27
-- 85b5b85 docs: record Steam build 0.1.27 (BuildID 27170849)
+- 0c376e9 docs: decision 0029, how weapons are held, gained and swung (OD-028)
+- dfc859b assets: export and import the six blunt weapons (decision 0028)
+- 5f7b78f art: build weapon swings from CMU swordplay (decision 0029)
+- bcd78db art: weapon forehand and backhand swings from CMU swordplay (decision 0029)
+- ab5f6b3 feat: weapon data, weapon actor and holding a weapon (decision 0029)
+- 7e20920 feat: weapon swings and weapon hits (decision 0029)
+- 2551480 feat: weapon and drop keys (decision 0029)
+- 0d45d24 feat: weapons in the run setup (decision 0029)
+- d505a73 feat: an armed opponent swings its weapon (decision 0029)
+- fd23352 feat: weapon rack in the gym and a weapon play-test scenario (decision 0029)
+- c7ede0d docs: weapons in the README, systems map, workflows and tools; always cook the weapons
+- a069e9f fix: keep account names out of exported assets
+- ea8b363 docs: the home-path secrets rule in TOOLS; tidy a test import
+- 242f4d4 chore: release 0.1.27
+- 4edd563 docs: record Steam build 0.1.27 (BuildID 27170849)
 
 ## Decisions touched
 

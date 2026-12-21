@@ -2,8 +2,8 @@
 id: 2026-12-05-05
 date: 2026-12-05
 goal: "Captured boxer footwork for the guard idle and the stance shuffles (decision 0031)"
-start_sha: a1ae57e6f739a693eac30911fce7c572740ea973
-end_sha: 01b21028d07088c956c5a2caaec01af33f0d9123
+start_sha: af1e89b6b39227a9ddfb56c1cf10874d21197566
+end_sha: 95452fb5838e8169ab0cad785360dde039050921
 decisions: [ADR-0031]
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -17,10 +17,10 @@ The owner chose the stance and guard next, so the keyframed guard bounce and the
 
 ## Changes
 
-- 07f96c5 feat: the guard bounce and stance shuffles are a boxer's captured footwork (decision 0031)
-- 5c4bc05 test: the anim contract knows the shuffles and locomotion are captured loops (decision 0031)
-- 3d9d7e0 fix: a calm captured guard, and dropped weapons stay clear of a wide stance (decision 0031, #140)
-- 01b2102 docs: README status for session 2026-12-05-05
+- 73c3452 feat: the guard bounce and stance shuffles are a boxer's captured footwork (decision 0031)
+- 3937e93 test: the anim contract knows the shuffles and locomotion are captured loops (decision 0031)
+- b4ef2de fix: a calm captured guard, and dropped weapons stay clear of a wide stance (decision 0031, #140)
+- 95452fb docs: README status for session 2026-12-05-05
 
 ## Decisions touched
 

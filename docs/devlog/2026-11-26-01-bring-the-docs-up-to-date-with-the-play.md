@@ -2,8 +2,8 @@
 id: 2026-11-26-01
 date: 2026-11-26
 goal: "Bring the docs up to date with the play-test overhaul and the duel"
-start_sha: 6e35eeba630de3532056e1227b330d3b88fc5838
-end_sha: d7cd6b7d0259c7e6232b37c6434a0691d687287f
+start_sha: 005656196e5509dce94f11a6e9f82ef9f94c16c8
+end_sha: 33d72f9d429de92b49d96f74395793eed6848fd3
 decisions: [ADR-0011, ADR-0019]
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,8 +19,8 @@ Next: the opponent's whiffs from just out of reach, and the next decision, betwe
 
 ## Changes
 
-- 2ba5a8d docs: bring the README, workflows, tools and plugin docs up to date
-- d7cd6b7 docs: point CLAUDE.md at the scripted play-test
+- 0b165e0 docs: bring the README, workflows, tools and plugin docs up to date
+- 33d72f9 docs: point CLAUDE.md at the scripted play-test
 
 ## Decisions touched
 

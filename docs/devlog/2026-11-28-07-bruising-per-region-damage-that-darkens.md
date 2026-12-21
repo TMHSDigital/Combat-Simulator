@@ -2,8 +2,8 @@
 id: 2026-11-28-07
 date: 2026-11-28
 goal: "Bruising: per-region damage that darkens the body as it is hit"
-start_sha: e3964297f5acdc9886fe1dfac7695cff84704570
-end_sha: be7d5594c4411144d82f6738af9973cafa2f9768
+start_sha: 33462c529e5541853c2b398974dad3ea2c2d0c6a
+end_sha: 5361f075257eef1b6589339294e730e35c7ca132
 decisions: [ADR-0027, OD-026, ADR-0021]
 cameras: []
 clip: null
@@ -17,11 +17,11 @@ Body parts now bruise as they are hit. The owner chose the look, the lifetime an
 
 ## Changes
 
-- 6ce6454 docs: decision 0027, bruising per body part (OD-026)
-- 8312794 feat: bruising, damage per body part (decision 0027)
-- 4401201 chore: release 0.1.23
-- 35ff3e6 docs: record Steam build 0.1.23 (BuildID 27001600)
-- be7d559 docs: README status for session 2026-11-28-07
+- 0a1269d docs: decision 0027, bruising per body part (OD-026)
+- 234136e feat: bruising, damage per body part (decision 0027)
+- 4581f7b chore: release 0.1.23
+- d6b898e docs: record Steam build 0.1.23 (BuildID 27001600)
+- 5361f07 docs: README status for session 2026-11-28-07
 
 ## Decisions touched
 

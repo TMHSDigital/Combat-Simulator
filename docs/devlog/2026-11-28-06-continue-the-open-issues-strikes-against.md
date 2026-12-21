@@ -2,8 +2,8 @@
 id: 2026-11-28-06
 date: 2026-11-28
 goal: "Continue the open issues: strikes against a crouched player (#88), then #50 and the rest"
-start_sha: 19e285c76f0647a665a22249ea97a0fbd7858030
-end_sha: ea1195f8a9b0fdf50fffd9b76c6bb816513a2615
+start_sha: 203007f3e95d6434e757c549ff1ab2283ea6737f
+end_sha: b9fd8a22e898e205328be18d8273b4ae76ed60c4
 decisions: []
 cameras: []
 clip: null
@@ -17,13 +17,13 @@ A crouched player is no longer a free dodge (#88). The strike target finder used
 
 ## Changes
 
-- 084352c Split the release upload into gate, build and record steps (#50)
-- 867c203 Kick a crouched player, and find a crouched target at all (#88)
-- da26590 Share the map scripts' helpers and lighting rig in cs_editor.py (#50)
-- 6181e4b Write only struck motors in a stagger; throttle the ragdoll stand search (#49)
-- e4c9977 chore: release 0.1.22
-- b784934 docs: record Steam build 0.1.22 (BuildID 26999733)
-- ea1195f docs: README status for session 2026-11-28-06
+- a619e78 Split the release upload into gate, build and record steps (#50)
+- 3b1606d Kick a crouched player, and find a crouched target at all (#88)
+- 035c5d4 Share the map scripts' helpers and lighting rig in cs_editor.py (#50)
+- 422196c Write only struck motors in a stagger; throttle the ragdoll stand search (#49)
+- 2620ffb chore: release 0.1.22
+- d6a75ae docs: record Steam build 0.1.22 (BuildID 26999733)
+- b9fd8a2 docs: README status for session 2026-11-28-06
 
 ## Decisions touched
 

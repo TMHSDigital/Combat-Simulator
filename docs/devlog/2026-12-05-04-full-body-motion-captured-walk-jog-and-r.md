@@ -2,8 +2,8 @@
 id: 2026-12-05-04
 date: 2026-12-05
 goal: "Full-body motion-captured walk, jog and run (decision 0031)"
-start_sha: f5ebc7093bf1eac917446d51009c33f4dbdf992f
-end_sha: c49d569c6518d27228cff1cbd33bfc57dfcb11a9
+start_sha: ef26ec42e02b525df78ecca79ee1f9c449d1ebb0
+end_sha: bb060f8c3aa2bb6b538297dfd544bc4c60e2af73
 decisions: [ADR-0031]
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -17,10 +17,10 @@ After the owner approved the full-body strikes, the same retarget went to locomo
 
 ## Changes
 
-- 2d083c8 feat: full-body motion-captured walk, jog and run (decision 0031)
-- 9a78cb7 docs: CMU ledger row names the walking and running subjects (35, 16)
-- aa72aeb docs: CMU ledger row lists the rear hook and locomotion clips
-- c49d569 docs: README status for session 2026-12-05-04
+- 3c53013 feat: full-body motion-captured walk, jog and run (decision 0031)
+- bfe57b8 docs: CMU ledger row names the walking and running subjects (35, 16)
+- b9fc610 docs: CMU ledger row lists the rear hook and locomotion clips
+- bb060f8 docs: README status for session 2026-12-05-04
 
 ## Decisions touched
 

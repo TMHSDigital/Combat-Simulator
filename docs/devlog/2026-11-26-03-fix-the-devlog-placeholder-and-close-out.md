@@ -2,8 +2,8 @@
 id: 2026-11-26-03
 date: 2026-11-26
 goal: "Fix the devlog placeholder and close out"
-start_sha: 083c2156a3242f15d35f57643b34d5d49ae4baf1
-end_sha: 6cbde9916ed826bda64a8e6e9242956c51ff86dd
+start_sha: f06b0e8e7afe3896857114136ff8f0a10a121050
+end_sha: 49d7e04360338bbe1b6b7a8f007d7920950aa126
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,7 +19,7 @@ This closes out the run of work since the play-test: the overhaul, the duel, and
 
 ## Changes
 
-- 6cbde99 fix: an open session writes nothing under docs/
+- 49d7e04 fix: an open session writes nothing under docs/
 
 ## Decisions touched
 

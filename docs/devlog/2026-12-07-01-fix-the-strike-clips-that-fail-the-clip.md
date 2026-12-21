@@ -2,8 +2,8 @@
 id: 2026-12-07-01
 date: 2026-12-07
 goal: "Fix the strike clips that fail the clip checks (#143)"
-start_sha: 18825d78278348053391bf5116e378d5454d915d
-end_sha: f9c18bf7bf227b1f7c9c33946d091e7b2f04ac2d
+start_sha: 451ae95d4f1818d1d0ccb80a16e8223e3a5a6283
+end_sha: 583466d295d3fe707b03b0dc03a1f47801ba8f8b
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,10 +19,10 @@ One tolerance changed. The clip checks hold a shoulder's twist to a body's 70 de
 
 ## Changes
 
-- 812f5f3 fix: strike clips keep feet planted and joints in range (#143)
-- e94a3f9 docs: README points at session 2026-12-07-01
-- c3799e9 chore: release 0.1.35
-- f9c18bf docs: record Steam build 0.1.35 (BuildID 27220408)
+- 3a4ebc7 fix: strike clips keep feet planted and joints in range (#143)
+- 1f765e3 docs: README points at session 2026-12-07-01
+- ee25f17 chore: release 0.1.35
+- 583466d docs: record Steam build 0.1.35 (BuildID 27220408)
 
 ## Decisions touched
 

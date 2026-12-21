@@ -2,8 +2,8 @@
 id: 2026-11-28-03
 date: 2026-11-28
 goal: "Work through open GitHub issues (repo-audit fix-issues)"
-start_sha: b07540608c838407012baae03e3e0ea637d178af
-end_sha: d8c30c7848b5876122948f0be4506637c0de6a4a
+start_sha: 69b6dbe3885ffc6c5fe901ce099094ca06379255
+end_sha: 889629225f8b659fb4094ceb5b7c661c82ce4b30
 decisions: [ADR-0023]
 cameras: []
 clip: null
@@ -17,11 +17,11 @@ A pass over the open GitHub issues, mostly the strike clip pipeline. An `--only`
 
 ## Changes
 
-- 721a83c Keep other clips in strikes.json on an --only strike build (#83)
-- dbc097f Stop the strike build when the capture cuts are missing (#84)
-- 4103976 Rewrite only changed strike clips on a rebuild (#85)
-- a3da00b Share tool paths and helpers in conftest.py and env.ps1 (#50)
-- d8c30c7 docs: README status for session 2026-11-28-03
+- 1573c25 Keep other clips in strikes.json on an --only strike build (#83)
+- c6ce529 Stop the strike build when the capture cuts are missing (#84)
+- 2f0fd29 Rewrite only changed strike clips on a rebuild (#85)
+- 6523565 Share tool paths and helpers in conftest.py and env.ps1 (#50)
+- 8896292 docs: README status for session 2026-11-28-03
 
 ## Decisions touched
 

@@ -2,8 +2,8 @@
 id: 2026-12-05-03
 date: 2026-12-05
 goal: "Weapon spawn menu on its own key; animation realism: strike torso and hips, strike speeds, walking, stance movement"
-start_sha: 622a31b2d4a6e37e65e137f1538aa5160e62d202
-end_sha: 009fd81185b46cacf908df44725b936781295010
+start_sha: aa04f84304180e6db56daf2e5f01336b064da7a7
+end_sha: 7fbd34bfb42899858b6d1468c4635a452b1a88c3
 decisions: [OD-029, OD-030, ADR-0030, ADR-0031]
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,11 +19,11 @@ The weapon menu opens on B without pausing: the player's six weapons and Drop in
 
 ## Changes
 
-- 65fab5f docs: decisions 0030 (weapon spawn menu) and 0031 (full-body CMU retargets), OD-029 and OD-030
-- 962a008 fix: a weapon let go from a hand falls at the feet instead of being thrown (#140)
-- e5dfcff feat: weapon spawn menu on B puts any weapon in either fighter's hand (decision 0030)
-- 0809f89 feat: full-body motion-captured jab, cross and rear hook (decision 0031)
-- 009fd81 docs: README status for session 2026-12-05-03
+- f751ec8 docs: decisions 0030 (weapon spawn menu) and 0031 (full-body CMU retargets), OD-029 and OD-030
+- 8c2b6e7 fix: a weapon let go from a hand falls at the feet instead of being thrown (#140)
+- 9323677 feat: weapon spawn menu on B puts any weapon in either fighter's hand (decision 0030)
+- 40324b3 feat: full-body motion-captured jab, cross and rear hook (decision 0031)
+- 7fbd34b docs: README status for session 2026-12-05-03
 
 ## Decisions touched
 

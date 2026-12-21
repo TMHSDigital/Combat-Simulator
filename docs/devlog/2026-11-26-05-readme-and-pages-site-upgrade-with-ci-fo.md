@@ -2,8 +2,8 @@
 id: 2026-11-26-05
 date: 2026-11-26
 goal: "README and Pages site upgrade, with CI for both"
-start_sha: ac1906b63638b87b8ad706636bb34cddf8a66507
-end_sha: 11d2f3ee996170507b7f3b6c369f5cf99a95c5f6
+start_sha: 3b03c59f51cb5408dc543a3c9efd6a7f453b94ff
+end_sha: cba4bc53f49948c18229932223257c576635d41c
 decisions: []
 cameras: [char-front, char-side, char-three-quarter, fp-look-down, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -19,9 +19,9 @@ The README leads with the same kick, then a short plain account of the game and 
 
 ## Changes
 
-- 2c140e9 Site: a home page for the game, a dark look, and the basics
-- 02f8754 docs: a README that leads with the game
-- 11d2f3e ci: check the README and the site on every push and pull request
+- 6829364 Site: a home page for the game, a dark look, and the basics
+- 072b92d docs: a README that leads with the game
+- cba4bc5 ci: check the README and the site on every push and pull request
 
 ## Decisions touched
 

@@ -2,8 +2,8 @@
 id: 2026-11-27-05
 date: 2026-11-27
 goal: "Test and refine the combat animations frame by frame"
-start_sha: 9657623da2038bb7831a16ea63cff7660c587638
-end_sha: 7eeaa53a1c5c4d6bdde108810f453317962b5ab4
+start_sha: 04e6d714b948d57115eb9d400245528e52d095a4
+end_sha: 17443eb1581bf14d8edb0bbe8d96e72337d65864
 decisions: [ADR-0025]
 cameras: []
 clip: null
@@ -17,10 +17,10 @@ The strikes were reviewed frame by frame in the running game. A new play-test sc
 
 ## Changes
 
-- 28b5776 fix: a held guard, readable hit reactions, and hooks that do not run past
-- 71aae5d chore: release 0.1.17
-- a52812f docs: record Steam build 0.1.17 (BuildID 26986608)
-- 7eeaa53 docs: README points at session 2026-11-27-05
+- b0e2640 fix: a held guard, readable hit reactions, and hooks that do not run past
+- 8e3f330 chore: release 0.1.17
+- 57bf283 docs: record Steam build 0.1.17 (BuildID 26986608)
+- 17443eb docs: README points at session 2026-11-27-05
 
 ## Decisions touched
 

@@ -2,8 +2,8 @@
 id: 2026-11-24-04
 date: 2026-11-24
 goal: "Session 6: the simulation run skeleton (set up a run, start it, end it, stats, rerun)"
-start_sha: 894ac46cb37f1ec31bc2d8c0c194755b59403aa8
-end_sha: b4c4543eb18febdcc20917ce0de1e33d8819c1d8
+start_sha: 1efd9fd9a47332eca5bcb915f5a3d30f24dd2a85
+end_sha: b6e3f164750c1f927e4917c47e0c20f2ca904bfa
 decisions: [ADR-0016, OD-016]
 cameras: []
 clip: null
@@ -31,12 +31,12 @@ Uploaded as build 0.1.6 on the development branch. Next: the owner plays it and 
 
 ## Changes
 
-- 1feadf6 docs: decision 0016, run skeleton then first melee attack (OD-016)
-- 714dc19 feat: simulation runs: set up, start, count, end, rerun (decision 0016)
-- 2bf0a2e fix: run review points: stale map name, ball accuracy, carried runs, orphaned balls, choice keys, focus
-- 25e5c11 fix: value row locals no longer hide the pause screen's names in a single-unit build
-- 3fccf95 chore: release 0.1.6
-- b4c4543 docs: record Steam build 0.1.6 (BuildID 26911177)
+- f098413 docs: decision 0016, run skeleton then first melee attack (OD-016)
+- cc8a0e8 feat: simulation runs: set up, start, count, end, rerun (decision 0016)
+- 28bc683 fix: run review points: stale map name, ball accuracy, carried runs, orphaned balls, choice keys, focus
+- 1c94e2a fix: value row locals no longer hide the pause screen's names in a single-unit build
+- 9a8c0e1 chore: release 0.1.6
+- b6e3f16 docs: record Steam build 0.1.6 (BuildID 26911177)
 
 ## Decisions touched
 

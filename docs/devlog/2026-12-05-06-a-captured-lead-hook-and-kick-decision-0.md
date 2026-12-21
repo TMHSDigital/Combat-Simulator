@@ -2,8 +2,8 @@
 id: 2026-12-05-06
 date: 2026-12-05
 goal: "A captured lead hook and kick (decision 0031)"
-start_sha: 2c011aae9e3885580aa07f41bbb19239cfc5738f
-end_sha: 44f16b45709e6f076100d7378521e28e72d020f6
+start_sha: 43947a3e28bcc728201f49b0eab3354e1adad025
+end_sha: 6927222c06e52e8f4780d80e514c28869a17480b
 decisions: [ADR-0031]
 cameras: [char-front, char-side, char-three-quarter, fp-owner-ahead, fp-owner-look-down, fp-owner-pitch-60, gym-lane, gym-ledges, gym-overview, gym-physics-boxes, gym-ragdoll, gym-ramps, gym-stairs-gaps, plane-overview, stage-closeup, stage-overview, tp-owner-front, tp-owner-shoulder]
 clip: null
@@ -17,8 +17,8 @@ The owner asked for a captured lead hook and kick, with foot locking and a cap o
 
 ## Changes
 
-- 36765d1 feat: a captured front kick, foot locking and a travel cap for captured strikes (decision 0031)
-- 44f16b4 docs: README status for session 2026-12-05-06
+- eff1cb0 feat: a captured front kick, foot locking and a travel cap for captured strikes (decision 0031)
+- 6927222 docs: README status for session 2026-12-05-06
 
 ## Decisions touched
 

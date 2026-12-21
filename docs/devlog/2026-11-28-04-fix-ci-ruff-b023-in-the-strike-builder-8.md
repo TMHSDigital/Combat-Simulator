@@ -2,8 +2,8 @@
 id: 2026-11-28-04
 date: 2026-11-28
 goal: "Fix CI: ruff B023 in the strike builder (#86)"
-start_sha: 7b3bcbedcf3341a3ac848ffa785b8b3ce26d3286
-end_sha: 2f90641df25e2058e888fddb1635358e3916b7b2
+start_sha: e0f07636371942ffa2abe5003028d9832a424e15
+end_sha: fba792ede8ad32cece6f6970478d206bda2054c7
 decisions: []
 cameras: []
 clip: null
@@ -17,8 +17,8 @@ CI on main is green again after ten red pushes (#86). The last cause was ruff's 
 
 ## Changes
 
-- 7d8e3ba Bind loop values in the mocap pose helper to clear ruff B023 (#86)
-- 2f90641 docs: README status for session 2026-11-28-04
+- 1f77b27 Bind loop values in the mocap pose helper to clear ruff B023 (#86)
+- fba792e docs: README status for session 2026-11-28-04
 
 ## Decisions touched
 
