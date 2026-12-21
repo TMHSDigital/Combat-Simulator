@@ -30,6 +30,12 @@ public:
 	 */
 	static TArray<FString> Problems(const APlayerController* Controller);
 
+	/**
+	 * What is wrong with the content a packaged game loaded (decision 0032): every definition
+	 * problem, and any kind of content with nothing registered.
+	 */
+	static TArray<FString> ContentProblems(bool bWeapons, bool bMoves, bool bStandardStyle, int32 Arenas, int32 Challenges, const TArray<FString>& RegistryProblems);
+
 	static constexpr float SettleSeconds = 2.f;
 	static constexpr float TimeoutSeconds = 60.f;
 

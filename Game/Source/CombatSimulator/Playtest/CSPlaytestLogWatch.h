@@ -37,6 +37,12 @@ public:
 	virtual bool CanBeUsedOnAnyThread() const override { return true; }
 	virtual bool CanBeUsedOnMultipleThreads() const override { return true; }
 
+	/**
+	 * Adds errors logged before the watch began (the content registry loads before any map), as
+	 * LogCombatSimulator errors, so a play-test fails on them like on any other.
+	 */
+	void AddBacklog(const TArray<FString>& Errors);
+
 	/** The lines collected since the last Drain. */
 	TArray<FCSPlaytestLogLine> Drain();
 

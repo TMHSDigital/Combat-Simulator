@@ -12,6 +12,17 @@ class UCSOpponentStyle;
 class UCSArenaDefinition;
 class UCSChallengeDefinition;
 
+/** What a challenge may name: the content that loaded (FCSContentRegistry::CheckChallenge). */
+struct COMBATSIMULATOR_API FCSContentIndex
+{
+	/** The arenas' maps, short names ("L_Plane"). */
+	TArray<FString> ArenaMaps;
+	TSet<FName> Weapons;
+	TSet<FName> Moves;
+	/** Every definition's primary asset id: what a challenge may unlock. */
+	TSet<FPrimaryAssetId> Content;
+};
+
 /**
  * Turns definition assets into the rows the game reads, and says what is wrong with them
  * (decision 0032). Pure: no logging, no registration, so tests can feed it any definitions.
@@ -31,11 +42,25 @@ struct COMBATSIMULATOR_API FCSContentRegistry
 	 * window that is not 0 <= start < end.
 	 */
 	static TArray<FCSStrikeMoveData> BuildMoves(const TArray<const UCSStrikeMoveDefinition*>& Definitions, TArray<FString>& OutProblems);
+
+	/**
+	 * Whether Challenge can be played as written; one line in OutProblems for each thing that stops it:
+	 * no id or title, a setup that does not read or reads with notes, a map that is no arena, or a
+	 * loadout weapon, move or unlock that names nothing in Known.
+	 */
+	static bool CheckChallenge(const UCSChallengeDefinition& Challenge, const FCSContentIndex& Known, TArray<FString>& OutProblems);
+
+	/**
+	 * One line for each definition asset in Found that the Asset Manager did not register (Registered):
+	 * it saves an asset with no id or a repeated id without telling the game, which would never see it.
+	 */
+	static TArray<FString> FindUnregistered(const TArray<FSoftObjectPath>& Found, const TArray<FSoftObjectPath>& Registered);
 };
 
 /**
  * Loads every content definition through the Asset Manager when the game starts, logs what is
- * wrong with them as errors (which fail a play-test), and registers the valid rows with the
+ * wrong with them as errors (the play-test's log watch is handed them again when it starts, so they
+ * fail a play-test; the release start check fails on them too), and registers the valid rows with the
  * plugin's tables. With no valid definitions the built-in tables stay in use.
  */
 UCLASS()

@@ -1,4 +1,6 @@
 #include "CSPlaytestRunner.h"
+
+#include "../Content/CSContentSubsystem.h"
 #include "CSPlaytestLogWatch.h"
 #include "CSPlaytestRecorder.h"
 #include "CSWeapon.h"
@@ -2254,6 +2256,11 @@ void UCSPlaytestRunner::StartLogWatch()
 	StopLogWatch();
 	LogWatch = MakeShared<FCSPlaytestLogWatch>();
 	GLog->AddOutputDevice(LogWatch.Get());
+	// The content registry logged its problems while the game started, before this watch existed.
+	if (const UCSContentSubsystem* Content = UCSContentSubsystem::Get(this))
+	{
+		LogWatch->AddBacklog(Content->GetProblems());
+	}
 }
 
 void UCSPlaytestRunner::StopLogWatch()

@@ -72,7 +72,7 @@ namespace
 
 const TArray<FCSRunRow>& FCSRunSetup::Rows()
 {
-	static const TArray<FCSRunRow> Table = {
+	static TArray<FCSRunRow> Table = {
 		Row(DummiesKey, TEXT("Dummies"), TEXT(""), 0.f, float(MaxDummies), 1.f, 3.f, TEXT("How many target dummies the run starts with.")),
 		ChoiceRow(FormationKey, TEXT("Formation"), {TEXT("Line"), TEXT("Ring")}, 0, TEXT("Line: a row ahead of you. Ring: around you.")),
 		Row(DistanceKey, TEXT("Distance"), TEXT("cm"), 200.f, 2000.f, 50.f, 500.f, TEXT("From where you start to the dummies.")),
@@ -93,6 +93,26 @@ const TArray<FCSRunRow>& FCSRunSetup::Rows()
 		Row(TimeLimitKey, TEXT("Time limit"), TEXT("s"), 0.f, 600.f, 5.f, 60.f, TEXT("The run ends after this long. 0: no limit.")),
 		Row(KnockdownGoalKey, TEXT("Knockdown goal"), TEXT(""), 0.f, 20.f, 1.f, 0.f, TEXT("The run ends when you have knocked down this many. 0: no goal.")),
 	};
+	// The weapon choices follow the registered weapons, whenever they were registered: updated in
+	// place, so a row pointer taken earlier stays good.
+	static FString WeaponSignature;
+	FString Signature;
+	for (const FCSWeaponData& W : FCSWeaponData::All())
+	{
+		Signature += W.Id.ToString() + TEXT("|") + W.DisplayName.ToString() + TEXT(";");
+	}
+	if (Signature != WeaponSignature)
+	{
+		WeaponSignature = Signature;
+		for (FCSRunRow& R : Table)
+		{
+			if (R.Key == PlayerWeaponKey || R.Key == OpponentWeaponKey)
+			{
+				R.Choices = WeaponChoices();
+				R.Max = float(R.Choices.Num() - 1);
+			}
+		}
+	}
 	return Table;
 }
 
@@ -259,7 +279,7 @@ FName FCSRunSetup::GetOpponentWeaponId() const
 
 FString FCSRunSetup::Key() const
 {
-	// Every number in a fixed form, the weapons by id: stable across wording and weapon order.
+	// Every changed number in a fixed form, the weapons by id: stable across wording and weapon order.
 	TArray<FString> Parts;
 	Parts.Add(TEXT("map=") + Map);
 	Parts.Add(TEXT("style=") + OpponentStyle.ToString());
@@ -267,7 +287,8 @@ FString FCSRunSetup::Key() const
 	Parts.Add(TEXT("ow=") + GetOpponentWeaponId().ToString());
 	for (const FCSRunRow& Row : Rows())
 	{
-		if (Row.Key != PlayerWeaponKey && Row.Key != OpponentWeaponKey)
+		// A value at its default is left out, so a row added later never splits a setup's history.
+		if (Row.Key != PlayerWeaponKey && Row.Key != OpponentWeaponKey && !FMath::IsNearlyEqual(GetValue(Row.Key), Row.Default))
 		{
 			Parts.Add(FString::Printf(TEXT("%s=%g"), *Row.Key.ToString(), GetValue(Row.Key)));
 		}

@@ -7,6 +7,9 @@
 #include "CSChallengeDefinition.h"
 #include "../Run/CSRunSetup.h"
 #include "CSWeaponDefinition.h"
+#include "CSCosmeticSet.h"
+#include "AssetRegistry/IAssetRegistry.h"
+#include "Misc/PackageName.h"
 #include "Engine/AssetManager.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -38,6 +41,10 @@ TArray<FCSWeaponData> FCSContentRegistry::BuildWeapons(const TArray<const UCSWea
 		else if (Seen.Contains(W.Id))
 		{
 			OutProblems.Add(FString::Printf(TEXT("Weapon definition %s repeats the id %s."), *Name, *W.Id.ToString()));
+		}
+		else if (W.DisplayName.IsEmpty())
+		{
+			OutProblems.Add(FString::Printf(TEXT("Weapon %s has no display name."), *W.Id.ToString()));
 		}
 		else if (W.Mesh.IsNull())
 		{
@@ -119,6 +126,62 @@ TArray<FCSStrikeMoveData> FCSContentRegistry::BuildMoves(const TArray<const UCSS
 	}
 	// A partial set would leave a move without a row: the built-in rows stay in use instead.
 	return bValid ? Rows : TArray<FCSStrikeMoveData>();
+}
+
+bool FCSContentRegistry::CheckChallenge(const UCSChallengeDefinition& Challenge, const FCSContentIndex& Known, TArray<FString>& OutProblems)
+{
+	const int32 Before = OutProblems.Num();
+	const FString Name = Challenge.Id.IsNone() ? Challenge.GetPathName() : Challenge.Id.ToString();
+	if (Challenge.Id.IsNone())
+	{
+		OutProblems.Add(FString::Printf(TEXT("Challenge %s has no id."), *Name));
+	}
+	if (Challenge.Title.IsEmpty())
+	{
+		OutProblems.Add(FString::Printf(TEXT("Challenge %s has no title."), *Name));
+	}
+	FCSRunSetup Setup;
+	TArray<FString> Notes;
+	if (!Challenge.ReadSetup(Setup, Notes) || Notes.Num() > 0)
+	{
+		OutProblems.Add(FString::Printf(TEXT("Challenge %s: its setup does not read as written (%s)."), *Name, *FString::Join(Notes, TEXT("; "))));
+	}
+	else if (!Known.ArenaMaps.Contains(Setup.Map))
+	{
+		OutProblems.Add(FString::Printf(TEXT("Challenge %s is set on %s, which is no arena."), *Name, *Setup.Map));
+	}
+	if (!Challenge.PlayerWeaponId.IsNone() && !Known.Weapons.Contains(Challenge.PlayerWeaponId))
+	{
+		OutProblems.Add(FString::Printf(TEXT("Challenge %s hands the player %s, which is no weapon."), *Name, *Challenge.PlayerWeaponId.ToString()));
+	}
+	for (const FName& Move : Challenge.PlayerMoves)
+	{
+		if (!Known.Moves.Contains(Move))
+		{
+			OutProblems.Add(FString::Printf(TEXT("Challenge %s allows the move %s, which is no move."), *Name, *Move.ToString()));
+		}
+	}
+	for (const FPrimaryAssetId& Unlock : Challenge.Unlocks)
+	{
+		if (!Known.Content.Contains(Unlock))
+		{
+			OutProblems.Add(FString::Printf(TEXT("Challenge %s unlocks %s, which names no content."), *Name, *Unlock.ToString()));
+		}
+	}
+	return OutProblems.Num() == Before;
+}
+
+TArray<FString> FCSContentRegistry::FindUnregistered(const TArray<FSoftObjectPath>& Found, const TArray<FSoftObjectPath>& Registered)
+{
+	TArray<FString> Out;
+	for (const FSoftObjectPath& Path : Found)
+	{
+		if (!Registered.Contains(Path))
+		{
+			Out.Add(FString::Printf(TEXT("Definition %s is not registered with the Asset Manager (no id, or an id another asset has) and is never used."), *Path.ToString()));
+		}
+	}
+	return Out;
 }
 
 namespace
@@ -245,18 +308,60 @@ void UCSContentSubsystem::Reload()
 	}
 	Problems.Append(ArenaProblems);
 
-	Challenges.Reset();
+	// What a challenge may name: what loaded above, and every definition the Asset Manager knows.
+	FCSContentIndex Known;
+	for (const FString& Package : GetArenaMapPackages())
+	{
+		Known.ArenaMaps.Add(FPackageName::GetShortName(Package));
+	}
+	for (const FCSWeaponData& W : FCSWeaponData::All())
+	{
+		Known.Weapons.Add(W.Id);
+	}
+	for (const UCSStrikeMoveDefinition* Move : Moves)
+	{
+		Known.Moves.Add(Move->Id);
+	}
 	TArray<FString> ChallengeProblems;
+	const TArray<TPair<FPrimaryAssetType, UClass*>> Kinds = {
+		{UCSWeaponDefinition::AssetType, UCSWeaponDefinition::StaticClass()},
+		{UCSStrikeMoveDefinition::AssetType, UCSStrikeMoveDefinition::StaticClass()},
+		{UCSOpponentStyle::AssetType, UCSOpponentStyle::StaticClass()},
+		{UCSArenaDefinition::AssetType, UCSArenaDefinition::StaticClass()},
+		{UCSCosmeticSet::AssetType, UCSCosmeticSet::StaticClass()},
+		{UCSChallengeDefinition::AssetType, UCSChallengeDefinition::StaticClass()},
+	};
+	for (const TPair<FPrimaryAssetType, UClass*>& Kind : Kinds)
+	{
+		TArray<FPrimaryAssetId> KindIds;
+		Manager.GetPrimaryAssetIdList(Kind.Key, KindIds);
+		TArray<FSoftObjectPath> Registered;
+		for (const FPrimaryAssetId& Id : KindIds)
+		{
+			Known.Content.Add(Id);
+			Registered.Add(Manager.GetPrimaryAssetPath(Id));
+		}
+		// The Asset Manager drops an asset with no id or a repeated id with only a warning of its own.
+		TArray<FAssetData> Assets;
+		Manager.GetAssetRegistry().GetAssetsByClass(Kind.Value->GetClassPathName(), Assets, true);
+		TArray<FSoftObjectPath> Found;
+		for (const FAssetData& Asset : Assets)
+		{
+			if (Asset.PackageName.ToString().StartsWith(TEXT("/Game/Data/")))
+			{
+				Found.Add(Asset.GetSoftObjectPath());
+			}
+		}
+		ChallengeProblems.Append(FCSContentRegistry::FindUnregistered(Found, Registered));
+	}
+
+	Challenges.Reset();
 	for (const UCSChallengeDefinition* Challenge : CSContentLoadAll<UCSChallengeDefinition>(Manager, UCSChallengeDefinition::AssetType, ChallengeProblems))
 	{
-		FCSRunSetup Setup;
-		TArray<FString> Notes;
-		if (Challenge->Id.IsNone() || !Challenge->ReadSetup(Setup, Notes))
+		if (FCSContentRegistry::CheckChallenge(*Challenge, Known, ChallengeProblems))
 		{
-			ChallengeProblems.Add(FString::Printf(TEXT("Challenge %s has no id or a setup that does not read (%s)."), *Challenge->GetPathName(), *FString::Join(Notes, TEXT("; "))));
-			continue;
+			Challenges.Add(const_cast<UCSChallengeDefinition*>(Challenge));
 		}
-		Challenges.Add(const_cast<UCSChallengeDefinition*>(Challenge));
 	}
 	Challenges.StableSort([](const UCSChallengeDefinition& A, const UCSChallengeDefinition& B) { return A.LadderIndex < B.LadderIndex; });
 	for (const FString& Problem : ChallengeProblems)

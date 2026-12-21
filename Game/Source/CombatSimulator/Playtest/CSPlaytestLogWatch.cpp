@@ -79,3 +79,16 @@ FCSFrameTimeStats FCSFrameTimeStats::Of(TArray<float> Milliseconds, float HitchM
 	Stats.P95 = Milliseconds[Rank - 1];
 	return Stats;
 }
+
+void FCSPlaytestLogWatch::AddBacklog(const TArray<FString>& Errors)
+{
+	FScopeLock Guard(&Lock);
+	for (const FString& Error : Errors)
+	{
+		FCSPlaytestLogLine Line;
+		Line.Category = TEXT("LogCombatSimulator");
+		Line.Verbosity = TEXT("Error");
+		Line.Text = (TEXT("Content: ") + Error).Left(MaxText);
+		Lines.Add(MoveTemp(Line));
+	}
+}

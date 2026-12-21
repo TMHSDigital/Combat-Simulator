@@ -1,5 +1,7 @@
 #include "CSFrontend.h"
 
+#include "../CombatSimulator.h"
+
 #include "../CSGameMode.h"
 #include "../Content/CSChallengeDefinition.h"
 #include "../Content/CSContentSubsystem.h"
@@ -55,7 +57,11 @@ void ACSFrontendGameMode::StartChallenge(FName ChallengeId)
 		if (Challenge->Id == ChallengeId)
 		{
 			const FString URL = FCSFrontend::ChallengeURL(*Challenge, Maps);
-			if (!URL.IsEmpty())
+			if (URL.IsEmpty())
+			{
+				UE_LOG(LogCombatSimulator, Error, TEXT("Front end: challenge %s has no arena to open."), *ChallengeId.ToString());
+			}
+			else
 			{
 				FString Map;
 				FString Options;
@@ -65,6 +71,7 @@ void ACSFrontendGameMode::StartChallenge(FName ChallengeId)
 			return;
 		}
 	}
+	UE_LOG(LogCombatSimulator, Error, TEXT("Front end: there is no challenge %s."), *ChallengeId.ToString());
 }
 
 void ACSFrontendGameMode::Quit()

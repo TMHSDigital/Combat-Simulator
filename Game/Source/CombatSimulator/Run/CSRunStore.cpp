@@ -1,6 +1,7 @@
 #include "CSRunStore.h"
 
 #include "../CombatSimulator.h"
+#include "../Content/CSContentSubsystem.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -24,6 +25,8 @@ FString UCSRunStore::GetFilePath()
 
 void UCSRunStore::Initialize(FSubsystemCollectionBase& Collection)
 {
+	// The saved setup names weapons by id: the registered weapons must be in place to read it.
+	Collection.InitializeDependency<UCSContentSubsystem>();
 	Super::Initialize(Collection);
 	if (bUseFile)
 	{

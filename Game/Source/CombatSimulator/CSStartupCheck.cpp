@@ -5,6 +5,8 @@
 #include "CSCharacter.h"
 #include "CSPlayerController.h"
 #include "CSWeapon.h"
+#include "CSStrikeMove.h"
+#include "Content/CSContentSubsystem.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
@@ -64,12 +66,16 @@ TArray<FString> UCSStartupCheck::Problems(const APlayerController* Controller)
 	{
 		Out.Add(TEXT("the pause action is not loaded"));
 	}
-	// The weapon definition assets must have been cooked and registered (decision 0032); without
-	// them the game would quietly fall back to its built-in table.
-	if (!FCSWeaponData::HasRegistered())
+	// The definition assets must have been cooked and registered, and be valid (decision 0032);
+	// without them the game would quietly fall back to its built-in tables.
+	const UCSContentSubsystem* Content = UCSContentSubsystem::Get(Controller);
+	if (!Content)
 	{
-		Out.Add(TEXT("no weapon definitions are registered"));
+		Out.Add(TEXT("the content registry is not running"));
+		return Out;
 	}
+	Out.Append(ContentProblems(FCSWeaponData::HasRegistered(), FCSStrikeMoveData::HasRegistered(), Content->FindStyle(TEXT("standard")) != nullptr,
+		Content->GetArenaMapPackages().Num(), Content->GetChallenges().Num(), Content->GetProblems()));
 	return Out;
 }
 
@@ -116,4 +122,34 @@ void UCSStartupCheck::Finish(const TArray<FString>& Found)
 	}
 	UE_LOG(LogCombatSimulator, Display, TEXT("UCSStartupCheck: %s"), *Result);
 	FPlatformMisc::RequestExitWithStatus(false, bPass ? 0 : 1);
+}
+
+TArray<FString> UCSStartupCheck::ContentProblems(bool bWeapons, bool bMoves, bool bStandardStyle, int32 Arenas, int32 Challenges, const TArray<FString>& RegistryProblems)
+{
+	TArray<FString> Out;
+	if (!bWeapons)
+	{
+		Out.Add(TEXT("no weapon definitions are registered"));
+	}
+	if (!bMoves)
+	{
+		Out.Add(TEXT("no strike move definitions are registered"));
+	}
+	if (!bStandardStyle)
+	{
+		Out.Add(TEXT("there is no standard opponent style"));
+	}
+	if (Arenas == 0)
+	{
+		Out.Add(TEXT("no arenas are registered"));
+	}
+	if (Challenges == 0)
+	{
+		Out.Add(TEXT("no challenges are registered"));
+	}
+	for (const FString& Problem : RegistryProblems)
+	{
+		Out.Add(TEXT("content: ") + Problem);
+	}
+	return Out;
 }
