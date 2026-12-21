@@ -75,7 +75,7 @@ void UCSRunStore::RecordRun(const FCSRunRecord& Record)
 	}
 }
 
-TArray<FString> UCSRunStore::DescribeHistory(const FString& Setup, int32 Recent) const
+TArray<FString> UCSRunStore::DescribeHistory(const FCSRunSetup& Setup, int32 Recent) const
 {
 	TArray<FString> Lines;
 	if (const FCSRunRecord* Best = History.Best(Setup))
@@ -88,7 +88,9 @@ TArray<FString> UCSRunStore::DescribeHistory(const FString& Setup, int32 Recent)
 		Lines.Add(TEXT("Recent runs:"));
 		for (const FCSRunRecord& Run : Latest)
 		{
-			Lines.Add(TEXT("  ") + Run.Describe() + (Run.Setup == Setup ? FString() : TEXT("  [") + Run.Setup + TEXT("]")));
+			// The same setup by key, or for an older record by its text, as FCSRunHistory::Best.
+			const bool bSame = Run.SetupKey.IsEmpty() ? Run.Setup == Setup.Describe() : Run.SetupKey == Setup.Key();
+			Lines.Add(TEXT("  ") + Run.Describe() + (bSame ? FString() : TEXT("  [") + Run.Setup + TEXT("]")));
 		}
 	}
 	return Lines;

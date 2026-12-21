@@ -43,6 +43,9 @@ struct COMBATSIMULATOR_API FCSRunRecord
 	int32 StrikesThrown = 0;
 	int32 StrikesLanded = 0;
 
+	/** FCSRunSetup::Key of the run's setup; empty in records written before keys (0.1.37 and older). */
+	FString SetupKey;
+
 	static FCSRunRecord Make(const FCSRunSetup& Setup, const FCSRunStats& Stats, ECSRunEnd End, const FDateTime& When);
 
 	/** One line of JSON (no line breaks), as History.jsonl holds it. */
@@ -87,6 +90,9 @@ struct COMBATSIMULATOR_API FCSRunHistory
 
 	/** The best run with this setup text, or null. */
 	const FCSRunRecord* Best(const FString& Setup) const;
+
+	/** The best run with this setup: by its key, or for a record written before keys, by its text. */
+	const FCSRunRecord* Best(const FCSRunSetup& Setup) const;
 
 	/** Parses the text of a history file (what Load reads); returns how many lines were not understood (kept in Unread). */
 	int32 Parse(const FString& Text);

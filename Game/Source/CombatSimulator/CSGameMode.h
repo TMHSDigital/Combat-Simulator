@@ -128,6 +128,9 @@ public:
 	/** The release's start check on a packaged build (only active with -CSSmokeTest=). */
 	UCSStartupCheck* GetStartupCheck() const { return StartupCheck; }
 
+	/** Long package names of the maps a run can happen on: the arenas, else RunMaps. */
+	TArray<FString> GetRunMapPackages() const;
+
 	/** Short names of RunMaps ("L_Plane"), in order. */
 	TArray<FString> GetRunMapNames() const;
 

@@ -1,4 +1,5 @@
 #include "CSGameMode.h"
+#include "Content/CSContentSubsystem.h"
 #include "CSWeapon.h"
 
 #include "CSCharacter.h"
@@ -289,10 +290,24 @@ void ACSGameMode::ResetPlaygroundToMap()
 	ResetPlaygroundInternal(&Replacement);
 }
 
+TArray<FString> ACSGameMode::GetRunMapPackages() const
+{
+	// The arenas (decision 0032), in their order; the configured RunMaps when there are none.
+	if (const UCSContentSubsystem* Content = UCSContentSubsystem::Get(this))
+	{
+		TArray<FString> FromArenas = Content->GetArenaMapPackages();
+		if (FromArenas.Num() > 0)
+		{
+			return FromArenas;
+		}
+	}
+	return RunMaps;
+}
+
 TArray<FString> ACSGameMode::GetRunMapNames() const
 {
 	TArray<FString> Names;
-	for (const FString& Map : RunMaps)
+	for (const FString& Map : GetRunMapPackages())
 	{
 		Names.Add(FPackageName::GetShortName(Map));
 	}
@@ -301,7 +316,7 @@ TArray<FString> ACSGameMode::GetRunMapNames() const
 
 FString ACSGameMode::FindRunMap(const FString& ShortName) const
 {
-	for (const FString& Map : RunMaps)
+	for (const FString& Map : GetRunMapPackages())
 	{
 		if (FPackageName::GetShortName(Map) == ShortName)
 		{

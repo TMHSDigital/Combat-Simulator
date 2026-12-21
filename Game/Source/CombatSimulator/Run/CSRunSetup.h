@@ -45,15 +45,17 @@ enum class ECSRunFormation : uint8
  * changes: it clamps to the row and rounds to its step, so a setup is always valid. The map is kept
  * by name, not by index, so a saved setup survives a change to the list of maps.
  *
- * Saved form (ToJson, FromJson): {"version": 1, "map": "L_Plane", "values": {"Dummies": 3, ...}}.
+ * Saved form (ToJson, FromJson): {"version": 3, "map": "L_Plane", "opponentStyle": "standard",
+ * "weapons": {"player": "nail_bat", "opponent": ""}, "values": {"Dummies": 3, ...}}.
  * FromJson takes what it can: a missing field keeps its default, a value out of range is clamped,
  * and a field it does not know is reported in OutNotes and left out. Text that is not JSON, or has
  * a version newer than Version, is refused whole.
  */
 struct COMBATSIMULATOR_API FCSRunSetup
 {
-	/** 2: the weapons (decision 0029). A version 1 setup reads as no weapons. */
-	static constexpr int32 Version = 2;
+	/** 3: weapons saved by id and the opponent style (decision 0032); 2 added the weapons (decision 0029),
+	 * saved as 1 + an index into the built-in six, which a version 2 setup is read back through. */
+	static constexpr int32 Version = 3;
 	static constexpr int32 MaxFloorWeapons = 6;
 	static constexpr int32 MaxDummies = 8;
 	static constexpr int32 MaxLaunchers = 4;
@@ -78,6 +80,19 @@ struct COMBATSIMULATOR_API FCSRunSetup
 	int32 PlayerWeapon = 0;
 	/** What fighting dummies hold, the same way. Dummies that stand still hold nothing. */
 	int32 OpponentWeapon = 0;
+	/** How fighting dummies fight, by opponent style id (decision 0032). */
+	FName OpponentStyle = TEXT("standard");
+
+	/** The weapon ids PlayerWeapon and OpponentWeapon stand for; none for no weapon. */
+	FName GetPlayerWeaponId() const;
+	FName GetOpponentWeaponId() const;
+
+	/**
+	 * A stable key for the run history to rank runs by: every field in a fixed form, independent of
+	 * how Describe words it, so a change of wording or a new field's default never splits a setup.
+	 */
+	FString Key() const;
+
 	/** Loose weapons laid near the player's start, cycling through the six. */
 	int32 FloorWeapons = 0;
 	/** Ball launchers around the player's start, aimed at it. */

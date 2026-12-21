@@ -231,15 +231,68 @@ FString FCSRunSetup::Describe() const
 	return FString::Join(Parts, TEXT(", "));
 }
 
+namespace
+{
+	FName WeaponIdOf(int32 Choice)
+	{
+		const FCSWeaponData* Weapon = FCSWeaponData::FromChoice(Choice);
+		return Weapon ? Weapon->Id : NAME_None;
+	}
+
+	/** The run setup choice (1 + an index into FCSWeaponData::All) for a weapon id; 0 for none or an unknown id. */
+	int32 WeaponChoiceOf(FName Id)
+	{
+		const int32 Index = FCSWeaponData::All().IndexOfByPredicate([Id](const FCSWeaponData& W) { return W.Id == Id; });
+		return Id.IsNone() || Index == INDEX_NONE ? 0 : Index + 1;
+	}
+}
+
+FName FCSRunSetup::GetPlayerWeaponId() const
+{
+	return WeaponIdOf(PlayerWeapon);
+}
+
+FName FCSRunSetup::GetOpponentWeaponId() const
+{
+	return WeaponIdOf(OpponentWeapon);
+}
+
+FString FCSRunSetup::Key() const
+{
+	// Every number in a fixed form, the weapons by id: stable across wording and weapon order.
+	TArray<FString> Parts;
+	Parts.Add(TEXT("map=") + Map);
+	Parts.Add(TEXT("style=") + OpponentStyle.ToString());
+	Parts.Add(TEXT("pw=") + GetPlayerWeaponId().ToString());
+	Parts.Add(TEXT("ow=") + GetOpponentWeaponId().ToString());
+	for (const FCSRunRow& Row : Rows())
+	{
+		if (Row.Key != PlayerWeaponKey && Row.Key != OpponentWeaponKey)
+		{
+			Parts.Add(FString::Printf(TEXT("%s=%g"), *Row.Key.ToString(), GetValue(Row.Key)));
+		}
+	}
+	return FString::Join(Parts, TEXT(";"));
+}
+
 FString FCSRunSetup::ToJson() const
 {
 	const TSharedRef<FJsonObject> Root = MakeShared<FJsonObject>();
 	Root->SetNumberField(TEXT("version"), Version);
 	Root->SetStringField(TEXT("map"), Map);
+	Root->SetStringField(TEXT("opponentStyle"), OpponentStyle.ToString());
+	const TSharedRef<FJsonObject> Weapons = MakeShared<FJsonObject>();
+	Weapons->SetStringField(TEXT("player"), GetPlayerWeaponId().IsNone() ? FString() : GetPlayerWeaponId().ToString());
+	Weapons->SetStringField(TEXT("opponent"), GetOpponentWeaponId().IsNone() ? FString() : GetOpponentWeaponId().ToString());
+	Root->SetObjectField(TEXT("weapons"), Weapons);
 	const TSharedRef<FJsonObject> Values = MakeShared<FJsonObject>();
 	for (const FCSRunRow& Row : Rows())
 	{
-		Values->SetNumberField(Row.Key.ToString(), GetValue(Row.Key));
+		// The weapons are saved by id above, not by their place in the list.
+		if (Row.Key != PlayerWeaponKey && Row.Key != OpponentWeaponKey)
+		{
+			Values->SetNumberField(Row.Key.ToString(), GetValue(Row.Key));
+		}
 	}
 	Root->SetObjectField(TEXT("values"), Values);
 	FString Out;
@@ -270,6 +323,29 @@ bool FCSRunSetup::FromJson(const FString& Json, FCSRunSetup& OutSetup, TArray<FS
 	}
 	FCSRunSetup Setup;
 	Root->TryGetStringField(TEXT("map"), Setup.Map);
+	FString Style;
+	if (Root->TryGetStringField(TEXT("opponentStyle"), Style) && !Style.IsEmpty())
+	{
+		Setup.OpponentStyle = FName(*Style);
+	}
+	const TSharedPtr<FJsonObject>* Weapons = nullptr;
+	if (FileVersion >= 3.0 && Root->TryGetObjectField(TEXT("weapons"), Weapons) && Weapons && Weapons->IsValid())
+	{
+		auto ReadWeapon = [&OutNotes, Weapons](const TCHAR* Field, int32& OutChoice)
+		{
+			FString Id;
+			if ((*Weapons)->TryGetStringField(Field, Id) && !Id.IsEmpty())
+			{
+				OutChoice = WeaponChoiceOf(FName(*Id));
+				if (OutChoice == 0)
+				{
+					OutNotes.Add(FString::Printf(TEXT("%s weapon %s: not a known weapon; none is used"), Field, *Id));
+				}
+			}
+		};
+		ReadWeapon(TEXT("player"), Setup.PlayerWeapon);
+		ReadWeapon(TEXT("opponent"), Setup.OpponentWeapon);
+	}
 	const TSharedPtr<FJsonObject>* Values = nullptr;
 	if (Root->TryGetObjectField(TEXT("values"), Values) && Values && Values->IsValid())
 	{
@@ -285,6 +361,16 @@ bool FCSRunSetup::FromJson(const FString& Json, FCSRunSetup& OutSetup, TArray<FS
 			else if (!Pair.Value.IsValid() || !Pair.Value->TryGetNumber(Number) || !FMath::IsFinite(Number))
 			{
 				OutNotes.Add(FString::Printf(TEXT("%s: not a number; the default is used"), *Pair.Key));
+			}
+			else if ((Key == PlayerWeaponKey || Key == OpponentWeaponKey) && FileVersion < 3.0)
+			{
+				const int32 Old = FMath::RoundToInt(Number);
+				const FName Id = FCSWeaponData::BuiltIn().IsValidIndex(Old - 1) ? FCSWeaponData::BuiltIn()[Old - 1].Id : NAME_None;
+				(Key == PlayerWeaponKey ? Setup.PlayerWeapon : Setup.OpponentWeapon) = WeaponChoiceOf(Id);
+			}
+			else if (Key == PlayerWeaponKey || Key == OpponentWeaponKey)
+			{
+				// Version 3 saves weapons by id; a number here is ignored.
 			}
 			else
 			{
@@ -302,7 +388,7 @@ bool FCSRunSetup::FromJson(const FString& Json, FCSRunSetup& OutSetup, TArray<FS
 
 bool FCSRunSetup::operator==(const FCSRunSetup& Other) const
 {
-	if (Map != Other.Map)
+	if (Map != Other.Map || OpponentStyle != Other.OpponentStyle)
 	{
 		return false;
 	}

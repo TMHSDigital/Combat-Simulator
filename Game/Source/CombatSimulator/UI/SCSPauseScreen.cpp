@@ -813,7 +813,7 @@ TSharedRef<SWidget> SCSPauseScreen::BuildRunTab()
 			{
 				Next.Map = CurrentMap;
 			}
-			return FText::FromString(FString::Join(WeakStore->DescribeHistory(Next.Describe()), TEXT("\n")));
+			return FText::FromString(FString::Join(WeakStore->DescribeHistory(Next), TEXT("\n")));
 		})
 		.Visibility_Lambda([WeakStore] { return WeakStore.IsValid() && !WeakStore->GetHistory().Runs.IsEmpty() ? EVisibility::Visible : EVisibility::Collapsed; })
 	];

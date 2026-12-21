@@ -9,6 +9,7 @@
 class UCSWeaponDefinition;
 class UCSStrikeMoveDefinition;
 class UCSOpponentStyle;
+class UCSArenaDefinition;
 
 /**
  * Turns definition assets into the rows the game reads, and says what is wrong with them
@@ -49,6 +50,9 @@ public:
 	/** Loads, validates and registers every definition again. */
 	void Reload();
 
+	/** The arenas' maps as long package names ("/Game/Maps/L_Plane"), in arena order. */
+	TArray<FString> GetArenaMapPackages() const;
+
 	/** The opponent style with Id, or null. */
 	UCSOpponentStyle* FindStyle(FName Id) const;
 
@@ -57,6 +61,10 @@ public:
 
 private:
 	TArray<FString> Problems;
+
+	/** The arenas in their order, kept loaded. */
+	UPROPERTY()
+	TArray<TObjectPtr<UCSArenaDefinition>> Arenas;
 
 	/** The opponent styles by id, kept loaded. */
 	UPROPERTY()

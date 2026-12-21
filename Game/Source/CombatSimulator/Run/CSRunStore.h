@@ -71,7 +71,7 @@ public:
 	const FCSRunHistory& GetHistory() const { return History; }
 
 	/** The Run tab's lines about earlier runs: the best with this setup, then the most recent. Empty with no history. */
-	TArray<FString> DescribeHistory(const FString& Setup, int32 Recent = 5) const;
+	TArray<FString> DescribeHistory(const FCSRunSetup& Setup, int32 Recent = 5) const;
 
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 

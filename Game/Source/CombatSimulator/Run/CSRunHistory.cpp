@@ -51,6 +51,7 @@ FCSRunRecord FCSRunRecord::Make(const FCSRunSetup& Setup, const FCSRunStats& Sta
 		GConfig->GetString(TEXT("/Script/EngineSettings.GeneralProjectSettings"), TEXT("ProjectVersion"), Record.Build, GGameIni);
 	}
 	Record.Setup = Setup.Describe();
+	Record.SetupKey = Setup.Key();
 	Record.End = FCSRunStats::DescribeEnd(End);
 	Record.Seconds = Stats.Seconds;
 	Record.Dealt = Stats.Dealt.Hits;
@@ -69,6 +70,10 @@ FString FCSRunRecord::ToJson() const
 	Writer->WriteValue(TEXT("when"), When);
 	Writer->WriteValue(TEXT("build"), Build);
 	Writer->WriteValue(TEXT("setup"), Setup);
+	if (!SetupKey.IsEmpty())
+	{
+		Writer->WriteValue(TEXT("setupKey"), SetupKey);
+	}
 	Writer->WriteValue(TEXT("end"), End);
 	Writer->WriteValue(TEXT("seconds"), Seconds);
 	Writer->WriteValue(TEXT("dealt"), Dealt);
@@ -91,6 +96,7 @@ bool FCSRunRecord::FromJson(const FString& Line, FCSRunRecord& Out)
 	FCSRunRecord Record;
 	double Seconds = 0.0;
 	const bool bOk = Root->TryGetStringField(TEXT("when"), Record.When)
+		&& (Root->TryGetStringField(TEXT("setupKey"), Record.SetupKey), true)
 		&& Root->TryGetStringField(TEXT("setup"), Record.Setup)
 		&& Root->TryGetStringField(TEXT("end"), Record.End)
 		&& Root->TryGetNumberField(TEXT("seconds"), Seconds)
@@ -235,6 +241,23 @@ TArray<FCSRunRecord> FCSRunHistory::Recent(int32 Count) const
 		Out.Add(Runs[i]);
 	}
 	return Out;
+}
+
+const FCSRunRecord* FCSRunHistory::Best(const FCSRunSetup& Setup) const
+{
+	const FString Key = Setup.Key();
+	const FString Text = Setup.Describe();
+	const FCSRunRecord* Found = nullptr;
+	for (const FCSRunRecord& Run : Runs)
+	{
+		// A record with a key matches by key; one written before keys (0.1.37) by its text.
+		const bool bSame = Run.SetupKey.IsEmpty() ? Run.Setup == Text : Run.SetupKey == Key;
+		if (bSame && (!Found || Run.IsBetterThan(*Found)))
+		{
+			Found = &Run;
+		}
+	}
+	return Found;
 }
 
 const FCSRunRecord* FCSRunHistory::Best(const FString& Setup) const

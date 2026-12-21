@@ -10,6 +10,8 @@ Strike moves: /Game/Data/Moves/DA_Move_<Id> (UCSStrikeMoveDefinition), copied ro
 strike component's defaults (FCSStrikeMoveData::Defaults); MovesMatchDefaults compares them.
 Opponent styles: /Game/Data/OpponentStyles/DA_OpponentStyle_Standard (UCSOpponentStyle) with the
 default tuning (the opponent as it fought before styles); StandardStyleMatchesDefaults compares it.
+Arenas: /Game/Data/Arenas/DA_Arena_<Id> (UCSArenaDefinition): the training plane and the movement gym,
+the maps a run could already pick; ArenasAreData checks them.
 """
 
 import unreal
@@ -87,6 +89,30 @@ def write_styles():
     unreal.log("create_content_assets: DA_OpponentStyle_Standard")
 
 
+ARENA_DIR = "/Game/Data/Arenas"
+# id, name, map, capture cameras (docs/captures/cameras.json), order
+ARENAS = [
+    ("training_plane", "Training plane", "/Game/Maps/L_Plane.L_Plane",
+     ["plane-overview", "tp-owner-shoulder", "tp-owner-front", "fp-owner-ahead", "fp-owner-look-down", "fp-owner-pitch-60"], 0),
+    ("movement_gym", "Movement gym", "/Game/Maps/L_MovementGym.L_MovementGym",
+     ["gym-overview", "gym-lane", "gym-ramps", "gym-stairs-gaps", "gym-ledges", "gym-physics-boxes", "gym-ragdoll"], 1),
+]
+
+
+def write_arenas():
+    for aid, name, level, cameras, order in ARENAS:
+        asset = "DA_Arena_" + "".join(p.capitalize() for p in aid.split("_"))
+        da = load_or_create(ARENA_DIR, asset, unreal.CSArenaDefinition)
+        da.set_editor_property("id", aid)
+        da.set_editor_property("display_name", name)
+        da.set_editor_property("map", unreal.EditorAssetLibrary.load_asset(level.split(".")[0]))
+        da.set_editor_property("capture_cameras", cameras)
+        da.set_editor_property("sort_order", order)
+        unreal.EditorAssetLibrary.save_loaded_asset(da)
+        unreal.log(f"create_content_assets: {asset}")
+
+
 write_weapons()
 write_moves()
 write_styles()
+write_arenas()

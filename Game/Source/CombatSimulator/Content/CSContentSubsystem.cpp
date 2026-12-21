@@ -3,6 +3,7 @@
 #include "../CombatSimulator.h"
 #include "CSStrikeMoveDefinition.h"
 #include "../Opponent/CSOpponentStyle.h"
+#include "CSArenaDefinition.h"
 #include "CSWeaponDefinition.h"
 #include "Engine/AssetManager.h"
 #include "Engine/GameInstance.h"
@@ -223,6 +224,34 @@ void UCSContentSubsystem::Reload()
 		UE_LOG(LogCombatSimulator, Error, TEXT("Content: %s"), *Problem);
 	}
 	Problems.Append(StyleProblems);
+
+	Arenas.Reset();
+	TArray<FString> ArenaProblems;
+	for (const UCSArenaDefinition* Arena : CSContentLoadAll<UCSArenaDefinition>(Manager, UCSArenaDefinition::AssetType, ArenaProblems))
+	{
+		if (Arena->Id.IsNone() || Arena->Map.IsNull())
+		{
+			ArenaProblems.Add(FString::Printf(TEXT("Arena %s has no id or no map."), *Arena->GetPathName()));
+			continue;
+		}
+		Arenas.Add(const_cast<UCSArenaDefinition*>(Arena));
+	}
+	Arenas.StableSort([](const UCSArenaDefinition& A, const UCSArenaDefinition& B) { return A.SortOrder < B.SortOrder; });
+	for (const FString& Problem : ArenaProblems)
+	{
+		UE_LOG(LogCombatSimulator, Error, TEXT("Content: %s"), *Problem);
+	}
+	Problems.Append(ArenaProblems);
+}
+
+TArray<FString> UCSContentSubsystem::GetArenaMapPackages() const
+{
+	TArray<FString> Out;
+	for (const UCSArenaDefinition* Arena : Arenas)
+	{
+		Out.Add(Arena->Map.ToSoftObjectPath().GetLongPackageName());
+	}
+	return Out;
 }
 
 UCSOpponentStyle* UCSContentSubsystem::FindStyle(FName Id) const
