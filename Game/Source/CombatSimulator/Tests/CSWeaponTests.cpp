@@ -586,7 +586,7 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCSWeaponsRunSetupTest, "CombatSimulator.CS.Wea
 bool FCSWeaponsRunSetupTest::RunTest(const FString& Parameters)
 {
 	FCSRunSetup Setup;
-	TestEqual(TEXT("Run setups are version 2"), FCSRunSetup::Version, 2);
+	TestEqual(TEXT("Run setups are version 3: weapons saved by id (decision 0032)"), FCSRunSetup::Version, 3);
 	for (const TCHAR* Key : {TEXT("PlayerWeapon"), TEXT("OpponentWeapon"), TEXT("FloorWeapons")})
 	{
 		const FCSRunRow* Row = FCSRunSetup::FindRow(Key);
@@ -612,7 +612,7 @@ bool FCSWeaponsRunSetupTest::RunTest(const FString& Parameters)
 	// Round trip, and a version 1 setup (before weapons) reads as no weapons, with no notes.
 	FCSRunSetup Back;
 	TArray<FString> Notes;
-	TestTrue(TEXT("Version 2 reads back"), FCSRunSetup::FromJson(Setup.ToJson(), Back, Notes));
+	TestTrue(TEXT("The current version reads back"), FCSRunSetup::FromJson(Setup.ToJson(), Back, Notes));
 	TestTrue(TEXT("Same setup"), Back == Setup);
 	const FString V1 = TEXT("{\"version\":1,\"map\":\"L_Plane\",\"values\":{\"Dummies\":2,\"Distance\":400,\"TimeLimit\":30}}");
 	Notes.Reset();
