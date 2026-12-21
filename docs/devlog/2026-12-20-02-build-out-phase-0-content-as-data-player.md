@@ -13,7 +13,9 @@ clip: null
 
 ## Narrative
 
-<!-- narrative -->
+This session laid the foundation of the build-out the owner approved (decision 0032). Weapons, strike moves, the opponent's fighting style, arenas, looks and challenges stopped being tables in code and became data assets the game loads and checks when it starts, so later phases add content without touching the code. Saved run setups and run histories from earlier builds still load with the same weapons and the same best runs. A player profile now keeps the best medal per challenge and what medals unlock; anything no challenge rewards stays free, so everything in the game today stays open. The first challenge, First steps, exists as the sample of the format. What a hit does to a body is now decided by one small function apart from the physics, ready for weapons with their own damage later, and the front end has its routes and its colours but no screens yet.
+
+A fresh reviewer read the whole change at the end and found that broken content could still slip through: its errors were logged before the play-test started listening, and the release start check only looked at weapons. Both are fixed, along with a history key that would have reset players' best runs whenever a run option was added. The game plays the same as before: all 141 play-test checks pass with every number within 10% of the last build. Build 0.1.38 is on the development branch. Next is Phase 1: the title screen, challenge select and results screens from the approved mockups.
 
 ## Changes
 
